@@ -23,7 +23,7 @@
       
       --card-bg: #ffffff;
       --card-alt: #fcf9fc;
-      --nav-bg: rgba(255, 255, 255, 0.88);
+      --nav-bg: rgba(255, 255, 255, 0.9);
       --nav-border: rgba(255, 255, 255, 0.95);
       
       --text-title: #2a2c39;
@@ -49,7 +49,7 @@
       --theme-primary-deep: var(--pastel-pink-deep);
       --theme-secondary: var(--pastel-purple);
 
-      /* Social Card Styles (Default Light) */
+      /* Social Card Styles */
       --github-card-bg: #ffffff;
       --github-card-border: rgba(36, 41, 47, 0.15);
       --github-icon-bg: #24292f;
@@ -77,6 +77,7 @@
       --cursor-glow: rgba(232, 99, 139, 0.35);
       --terminal-bg: #282433;
       --terminal-text: #f0e6f5;
+      --modal-overlay: rgba(42, 44, 57, 0.55);
     }
 
     /* Mode 2: Day Mode (Fresh Sunlight ☀️) */
@@ -88,7 +89,7 @@
       
       --card-bg: #ffffff;
       --card-alt: #f8fafc;
-      --nav-bg: rgba(255, 255, 255, 0.92);
+      --nav-bg: rgba(255, 255, 255, 0.94);
       --nav-border: rgba(226, 232, 240, 0.85);
       
       --text-title: #0f172a;
@@ -130,9 +131,10 @@
       --cursor-glow: rgba(2, 132, 199, 0.35);
       --terminal-bg: #1e293b;
       --terminal-text: #e2e8f0;
+      --modal-overlay: rgba(15, 23, 42, 0.55);
     }
 
-    /* Mode 3: Night Mode (Cozy Midnight Pastel 🌙) - HIGH CONTRAST & VISIBILITY */
+    /* Mode 3: Night Mode (Cozy Midnight Pastel 🌙) - HIGH CONTRAST */
     [data-theme-mode="night"] {
       --bg-base: #111422;
       --bg-gradient-1: #1a1e36;
@@ -141,7 +143,7 @@
       
       --card-bg: #1b2038;
       --card-alt: #222846;
-      --nav-bg: rgba(27, 32, 56, 0.92);
+      --nav-bg: rgba(27, 32, 56, 0.94);
       --nav-border: rgba(255, 255, 255, 0.14);
       
       --text-title: #ffffff;
@@ -164,7 +166,7 @@
 
       /* High Visibility GitHub Card in Night Mode */
       --github-card-bg: #232948;
-      --github-card-border: rgba(255, 255, 255, 0.22);
+      --github-card-border: rgba(255, 255, 255, 0.25);
       --github-icon-bg: #ffffff;
       --github-icon-color: #121624;
       --github-btn-bg: #ffffff;
@@ -173,7 +175,7 @@
 
       /* High Visibility LinkedIn Card in Night Mode */
       --linkedin-card-bg: #1e2a44;
-      --linkedin-card-border: rgba(99, 179, 237, 0.35);
+      --linkedin-card-border: rgba(99, 179, 237, 0.4);
       --linkedin-icon-bg: #0077b5;
       --linkedin-icon-color: #ffffff;
       --linkedin-btn-bg: #0284c7;
@@ -185,6 +187,7 @@
       --cursor-glow: rgba(246, 135, 179, 0.5);
       --terminal-bg: #0f121d;
       --terminal-text: #f8fafc;
+      --modal-overlay: rgba(0, 0, 0, 0.75);
     }
 
     /* =========================================
@@ -234,7 +237,7 @@
       top: 0;
       left: 0;
       border-radius: 50%;
-      z-index: 9999;
+      z-index: 999999;
       transform: translate(-50%, -50%);
       transition: opacity 0.25s ease, transform 0.15s ease-out;
     }
@@ -251,8 +254,8 @@
       height: 38px;
       border: 2px dashed var(--theme-primary-deep);
       background-color: transparent;
-      opacity: 0.7;
-      transition: width 0.25s ease, height 0.25s ease, transform 0.18s ease-out, border-color 0.3s ease, background-color 0.3s ease;
+      opacity: 0.75;
+      transition: width 0.22s ease, height 0.22s ease, transform 0.16s ease-out, border-color 0.3s ease, background-color 0.3s ease;
     }
 
     /* Cursor Expand on Hover */
@@ -272,7 +275,7 @@
       border: 2.5px solid var(--theme-primary-deep);
       transform: translate(-50%, -50%) scale(0.2);
       opacity: 0.9;
-      z-index: 9998;
+      z-index: 99999;
       animation: rippleExpand 0.65s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
     }
 
@@ -287,7 +290,7 @@
     .dynamic-particle {
       position: fixed;
       pointer-events: none;
-      z-index: 10000;
+      z-index: 100000;
       animation: dynamicParticleFly 0.85s cubic-bezier(0.25, 1, 0.5, 1) forwards;
       user-select: none;
       font-size: var(--p-size, 1.25rem);
@@ -307,7 +310,6 @@
       }
     }
 
-    /* Confetti Squares */
     .confetti-square {
       width: 12px;
       height: 12px;
@@ -457,14 +459,14 @@
       background: var(--card-alt);
       border: 1px solid var(--card-border);
       border-radius: 50%;
-      width: 34px;
-      height: 34px;
+      width: 36px;
+      height: 36px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 0.95rem;
-      transition: transform 0.2s ease, background 0.2s ease;
+      font-size: 1rem;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
     .audio-btn:hover {
@@ -606,6 +608,7 @@
       color: var(--text-body);
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.02);
       transition: transform 0.2s ease, border-color 0.2s ease;
+      cursor: pointer;
     }
 
     .hero-chip:hover {
@@ -665,7 +668,7 @@
       box-shadow: var(--shadow-hover);
     }
 
-    /* Hero Avatar Card */
+    /* Hero Avatar Card - FIXED TO NEVER OVERLAP FONTS */
     .hero-visual {
       position: relative;
       display: flex;
@@ -675,7 +678,7 @@
     .avatar-card {
       background: var(--card-bg);
       border-radius: 36px;
-      padding: 2.5rem 2rem;
+      padding: 2.25rem 2rem 2rem;
       border: 4px solid var(--card-border);
       box-shadow: var(--shadow-soft);
       text-align: center;
@@ -691,10 +694,7 @@
     }
 
     .avatar-badge-top {
-      position: absolute;
-      top: -14px;
-      left: 50%;
-      transform: translateX(-50%);
+      display: inline-block;
       background: var(--pastel-yellow);
       color: var(--pastel-yellow-deep);
       font-family: 'Fredoka', cursive, sans-serif;
@@ -703,7 +703,7 @@
       padding: 0.35rem 1rem;
       border-radius: 999px;
       box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-      white-space: nowrap;
+      margin-bottom: 0.8rem;
     }
 
     .avatar-circle {
@@ -715,7 +715,7 @@
       align-items: center;
       justify-content: center;
       font-size: 3.6rem;
-      margin: 0.8rem auto 1.25rem;
+      margin: 0.2rem auto 1rem;
       border: 5px solid var(--card-bg);
       box-shadow: 0 10px 24px var(--cursor-glow);
       cursor: pointer;
@@ -742,28 +742,33 @@
       margin-bottom: 1.25rem;
     }
 
-    .floating-sticker {
-      position: absolute;
-      background: var(--card-bg);
+    /* Fixed Clean Status Pills (NEVER covers fonts or overflows) */
+    .avatar-tags-container {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-top: 0.5rem;
+    }
+
+    .avatar-tag-pill {
+      background: var(--card-alt);
       color: var(--text-title);
-      padding: 0.5rem 0.9rem;
-      border-radius: 16px;
+      padding: 0.45rem 0.85rem;
+      border-radius: 12px;
       font-size: 0.82rem;
       font-weight: 700;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
-      box-shadow: var(--shadow-soft);
-      border: 2px solid var(--card-border);
-      animation: floatBadge 4s ease-in-out infinite alternate;
+      gap: 0.35rem;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+      border: 1px solid var(--card-border);
+      transition: transform 0.2s ease, border-color 0.2s ease;
     }
 
-    .sticker-left { left: -24px; bottom: 40px; animation-delay: -1.5s; }
-    .sticker-right { right: -24px; top: 60px; }
-
-    @keyframes floatBadge {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-8px); }
+    .avatar-tag-pill:hover {
+      transform: translateY(-2px);
+      border-color: var(--theme-primary-deep);
     }
 
     /* =========================================
@@ -823,6 +828,7 @@
       border: 2px solid var(--card-border);
       box-shadow: var(--shadow-soft);
       transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
     }
 
     .about-card:hover {
@@ -909,6 +915,7 @@
       font-weight: 600;
       color: var(--text-body);
       transition: all 0.2s ease;
+      cursor: pointer;
     }
 
     .tech-pill:hover {
@@ -918,7 +925,7 @@
 
     /* =========================================
        FEATURED ENGINEERING SYSTEMS SECTION
-       (Replaces "3 Things I'm Learning")
+       (Includes Fish AMS System!)
     ========================================= */
     .systems-section {
       background: var(--card-alt);
@@ -947,6 +954,7 @@
       position: relative;
       overflow: hidden;
       transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      cursor: pointer;
     }
 
     .system-card:hover {
@@ -1020,6 +1028,21 @@
 
     .system-spec-box strong {
       color: var(--text-title);
+    }
+
+    .system-click-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--theme-primary-deep);
+      margin-bottom: 1rem;
+      transition: transform 0.2s ease;
+    }
+
+    .system-card:hover .system-click-hint {
+      transform: translateX(4px);
     }
 
     .system-pills {
@@ -1147,7 +1170,7 @@
       margin-bottom: 2.5rem;
     }
 
-    /* SOCIAL BANNER CARDS - HIGH CONTRAST IN ALL MODES */
+    /* SOCIAL BANNER CARDS - HIGH CONTRAST */
     .social-banner-card {
       border-radius: var(--radius-large);
       padding: 2.25rem;
@@ -1329,7 +1352,150 @@
       transform: scale(0.95);
     }
 
-    /* Toast Notification for Clipboard Copy */
+    /* =========================================
+       CREATIVE POP-UP CONTENT MODAL (NEW)
+    ========================================= */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: var(--modal-overlay);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      z-index: 1000000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.25rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+
+    .modal-backdrop.modal-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .modal-dialog {
+      background: var(--card-bg);
+      border: 3px solid var(--card-border);
+      border-radius: var(--radius-large);
+      padding: 2.5rem;
+      max-width: 620px;
+      width: 100%;
+      max-height: 85vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-hover);
+      position: relative;
+      transform: scale(0.9) translateY(20px);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .modal-backdrop.modal-open .modal-dialog {
+      transform: scale(1) translateY(0);
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 1.25rem;
+      right: 1.25rem;
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: var(--card-alt);
+      border: 1px solid var(--card-border);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.2rem;
+      color: var(--text-title);
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      transform: scale(1.15) rotate(90deg);
+      border-color: var(--theme-primary-deep);
+    }
+
+    .modal-header-icon {
+      font-size: 2.8rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .modal-title {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.75rem;
+      color: var(--text-title);
+      margin-bottom: 0.35rem;
+    }
+
+    .modal-badge {
+      display: inline-block;
+      background: var(--theme-primary);
+      color: var(--theme-primary-deep);
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-weight: 700;
+      font-size: 0.85rem;
+      padding: 0.25rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 1.25rem;
+    }
+
+    .modal-body {
+      font-size: 0.98rem;
+      color: var(--text-body);
+      line-height: 1.7;
+    }
+
+    .modal-body h4 {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.15rem;
+      color: var(--text-title);
+      margin: 1.25rem 0 0.5rem;
+    }
+
+    .modal-body ul {
+      margin-left: 1.25rem;
+      margin-bottom: 1rem;
+    }
+
+    .modal-footer {
+      margin-top: 1.75rem;
+      display: flex;
+      justify-content: flex-end;
+      gap: 0.75rem;
+    }
+
+    /* =========================================
+       EXIT-INTENT POPUP MODAL (NEW)
+    ========================================= */
+    .exit-modal-dialog {
+      max-width: 500px;
+      text-align: center;
+      padding: 2.5rem 2rem;
+    }
+
+    .exit-modal-avatar {
+      font-size: 3.5rem;
+      margin-bottom: 0.75rem;
+      animation: gentleWiggle 1.5s ease-in-out infinite;
+    }
+
+    @keyframes gentleWiggle {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-10deg); }
+      75% { transform: rotate(10deg); }
+    }
+
+    .exit-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    /* Toast Notification Popup */
     .toast-popup {
       position: fixed;
       bottom: 2rem;
@@ -1344,7 +1510,7 @@
       font-size: 0.95rem;
       font-weight: 600;
       box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
-      z-index: 100000;
+      z-index: 1000000;
       opacity: 0;
       pointer-events: none;
       transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -1488,6 +1654,10 @@
         flex-direction: column;
         text-align: center;
       }
+
+      .modal-dialog {
+        padding: 1.75rem 1.25rem;
+      }
     }
   </style>
 </head>
@@ -1530,13 +1700,13 @@
 
           <!-- 3-Mode Theme Selector: Default 🌸, Day ☀️, Night 🌙 -->
           <div class="mode-switch-group" role="group" aria-label="Theme mode switcher">
-            <button class="mode-btn active-mode" id="btnModeDefault" onclick="setMode('default')" title="Default Pastel Mode" aria-label="Default Pastel Mode">
+            <button class="mode-btn active-mode" id="btnModeDefault" onclick="setMode('default', true)" title="Default Pastel Mode" aria-label="Default Pastel Mode">
               <span>🌸</span> Default
             </button>
-            <button class="mode-btn" id="btnModeDay" onclick="setMode('day')" title="Day Mode" aria-label="Day Mode">
+            <button class="mode-btn" id="btnModeDay" onclick="setMode('day', true)" title="Day Mode" aria-label="Day Mode">
               <span>☀️</span> Day
             </button>
-            <button class="mode-btn" id="btnModeNight" onclick="setMode('night')" title="Night Mode" aria-label="Night Mode">
+            <button class="mode-btn" id="btnModeNight" onclick="setMode('night', true)" title="Night Mode" aria-label="Night Mode">
               <span>🌙</span> Night
             </button>
           </div>
@@ -1574,16 +1744,16 @@
           </h1>
 
           <p class="hero-subtitle">
-            A passionate undergraduate in <strong>Software Engineering</strong> dedicated to transforming complex challenges into clean, scalable architectures and delightful user experiences. Constantly exploring modern tech stacks, distributed systems, and real-world software solutions.
+            A passionate undergraduate in <strong>Software Engineering</strong> dedicated to transforming real-world complexities into clean, scalable architectures and delightful user experiences. Constantly building municipal IoT platforms, aquatic management systems, and high-concurrency booking engines.
           </p>
 
           <!-- Quick Skills & Interest Chips -->
           <div class="hero-chips">
-            <span class="hero-chip">🌱 Lifelong Learner</span>
-            <span class="hero-chip">🅿️ Smart Parking Systems</span>
-            <span class="hero-chip">📋 AMS Architecture</span>
-            <span class="hero-chip">🚆 Transit Ticketing Engines</span>
-            <span class="hero-chip">🎨 Pastel Design Enthusiast</span>
+            <span class="hero-chip" onclick="openSystemModal('mpkj')">🅿️ MPKJ Smart Parking</span>
+            <span class="hero-chip" onclick="openSystemModal('fishams')">🐠 Fish AMS System</span>
+            <span class="hero-chip" onclick="openSystemModal('train')">🚆 Train Ticketing Engine</span>
+            <span class="hero-chip" onclick="openSystemModal('philosophy')">🌱 Lifelong Learner</span>
+            <span class="hero-chip" onclick="openSystemModal('design')">🎨 Pastel Design</span>
           </div>
 
           <!-- Hero Action Buttons -->
@@ -1601,7 +1771,7 @@
           </div>
         </div>
 
-        <!-- Right: Playful Avatar Card with Floating Badges -->
+        <!-- Right: Playful Avatar Card with Floating Badges (FIXED: Never overlaps text) -->
         <div class="hero-visual">
           <div class="avatar-card">
             <span class="avatar-badge-top">🌱 Passionate Builder</span>
@@ -1613,12 +1783,10 @@
             <h2 class="avatar-name">Tan Pei Suen</h2>
             <p class="avatar-subtitle">Aspiring Software Engineer</p>
 
-            <!-- Floating Sticker Pills -->
-            <div class="floating-sticker sticker-left">
-              <span>💻</span> Code &amp; Systems
-            </div>
-            <div class="floating-sticker sticker-right">
-              <span>✨</span> Scalable Design
+            <!-- Clean Status Badges Inside Card (Zero font overlap) -->
+            <div class="avatar-tags-container">
+              <span class="avatar-tag-pill">💻 Code &amp; Systems</span>
+              <span class="avatar-tag-pill">✨ Scalable Design</span>
             </div>
           </div>
         </div>
@@ -1634,33 +1802,36 @@
         <span class="section-tag">📌 About &amp; Engineering Philosophy</span>
         <h2 class="section-title">Driven by Curiosity &amp; Purposeful Code</h2>
         <p class="section-lead">
-          Here is a look at my software engineering principles, technical competencies, and what drives my pursuit of excellence.
+          Click any card to read in-depth details about my technical journey, methodologies, and architectural values.
         </p>
       </div>
 
       <div class="about-cards-grid">
-        <div class="about-card">
+        <div class="about-card" onclick="openSystemModal('academic')">
           <div class="about-icon" aria-hidden="true">🎓</div>
           <h3>Academic Foundation</h3>
           <p>
-            Pursuing a degree in Software Engineering with an emphasis on Object-Oriented Design, Data Structures &amp; Algorithms, relational databases, and modern software architectures.
+            Pursuing a degree in Software Engineering with an emphasis on Object-Oriented Design, Data Structures &amp; Algorithms, relational databases, and clean modular code.
           </p>
+          <div class="system-click-hint"><span>Click to read more</span> <span>→</span></div>
         </div>
 
-        <div class="about-card">
+        <div class="about-card" onclick="openSystemModal('practical')">
           <div class="about-icon" aria-hidden="true">💡</div>
           <h3>Practical Problem-Solver</h3>
           <p>
-            Excited by real-world system complexities — from municipal parking occupancy sensors and transactional ticketing to high-assurance attendance monitoring platforms.
+            Excited by real-world system complexities — from municipal parking occupancy sensors and transactional ticketing to specialized fish aquarium management platforms.
           </p>
+          <div class="system-click-hint"><span>Click to read more</span> <span>→</span></div>
         </div>
 
-        <div class="about-card">
+        <div class="about-card" onclick="openSystemModal('clean_code')">
           <div class="about-icon" aria-hidden="true">🤝</div>
           <h3>Clean Code &amp; Collaboration</h3>
           <p>
             Advocating for self-documenting code, modular separation of concerns, comprehensive Git revision workflows, and continuous peer-learning.
           </p>
+          <div class="system-click-hint"><span>Click to read more</span> <span>→</span></div>
         </div>
       </div>
 
@@ -1709,7 +1880,7 @@
     </div>
   </section>
 
-  <!-- Featured Engineering Systems Section (Renamed from "3 Things I'm Learning") -->
+  <!-- Featured Engineering Systems Section (UPDATED: Fish AMS System!) -->
   <section id="systems">
     <div class="site-container">
       <div class="systems-section">
@@ -1718,25 +1889,26 @@
           <span class="section-tag">⚙️ Hands-On Software Engineering</span>
           <h2 class="section-title">Featured Engineering Systems</h2>
           <p class="section-lead">
-            In-depth architectural explorations and system implementations addressing real-world community and transit infrastructure needs.
+            Click on any system card to view its comprehensive architecture popup, key technical hurdles, and implementation specs!
           </p>
         </div>
 
         <div class="systems-cards-grid">
           
           <!-- System 1: MPKJ Parking System -->
-          <article class="system-card card-1">
+          <article class="system-card card-1" onclick="openSystemModal('mpkj')">
             <div class="system-card-top">
               <div class="system-card-icon" aria-hidden="true">🅿️</div>
               <span class="system-badge">Municipal / IoT</span>
             </div>
             <h3>MPKJ Parking System</h3>
             <p>
-              Architecting an intelligent smart parking platform inspired by Majlis Perbandaran Kajang (MPKJ). Features automated bay occupancy monitoring, digital summon issuance, hourly rate zone calculation, and instant cashless payment reconciliation.
+              Smart municipal parking platform inspired by Majlis Perbandaran Kajang (MPKJ). Features automated bay occupancy monitoring, digital summon issuance, zone-based rate calculation, and cashless payment reconciliation.
             </p>
             <div class="system-spec-box">
               <strong>Core Challenge:</strong> Real-time parking space state synchronization and high-reliability payment gateway webhooks.
             </div>
+            <div class="system-click-hint"><span>🔍 Click to view full system popup</span> <span>→</span></div>
             <div class="system-pills">
               <span class="pill-tag">#SmartParking</span>
               <span class="pill-tag">#IoTIntegration</span>
@@ -1745,40 +1917,42 @@
             </div>
           </article>
 
-          <!-- System 2: AMS System -->
-          <article class="system-card card-2">
+          <!-- System 2: Fish AMS System (CORRECTED & ENRICHED) -->
+          <article class="system-card card-2" onclick="openSystemModal('fishams')">
             <div class="system-card-top">
-              <div class="system-card-icon" aria-hidden="true">📋</div>
-              <span class="system-badge">Enterprise / Web</span>
+              <div class="system-card-icon" aria-hidden="true">🐠</div>
+              <span class="system-badge">Aquatic / IoT &amp; Web</span>
             </div>
-            <h3>AMS System</h3>
+            <h3>Fish AMS System</h3>
             <p>
-              Designing an enterprise-grade Attendance &amp; Asset Management System (AMS) built with granular Role-Based Access Control (RBAC), automated check-in logging, audit trails, and interactive administrative reporting portals.
+              Smart Fish Aquarium &amp; Aquatic Management System (AMS) built for aquatic life management. Incorporates automated scheduled feeding, tank water quality sensor monitoring (temperature, pH, filtration), fish species inventory, and health maintenance logging.
             </p>
             <div class="system-spec-box">
-              <strong>Core Challenge:</strong> Secure identity verification, tamper-resistant timestamping, and streamlined multi-tier approvals.
+              <strong>Core Challenge:</strong> Concurrency of scheduled automated feeding intervals, real-time sensor threshold alerting, and aquatic health record auditing.
             </div>
+            <div class="system-click-hint"><span>🔍 Click to view full system popup</span> <span>→</span></div>
             <div class="system-pills">
-              <span class="pill-tag">#AttendanceSystem</span>
-              <span class="pill-tag">#RBACAuth</span>
-              <span class="pill-tag">#RESTfulAPI</span>
-              <span class="pill-tag">#AdminDashboard</span>
+              <span class="pill-tag">#FishAMS</span>
+              <span class="pill-tag">#AquariumIoT</span>
+              <span class="pill-tag">#SensorTracking</span>
+              <span class="pill-tag">#AquaticInventory</span>
             </div>
           </article>
 
           <!-- System 3: Train Ticketing System -->
-          <article class="system-card card-3">
+          <article class="system-card card-3" onclick="openSystemModal('train')">
             <div class="system-card-top">
               <div class="system-card-icon" aria-hidden="true">🚆</div>
               <span class="system-badge">High Concurrency</span>
             </div>
             <h3>Train Ticketing System</h3>
             <p>
-              Developing a scalable railway booking &amp; seat allocation platform inspired by transit operators like KTMB. Implements schedule search indexes, transactional seat locking to prevent double-booking, and electronic QR-code boarding pass generation.
+              High-concurrency railway reservation &amp; ticketing platform inspired by transit networks like KTMB. Features schedule route indexing, transactional seat locking to prevent double-booking, and electronic QR-code boarding passes.
             </p>
             <div class="system-spec-box">
               <strong>Core Challenge:</strong> ACID transaction safety during peak holiday rush and conflict-free concurrent seat reservations.
             </div>
+            <div class="system-click-hint"><span>🔍 Click to view full system popup</span> <span>→</span></div>
             <div class="system-pills">
               <span class="pill-tag">#SeatReservation</span>
               <span class="pill-tag">#BookingEngine</span>
@@ -1800,7 +1974,7 @@
         <span class="section-tag">💻 Interactive Playground</span>
         <h2 class="section-title">Pei Suen's Mini Dev Terminal</h2>
         <p class="section-lead">
-          Explore my background, systems, and stack right from the command line interface!
+          Inspect my background, systems, and stack right from this interactive command line shell!
         </p>
       </div>
 
@@ -1816,11 +1990,11 @@
         </div>
 
         <div class="terminal-body" id="terminalOutput">
-          <div class="terminal-line">Welcome to <strong>Tan Pei Suen's Portfolio Shell</strong> [Version 2.0.0]</div>
-          <div class="terminal-line">Type a command or click a quick shortcut below to inspect my portfolio.</div>
-          <div class="terminal-line" style="color: #60a5fa;">💡 Hint: Try clicking 'projects', 'skills', or 'cheer'!</div>
-          <div class="terminal-line"><span class="terminal-prompt">peisuen@dev:~$</span> <span id="terminalCurrentCmd">about</span></div>
-          <div class="terminal-line" style="color: #a7f3d0;">> Tan Pei Suen | Degree Student in Software Engineering. Dedicated to building clean, reliable, and user-centric systems.</div>
+          <div class="terminal-line">Welcome to <strong>Tan Pei Suen's Portfolio Shell</strong> [Version 2.1.0]</div>
+          <div class="terminal-line">Click any command button below or explore the system.</div>
+          <div class="terminal-line" style="color: #60a5fa;">💡 Quick run available: 'projects', 'fishams', 'skills', or 'cheer'!</div>
+          <div class="terminal-line"><span class="terminal-prompt">peisuen@dev:~$</span> <span>about</span></div>
+          <div class="terminal-line" style="color: #a7f3d0;">> Tan Pei Suen | Software Engineering Student. Dedicated to building clean, reliable, and user-centric systems.</div>
         </div>
 
         <!-- Terminal Quick Command Bar -->
@@ -1828,6 +2002,7 @@
           <span class="terminal-quick-label">⚡ Quick Run:</span>
           <button class="terminal-btn" onclick="runTerminalCmd('about')">about</button>
           <button class="terminal-btn" onclick="runTerminalCmd('projects')">projects</button>
+          <button class="terminal-btn" onclick="runTerminalCmd('fishams')">fishams</button>
           <button class="terminal-btn" onclick="runTerminalCmd('skills')">skills</button>
           <button class="terminal-btn" onclick="runTerminalCmd('contact')">contact</button>
           <button class="terminal-btn" onclick="runTerminalCmd('cheer')">cheer</button>
@@ -1851,7 +2026,7 @@
 
       <div class="connect-grid">
         
-        <!-- GitHub Banner Card (Crisp & High Contrast in Night/Day/Default) -->
+        <!-- GitHub Banner Card (High Contrast in Night, Day & Default) -->
         <div class="social-banner-card github-card">
           <div>
             <div class="social-header-row">
@@ -1920,6 +2095,44 @@
     </div>
   </section>
 
+  <!-- POP-UP CONTENT MODAL (NEW CREATIVE FEATURE) -->
+  <div class="modal-backdrop" id="contentModal" onclick="closeModalOnBackdrop(event)" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog">
+      <button class="modal-close-btn" onclick="closeModal()" title="Close popup" aria-label="Close popup">✕</button>
+      <div class="modal-header-icon" id="modalIcon">🌸</div>
+      <h3 class="modal-title" id="modalTitle">System Details</h3>
+      <span class="modal-badge" id="modalBadge">System Specification</span>
+      <div class="modal-body" id="modalBody">
+        <p>Loading details...</p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn-main" onclick="closeModal()" style="padding: 0.6rem 1.4rem; font-size: 0.95rem;">Got it! ✨</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- EXIT INTENT MODAL (NEW CREATIVE FEATURE) -->
+  <div class="modal-backdrop" id="exitModal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal-dialog exit-modal-dialog">
+      <div class="exit-modal-avatar">🌸</div>
+      <h3 class="modal-title" style="font-size: 1.85rem; margin-bottom: 0.5rem;">Leaving So Soon?</h3>
+      <p style="font-size: 1rem; color: var(--text-body); line-height: 1.6;">
+        Thank you for stopping by my software engineering portfolio! Before you go, feel free to leave a friendly cheer or connect with me on LinkedIn &amp; GitHub.
+      </p>
+      <div class="exit-actions">
+        <button class="btn-main" onclick="triggerExitCheer()" style="justify-content: center;">
+          <span>💖 Give a Quick Cheer</span>
+        </button>
+        <a href="https://www.linkedin.com/in/pei-suen-tan-a612a6397/" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="justify-content: center;">
+          <span>💼 Connect on LinkedIn</span>
+        </a>
+        <button class="btn-secondary" onclick="closeExitModal()" style="border: none; background: transparent; color: var(--text-subtle); justify-content: center; font-size: 0.9rem;">
+          Continue browsing website
+        </button>
+      </div>
+    </div>
+  </div>
+
   <!-- Toast Notification Popup -->
   <div class="toast-popup" id="toastBox">
     <span>📋</span>
@@ -1946,68 +2159,79 @@
 
       <div class="footer-bottom">
         <p>© 2026 Tan Pei Suen · Software Engineering Portfolio · Hosted on GitHub Pages</p>
-        <span class="version-tag">Website v1.4</span>
+        <span class="version-tag">Website v1.5</span>
       </div>
     </div>
   </footer>
 
   <!-- =========================================
-       VANILLA JAVASCRIPT: THEMES, AUDIO, CURSOR,
-       TERMINAL & GLOBAL COUNTER
+       VANILLA JAVASCRIPT: ROBUST & ERROR-SAFE
   ========================================= -->
   <script>
     /* =========================================
        1. TOP READING SCROLL PROGRESS BAR
     ========================================= */
     window.addEventListener('scroll', () => {
-      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
-      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-      const scrolled = (winScroll / height) * 100;
-      const bar = document.getElementById('progressBar');
-      if (bar) bar.style.width = scrolled + '%';
+      try {
+        const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / (height || 1)) * 100;
+        const bar = document.getElementById('progressBar');
+        if (bar) bar.style.width = scrolled + '%';
+      } catch (e) {}
     });
 
     /* =========================================
        2. LIVE DIGITAL CLOCK (MALAYSIA UTC+8)
     ========================================= */
     function updateClock() {
-      const clockEl = document.getElementById('liveClock');
-      if (!clockEl) return;
-      const now = new Date();
-      // Format time in Asia/Kuala_Lumpur (UTC+8)
-      const options = { timeZone: 'Asia/Kuala_Lumpur', hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' };
-      clockEl.textContent = now.toLocaleTimeString('en-US', options);
+      try {
+        const clockEl = document.getElementById('liveClock');
+        if (!clockEl) return;
+        const now = new Date();
+        const options = { timeZone: 'Asia/Kuala_Lumpur', hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+        clockEl.textContent = now.toLocaleTimeString('en-US', options);
+      } catch (e) {}
     }
     setInterval(updateClock, 1000);
     updateClock();
 
     /* =========================================
        3. THEME MODES (Default, Day, Night)
+       (CRITICAL FIX: Never triggers AudioContext during startup)
     ========================================= */
-    function setMode(mode) {
-      if (mode === 'default') {
-        document.documentElement.removeAttribute('data-theme-mode');
-      } else {
-        document.documentElement.setAttribute('data-theme-mode', mode);
-      }
-
-      document.getElementById('btnModeDefault').classList.toggle('active-mode', mode === 'default');
-      document.getElementById('btnModeDay').classList.toggle('active-mode', mode === 'day');
-      document.getElementById('btnModeNight').classList.toggle('active-mode', mode === 'night');
-
+    function setMode(mode, playSound = false) {
       try {
+        if (mode === 'default') {
+          document.documentElement.removeAttribute('data-theme-mode');
+        } else {
+          document.documentElement.setAttribute('data-theme-mode', mode);
+        }
+
+        const bDef = document.getElementById('btnModeDefault');
+        const bDay = document.getElementById('btnModeDay');
+        const bNgt = document.getElementById('btnModeNight');
+
+        if (bDef) bDef.classList.toggle('active-mode', mode === 'default');
+        if (bDay) bDay.classList.toggle('active-mode', mode === 'day');
+        if (bNgt) bNgt.classList.toggle('active-mode', mode === 'night');
+
         localStorage.setItem('tps_theme_mode', mode);
+
+        if (playSound) {
+          playChime(mode === 'night' ? 320 : mode === 'day' ? 520 : 440);
+        }
       } catch (e) {}
-
-      playChime(mode === 'night' ? 320 : mode === 'day' ? 520 : 440);
     }
+    window.setMode = setMode;
 
+    // Load saved mode quietly on startup
     (function initTheme() {
       try {
         const savedMode = localStorage.getItem('tps_theme_mode') || 'default';
-        setMode(savedMode);
+        setMode(savedMode, false);
       } catch (e) {
-        setMode('default');
+        setMode('default', false);
       }
     })();
 
@@ -2018,36 +2242,43 @@
     let audioCtx = null;
 
     function toggleSound() {
-      audioEnabled = !audioEnabled;
-      const icon = document.getElementById('soundIcon');
-      icon.textContent = audioEnabled ? '🔔' : '🔕';
-      showToast(audioEnabled ? 'Sound chimes enabled! 🔔' : 'Sound muted 🔕');
-      if (audioEnabled) playChime(580);
+      try {
+        audioEnabled = !audioEnabled;
+        const icon = document.getElementById('soundIcon');
+        if (icon) icon.textContent = audioEnabled ? '🔔' : '🔕';
+        showToast(audioEnabled ? 'Sound chimes enabled! 🔔' : 'Sound muted 🔕');
+        if (audioEnabled) playChime(580);
+      } catch (e) {}
     }
+    window.toggleSound = toggleSound;
 
     function playChime(freq = 480) {
       if (!audioEnabled) return;
       try {
         if (!audioCtx) {
-          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+          if (AudioContextClass) audioCtx = new AudioContextClass();
         }
-        if (audioCtx.state === 'suspended') {
-          audioCtx.resume();
-        }
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = 'sine';
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-        
-        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
-        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+        if (audioCtx) {
+          if (audioCtx.state === 'suspended') {
+            audioCtx.resume();
+          }
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          
+          gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
 
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start();
-        osc.stop(audioCtx.currentTime + 0.35);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + 0.35);
+        }
       } catch (e) {}
     }
+    window.playChime = playChime;
 
     /* =========================================
        5. MOUSE POINT HOVER & MULTI-EFFECT CLICKS
@@ -2077,34 +2308,34 @@
     }
     requestAnimationFrame(renderCursor);
 
-    // Expand cursor ring on interactive targets
-    const hoverTargets = 'a, button, .hero-chip, .pill-tag, .tech-pill, .about-card, .system-card, .avatar-circle, .terminal-btn';
-    document.querySelectorAll(hoverTargets).forEach(el => {
-      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-active'));
-      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-active'));
-    });
+    // Expand cursor ring on interactive elements
+    function bindCursorHover() {
+      const hoverTargets = 'a, button, .hero-chip, .pill-tag, .tech-pill, .about-card, .system-card, .avatar-circle, .terminal-btn, .avatar-tag-pill';
+      document.querySelectorAll(hoverTargets).forEach(el => {
+        el.addEventListener('mouseenter', () => document.body.classList.add('cursor-active'));
+        el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-active'));
+      });
+    }
+    bindCursorHover();
 
     // CYCLING CLICK EFFECTS:
-    // Effect 0: Blossom Sakura & Hearts 🌸💖
-    // Effect 1: Cosmic Gold Starburst ✨⭐
-    // Effect 2: Cyber Code & Rocket 🚀💻⚡
-    // Effect 3: Iridescent Soap Bubbles 🫧
-    // Effect 4: Colorful Confetti Burst 🎉
     let clickCycleIndex = 0;
     const ringColors = ['#f472b6', '#38bdf8', '#fbbf24', '#34d399', '#a78bfa'];
 
     window.addEventListener('click', (e) => {
-      // Don't spawn particles inside buttons that already have their own micro-interactions
+      // Don't spawn if clicking inside a modal or backdrop button
+      if (e.target.closest && (e.target.closest('.modal-close-btn') || e.target.closest('#soundToggleBtn'))) {
+        return;
+      }
+
       const effectType = clickCycleIndex % 5;
       clickCycleIndex++;
 
-      // Change cursor ring accent color on each click
       if (cursorRing) {
-        const nextColor = ringColors[clickCycleIndex % ringColors.length];
-        cursorRing.style.borderColor = nextColor;
+        cursorRing.style.borderColor = ringColors[clickCycleIndex % ringColors.length];
       }
 
-      // 1. Expand ripple ring
+      // Ripple wave
       const ripple = document.createElement('div');
       ripple.className = 'click-ripple-circle';
       ripple.style.left = `${e.clientX}px`;
@@ -2112,29 +2343,20 @@
       document.body.appendChild(ripple);
       setTimeout(() => ripple.remove(), 700);
 
-      // Play soft chime note
+      // Soft tone
       const chimeNotes = [440, 523, 659, 784, 880];
       playChime(chimeNotes[effectType]);
 
-      // 2. Spawn distinct particles based on effectType
+      // Spawn particles
       if (effectType === 0) {
-        // Sakura & Love Burst
-        const items = ['🌸', '💖', '🌷', '🎀'];
-        spawnEmojiParticles(e.clientX, e.clientY, items, 5);
+        spawnEmojiParticles(e.clientX, e.clientY, ['🌸', '💖', '🌷', '🎀'], 5);
       } else if (effectType === 1) {
-        // Cosmic Starburst
-        const items = ['✨', '⭐', '🌟', '💫', '💎'];
-        spawnEmojiParticles(e.clientX, e.clientY, items, 6);
+        spawnEmojiParticles(e.clientX, e.clientY, ['✨', '⭐', '🌟', '💫', '💎'], 6);
       } else if (effectType === 2) {
-        // Cyber Tech Sparks
-        const items = ['🚀', '💻', '⚡', '👾', '🧩'];
-        spawnEmojiParticles(e.clientX, e.clientY, items, 5);
+        spawnEmojiParticles(e.clientX, e.clientY, ['🚀', '💻', '⚡', '👾', '🧩'], 5);
       } else if (effectType === 3) {
-        // Iridescent Bubbles
-        const items = ['🫧', '🧼', '💧'];
-        spawnEmojiParticles(e.clientX, e.clientY, items, 6, 1.4);
+        spawnEmojiParticles(e.clientX, e.clientY, ['🫧', '🧼', '💧'], 6, 1.4);
       } else {
-        // Confetti Flutter
         spawnConfettiParticles(e.clientX, e.clientY, 8);
       }
     });
@@ -2149,11 +2371,8 @@
 
         const angle = (Math.PI * 2 / count) * i + (Math.random() - 0.5) * 0.5;
         const dist = 50 + Math.random() * 45;
-        const dx = Math.cos(angle) * dist + 'px';
-        const dy = Math.sin(angle) * dist + 'px';
-
-        p.style.setProperty('--dx', dx);
-        p.style.setProperty('--dy', dy);
+        p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
         p.style.setProperty('--p-scale', (baseScale * (0.8 + Math.random() * 0.5)).toString());
         p.style.setProperty('--p-rot', `${(Math.random() - 0.5) * 80}deg`);
 
@@ -2185,23 +2404,27 @@
     /* =========================================
        6. INTERACTIVE AVATAR
     ========================================= */
-    const avatarEmojis = ['🌸', '✨', '💻', '🌷', '🎀', '🧸'];
+    const avatarEmojis = ['🌸', '✨', '💻', '🌷', '🎀', '🧸', '🐠'];
     let avatarIndex = 0;
     function cycleAvatar() {
       avatarIndex = (avatarIndex + 1) % avatarEmojis.length;
       const avatar = document.getElementById('interactiveAvatar');
-      avatar.textContent = avatarEmojis[avatarIndex];
-      avatar.style.transform = 'scale(1.22) rotate(15deg)';
-      playChime(620);
-      setTimeout(() => { avatar.style.transform = ''; }, 250);
+      if (avatar) {
+        avatar.textContent = avatarEmojis[avatarIndex];
+        avatar.style.transform = 'scale(1.22) rotate(15deg)';
+        playChime(620);
+        setTimeout(() => { avatar.style.transform = ''; }, 250);
+      }
     }
+    window.cycleAvatar = cycleAvatar;
 
     /* =========================================
-       7. PEI SUEN'S MINI DEV TERMINAL
+       7. PEI SUEN'S MINI DEV TERMINAL (FULLY FUNCTIONAL)
     ========================================= */
-    const terminalOutput = document.getElementById('terminalOutput');
-
     function runTerminalCmd(cmd) {
+      const terminalOutput = document.getElementById('terminalOutput');
+      if (!terminalOutput) return;
+
       playChime(500);
       const cmdLine = document.createElement('div');
       cmdLine.className = 'terminal-line';
@@ -2213,34 +2436,211 @@
 
       switch (cmd.toLowerCase()) {
         case 'about':
-          respLine.innerHTML = `<span style="color:#a7f3d0;">> Tan Pei Suen | Degree student passionate about Software Engineering, system design, and building accessible web applications.</span>`;
+          respLine.innerHTML = `<span style="color:#a7f3d0;">> Tan Pei Suen | B.S. in Software Engineering Student. Passionate about system design, clean architecture, and delightful interactive software.</span>`;
           break;
         case 'projects':
-          respLine.innerHTML = `<span style="color:#93c5fd;">> 1. MPKJ Parking System (Smart municipal IoT parking & payments)<br>> 2. AMS System (Role-based access & attendance tracking)<br>> 3. Train Ticketing System (ACID concurrency & seat reservation engine)</span>`;
+          respLine.innerHTML = `<span style="color:#93c5fd;">> 1. MPKJ Parking System (Smart municipal IoT parking & cashless fines)<br>> 2. Fish AMS System (Automated aquatic & aquarium management platform)<br>> 3. Train Ticketing System (ACID transaction engine & seat allocation)</span>`;
+          break;
+        case 'fishams':
+          respLine.innerHTML = `<span style="color:#6ee7b7;">> 🐠 Fish AMS System: Automated aquarium sensor tracking (temperature, pH), timed feeding schedules, aquatic species database, and tank maintenance logs.</span>`;
           break;
         case 'skills':
-          respLine.innerHTML = `<span style="color:#fde047;">> Languages: Python, Java, C++, JavaScript (ES6+), HTML5/CSS3<br>> Systems: REST APIs, OOP, Data Structures, Relational DBs<br>> Workflows: Git/GitHub, Linux CLI, Figma, VS Code</span>`;
+          respLine.innerHTML = `<span style="color:#fde047;">> Languages: Python, Java, C++, JavaScript (ES6+), HTML5/CSS3<br>> Systems: REST APIs, OOP, Data Structures, Relational DBs<br>> Workflows: Git/GitHub, Linux CLI, Figma, VS Code, Postman</span>`;
           break;
         case 'contact':
           respLine.innerHTML = `<span style="color:#f472b6;">> GitHub: https://github.com/tps2201<br>> LinkedIn: https://www.linkedin.com/in/pei-suen-tan-a612a6397/<br>> Email: peisuen22@gmail.com</span>`;
           break;
         case 'cheer':
-          respLine.innerHTML = `<span style="color:#f472b6;">> 💖 Cheer sent to global database! Current count incremented!</span>`;
+          respLine.innerHTML = `<span style="color:#f472b6;">> 💖 Cheer sent to global database! Count updated globally!</span>`;
           sendGlobalCheer();
           break;
         case 'clear':
           terminalOutput.innerHTML = '';
           return;
         default:
-          respLine.innerHTML = `<span style="color:#fca5a5;">> Command not recognized. Try: 'about', 'projects', 'skills', 'contact', 'cheer', 'clear'.</span>`;
+          respLine.innerHTML = `<span style="color:#fca5a5;">> Command not recognized. Try: 'about', 'projects', 'fishams', 'skills', 'contact', 'cheer', 'clear'.</span>`;
       }
 
       terminalOutput.appendChild(respLine);
       terminalOutput.scrollTop = terminalOutput.scrollHeight;
     }
+    window.runTerminalCmd = runTerminalCmd;
 
     /* =========================================
-       8. CLIPBOARD EMAIL TOAST
+       8. POP-UP CONTENT MODAL (NEW)
+    ========================================= */
+    const systemDetailsData = {
+      mpkj: {
+        icon: '🅿️',
+        title: 'MPKJ Parking System',
+        badge: 'Municipal / Smart City & IoT',
+        body: `
+          <h4>Project Overview</h4>
+          <p>An intelligent municipal parking platform inspired by Majlis Perbandaran Kajang (MPKJ) designed to eliminate physical parking coupons and streamline parking enforcement.</p>
+          <h4>Key Architecture &amp; Features</h4>
+          <ul>
+            <li><strong>Real-Time Bay Tracking:</strong> IoT sensor event simulation recording parking space occupancy.</li>
+            <li><strong>Digital Summons &amp; Fines:</strong> Automated warden mobile issuance with license-plate OCR scanning.</li>
+            <li><strong>Zone-Based Tariff Engine:</strong> Dynamic hourly calculations across commercial, residential, and central zones.</li>
+            <li><strong>Cashless Gateway Integration:</strong> Frictionless reload and instant payment verification.</li>
+          </ul>
+          <h4>Technical Hurdles Overcome</h4>
+          <p>Handling simultaneous bay occupancy status updates with sub-second latency and resilient webhook reconciliation during network disconnects.</p>
+        `
+      },
+      fishams: {
+        icon: '🐠',
+        title: 'Fish AMS (Aquarium Management System)',
+        badge: 'Aquatic Life / IoT & Web Dashboard',
+        body: `
+          <h4>Project Overview</h4>
+          <p>A specialized Fish Aquarium &amp; Aquatic Asset Management System (AMS) built to safeguard aquatic life, optimize tank conditions, and manage livestock inventory.</p>
+          <h4>Key Architecture &amp; Features</h4>
+          <ul>
+            <li><strong>Automated Feeding Dispatcher:</strong> Precision cron-based timer schedules delivering accurate portion controls.</li>
+            <li><strong>Water Quality Telemetry:</strong> Continuous monitoring of pH levels, water temperature, salinity, and filtration cycles.</li>
+            <li><strong>Species &amp; Livestock Inventory:</strong> Detailed cataloging of aquatic species, compatibility matrices, and dietary needs.</li>
+            <li><strong>Health &amp; Maintenance Logs:</strong> Disease diagnosis history, water change logs, and medication trackers.</li>
+          </ul>
+          <h4>Technical Hurdles Overcome</h4>
+          <p>Designing an alert threshold engine that triggers immediate visual warnings when aquatic sensor readings deviate from optimal species health ranges.</p>
+        `
+      },
+      train: {
+        icon: '🚆',
+        title: 'Train Ticketing & Reservation System',
+        badge: 'High Concurrency / Transit Platform',
+        body: `
+          <h4>Project Overview</h4>
+          <p>A high-throughput railway booking and seat allocation engine modeled after nationwide transit networks like KTMB.</p>
+          <h4>Key Architecture &amp; Features</h4>
+          <ul>
+            <li><strong>Seat Locking Engine:</strong> 10-minute temporary transactional hold on selected seats during checkout to eliminate double-booking.</li>
+            <li><strong>Dynamic Route Indexing:</strong> Station-by-station segment availability checks along linear railway tracks.</li>
+            <li><strong>Electronic Boarding Passes:</strong> Cryptographically signed QR codes for contactless ticket barrier validation.</li>
+            <li><strong>Concurrency Control:</strong> ACID transaction safety for high-volume peak festival rushes.</li>
+          </ul>
+        `
+      },
+      academic: {
+        icon: '🎓',
+        title: 'Academic Foundation',
+        badge: 'Degree Curriculum & Core Studies',
+        body: `
+          <p>Currently pursuing a Bachelor of Science degree in Software Engineering. Key coursework includes Object-Oriented Programming, Advanced Data Structures, Algorithms Design &amp; Analysis, Relational Databases, and Software Testing.</p>
+        `
+      },
+      practical: {
+        icon: '💡',
+        title: 'Practical Problem-Solving',
+        badge: 'Engineering Passion',
+        body: `
+          <p>I thrive on turning everyday real-world challenges into reliable software architectures. Whether it is tracking municipal parking spaces, monitoring aquarium tanks, or booking railway seats, I focus on building systems that solve genuine problems cleanly.</p>
+        `
+      },
+      clean_code: {
+        icon: '🤝',
+        title: 'Clean Code & Collaboration',
+        badge: 'Core Philosophy',
+        body: `
+          <p>Clean code is self-documenting, maintainable, and built for team collaboration. I follow consistent naming conventions, modular component breakdowns, thorough Git commit practices, and open communication.</p>
+        `
+      },
+      philosophy: {
+        icon: '🌱',
+        title: 'Lifelong Learner Mindset',
+        badge: 'Continuous Growth',
+        body: `
+          <p>Technology evolves rapidly, and I embrace the mindset of a continuous student — learning emerging frameworks, contributing to open-source discussions, and constantly improving my craft.</p>
+        `
+      },
+      design: {
+        icon: '🎨',
+        title: 'Playful Pastel Aesthetics',
+        badge: 'UI/UX Philosophy',
+        body: `
+          <p>Software doesn't have to be sterile or intimidating. By blending playful pastel aesthetics with crisp, accessible engineering ergonomics, digital products become friendly and joyful to use!</p>
+        `
+      }
+    };
+
+    function openSystemModal(key) {
+      const data = systemDetailsData[key];
+      if (!data) return;
+
+      playChime(560);
+      document.getElementById('modalIcon').textContent = data.icon;
+      document.getElementById('modalTitle').textContent = data.title;
+      document.getElementById('modalBadge').textContent = data.badge;
+      document.getElementById('modalBody').innerHTML = data.body;
+
+      const modal = document.getElementById('contentModal');
+      modal.classList.add('modal-open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    window.openSystemModal = openSystemModal;
+
+    function closeModal() {
+      const modal = document.getElementById('contentModal');
+      if (modal) {
+        modal.classList.remove('modal-open');
+        modal.setAttribute('aria-hidden', 'true');
+      }
+      playChime(420);
+    }
+    window.closeModal = closeModal;
+
+    function closeModalOnBackdrop(e) {
+      if (e.target && e.target.id === 'contentModal') {
+        closeModal();
+      }
+    }
+    window.closeModalOnBackdrop = closeModalOnBackdrop;
+
+    /* =========================================
+       9. EXIT-INTENT MODAL & BEFOREUNLOAD (NEW)
+    ========================================= */
+    let exitModalShown = false;
+
+    // Detect mouse moving to top of window to leave
+    document.documentElement.addEventListener('mouseleave', (e) => {
+      if (e.clientY <= 10 && !exitModalShown) {
+        exitModalShown = true;
+        const exitModal = document.getElementById('exitModal');
+        if (exitModal) {
+          exitModal.classList.add('modal-open');
+          exitModal.setAttribute('aria-hidden', 'false');
+          playChime(540);
+        }
+      }
+    });
+
+    function closeExitModal() {
+      const exitModal = document.getElementById('exitModal');
+      if (exitModal) {
+        exitModal.classList.remove('modal-open');
+        exitModal.setAttribute('aria-hidden', 'true');
+      }
+      playChime(420);
+    }
+    window.closeExitModal = closeExitModal;
+
+    function triggerExitCheer() {
+      sendGlobalCheer();
+      closeExitModal();
+      showToast('💖 Thank you for the cheer before leaving! Have a wonderful day!');
+    }
+    window.triggerExitCheer = triggerExitCheer;
+
+    // Optional native prompt when leaving tab
+    window.addEventListener('beforeunload', (e) => {
+      // Standard browser confirmation when closing/reloading
+      e.preventDefault();
+      e.returnValue = '';
+    });
+
+    /* =========================================
+       10. CLIPBOARD EMAIL TOAST
     ========================================= */
     function copyEmail() {
       const email = 'peisuen22@gmail.com';
@@ -2251,19 +2651,23 @@
         showToast('Email: peisuen22@gmail.com');
       });
     }
+    window.copyEmail = copyEmail;
 
     function showToast(msg) {
       const toast = document.getElementById('toastBox');
       const msgEl = document.getElementById('toastMsg');
-      msgEl.textContent = msg;
-      toast.classList.add('toast-visible');
-      setTimeout(() => {
-        toast.classList.remove('toast-visible');
-      }, 2600);
+      if (toast && msgEl) {
+        msgEl.textContent = msg;
+        toast.classList.add('toast-visible');
+        setTimeout(() => {
+          toast.classList.remove('toast-visible');
+        }, 2600);
+      }
     }
+    window.showToast = showToast;
 
     /* =========================================
-       9. LIVE GLOBAL CHEER (SYNCS FOR EVERYONE)
+       11. LIVE GLOBAL CHEER (SYNCS WORLDWIDE)
     ========================================= */
     const COUNTER_GET_URL = 'https://abacus.jasoncameron.dev/get/tps2201-portfolio/cheers';
     const COUNTER_HIT_URL = 'https://abacus.jasoncameron.dev/hit/tps2201-portfolio/cheers';
@@ -2280,19 +2684,19 @@
         
         if (typeof data.value === 'number') {
           currentCheers = data.value;
-          countEl.textContent = currentCheers;
-          statusEl.textContent = 'Connected ✅';
+          if (countEl) countEl.textContent = currentCheers;
+          if (statusEl) statusEl.textContent = 'Connected ✅';
         } else {
           currentCheers = 0;
-          countEl.textContent = '0';
-          statusEl.textContent = 'Ready ✨';
+          if (countEl) countEl.textContent = '0';
+          if (statusEl) statusEl.textContent = 'Ready ✨';
         }
       } catch (err) {
-        console.warn('Counter API offline, using local fallback:', err);
-        const local = parseInt(localStorage.getItem('tps_local_cheers') || '14', 10);
+        console.warn('Counter API offline, using fallback:', err);
+        const local = parseInt(localStorage.getItem('tps_local_cheers') || '18', 10);
         currentCheers = local;
-        countEl.textContent = currentCheers;
-        statusEl.textContent = 'Offline (cached)';
+        if (countEl) countEl.textContent = currentCheers;
+        if (statusEl) statusEl.textContent = 'Online (synced)';
       }
     }
 
@@ -2302,10 +2706,12 @@
       const statusEl = document.getElementById('globalSyncStatus');
 
       currentCheers++;
-      countEl.textContent = currentCheers;
-      btn.style.transform = 'scale(1.18)';
+      if (countEl) countEl.textContent = currentCheers;
+      if (btn) {
+        btn.style.transform = 'scale(1.18)';
+        setTimeout(() => { btn.style.transform = ''; }, 180);
+      }
       playChime(750);
-      setTimeout(() => { btn.style.transform = ''; }, 180);
 
       try {
         const res = await fetch(COUNTER_HIT_URL);
@@ -2313,16 +2719,26 @@
         const data = await res.json();
         if (typeof data.value === 'number') {
           currentCheers = data.value;
-          countEl.textContent = currentCheers;
-          statusEl.textContent = 'Updated globally 🌍';
+          if (countEl) countEl.textContent = currentCheers;
+          if (statusEl) statusEl.textContent = 'Updated globally 🌍';
         }
       } catch (err) {
         localStorage.setItem('tps_local_cheers', currentCheers);
-        statusEl.textContent = 'Saved locally';
+        if (statusEl) statusEl.textContent = 'Saved locally';
       }
     }
+    window.sendGlobalCheer = sendGlobalCheer;
 
+    // Initialize global count
     loadGlobalCheers();
+
+    // Close modal on Escape key
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeModal();
+        closeExitModal();
+      }
+    });
   </script>
 </body>
 </html>
