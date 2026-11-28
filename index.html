@@ -11,8 +11,11 @@
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   
   <style>
+    /* =========================================
+       CSS VARIABLES & THEME MODES
+    ========================================= */
     :root {
-      /* Base Theme: Blossom Pink (Default) */
+      /* Mode 1: Default (Playful Pastel Blossom 🌸) */
       --bg-base: #fdfaf7;
       --bg-gradient-1: #fff1f5;
       --bg-gradient-2: #f2f7ff;
@@ -20,6 +23,9 @@
       
       --card-bg: #ffffff;
       --card-alt: #fcf9fc;
+      --nav-bg: rgba(255, 255, 255, 0.88);
+      --nav-border: rgba(255, 255, 255, 0.95);
+      
       --text-title: #2a2c39;
       --text-body: #555b70;
       --text-subtle: #828a9e;
@@ -37,7 +43,7 @@
       --pastel-yellow: #fff0bd;
       --pastel-yellow-deep: #ad7c11;
 
-      /* Dynamic Accent (changes with theme selector) */
+      /* Theme Accents */
       --theme-primary: var(--pastel-pink);
       --theme-primary-soft: var(--pastel-pink-soft);
       --theme-primary-deep: var(--pastel-pink-deep);
@@ -47,36 +53,89 @@
       --card-border: rgba(240, 230, 240, 0.9);
       --shadow-soft: 0 16px 36px -10px rgba(223, 190, 215, 0.3), 0 6px 16px -6px rgba(0, 0, 0, 0.03);
       --shadow-hover: 0 20px 45px -10px rgba(215, 175, 205, 0.45), 0 10px 20px -8px rgba(0, 0, 0, 0.06);
+      
       --radius-large: 28px;
       --radius-medium: 20px;
       --radius-small: 12px;
+      
+      --cursor-glow: rgba(232, 99, 139, 0.35);
     }
 
-    /* Alternative Themes */
-    [data-theme="matcha"] {
-      --bg-base: #f8fbf9;
-      --bg-gradient-1: #eef8f2;
-      --bg-gradient-2: #fefcf3;
-      --bg-gradient-3: #ebf6fa;
-      --theme-primary: var(--pastel-green);
-      --theme-primary-soft: #f0fbf5;
-      --theme-primary-deep: var(--pastel-green-deep);
-      --theme-secondary: var(--pastel-yellow);
-      --shadow-soft: 0 16px 36px -10px rgba(185, 222, 202, 0.35);
+    /* Mode 2: Day Mode (Fresh Sunlight ☀️) */
+    [data-theme-mode="day"] {
+      --bg-base: #f9fbfd;
+      --bg-gradient-1: #eaf4ff;
+      --bg-gradient-2: #fffdf0;
+      --bg-gradient-3: #f0fdf7;
+      
+      --card-bg: #ffffff;
+      --card-alt: #f8fafc;
+      --nav-bg: rgba(255, 255, 255, 0.92);
+      --nav-border: rgba(226, 232, 240, 0.85);
+      
+      --text-title: #0f172a;
+      --text-body: #334155;
+      --text-subtle: #64748b;
+
+      --theme-primary: #bae6fd;
+      --theme-primary-soft: #f0f9ff;
+      --theme-primary-deep: #0284c7;
+      --theme-secondary: #fef08a;
+
+      --pastel-pink: #fce7f3;
+      --pastel-pink-deep: #db2777;
+      --pastel-blue: #e0f2fe;
+      --pastel-blue-deep: #0284c7;
+      --pastel-green: #dcfce7;
+      --pastel-green-deep: #16a34a;
+      --pastel-yellow: #fef9c3;
+      --pastel-yellow-deep: #ca8a04;
+
+      --card-border: rgba(226, 232, 240, 0.95);
+      --shadow-soft: 0 14px 30px -10px rgba(15, 23, 42, 0.08), 0 4px 10px rgba(0, 0, 0, 0.02);
+      --shadow-hover: 0 20px 40px -10px rgba(15, 23, 42, 0.15), 0 8px 16px rgba(0, 0, 0, 0.04);
+      --cursor-glow: rgba(2, 132, 199, 0.35);
     }
 
-    [data-theme="cloud"] {
-      --bg-base: #f7fafe;
-      --bg-gradient-1: #edf5ff;
-      --bg-gradient-2: #fdf5ff;
-      --bg-gradient-3: #f3f8ff;
-      --theme-primary: var(--pastel-blue);
-      --theme-primary-soft: #f0f8ff;
-      --theme-primary-deep: var(--pastel-blue-deep);
-      --theme-secondary: var(--pastel-purple);
-      --shadow-soft: 0 16px 36px -10px rgba(190, 215, 240, 0.4);
+    /* Mode 3: Night Mode (Cozy Midnight Pastel 🌙) */
+    [data-theme-mode="night"] {
+      --bg-base: #141724;
+      --bg-gradient-1: #1e2238;
+      --bg-gradient-2: #181d2f;
+      --bg-gradient-3: #221b2f;
+      
+      --card-bg: #1c2033;
+      --card-alt: #232840;
+      --nav-bg: rgba(28, 32, 51, 0.9);
+      --nav-border: rgba(255, 255, 255, 0.1);
+      
+      --text-title: #f8fafc;
+      --text-body: #cbd5e1;
+      --text-subtle: #94a3b8;
+
+      --theme-primary: #3d2c47;
+      --theme-primary-soft: #282136;
+      --theme-primary-deep: #f472b6;
+      --theme-secondary: #c084fc;
+
+      --pastel-pink: #382433;
+      --pastel-pink-deep: #f472b6;
+      --pastel-blue: #1c324a;
+      --pastel-blue-deep: #60a5fa;
+      --pastel-green: #1a382c;
+      --pastel-green-deep: #4ade80;
+      --pastel-yellow: #3c341e;
+      --pastel-yellow-deep: #facc15;
+
+      --card-border: rgba(255, 255, 255, 0.08);
+      --shadow-soft: 0 16px 36px -10px rgba(0, 0, 0, 0.5);
+      --shadow-hover: 0 20px 45px -10px rgba(0, 0, 0, 0.7);
+      --cursor-glow: rgba(244, 114, 182, 0.45);
     }
 
+    /* =========================================
+       GLOBAL RESET & BASE STYLES
+    ========================================= */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -96,17 +155,87 @@
       line-height: 1.65;
       position: relative;
       overflow-x: hidden;
-      transition: background 0.4s ease;
+      transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    /* Floating Ambient Blobs */
+    /* =========================================
+       MOUSE POINT HOVER / CUSTOM CURSOR
+    ========================================= */
+    .custom-cursor-dot,
+    .custom-cursor-ring {
+      pointer-events: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      border-radius: 50%;
+      z-index: 9999;
+      transform: translate(-50%, -50%);
+      transition: opacity 0.25s ease, transform 0.15s ease-out;
+    }
+
+    .custom-cursor-dot {
+      width: 10px;
+      height: 10px;
+      background-color: var(--theme-primary-deep);
+      box-shadow: 0 0 12px var(--cursor-glow);
+    }
+
+    .custom-cursor-ring {
+      width: 36px;
+      height: 36px;
+      border: 2px dashed var(--theme-primary-deep);
+      background-color: transparent;
+      opacity: 0.65;
+      transition: width 0.25s ease, height 0.25s ease, transform 0.18s ease-out, border-color 0.25s ease;
+    }
+
+    /* Cursor Expand on Hover */
+    .cursor-active .custom-cursor-ring {
+      width: 54px;
+      height: 54px;
+      background-color: var(--cursor-glow);
+      border-style: solid;
+      opacity: 0.9;
+    }
+
+    /* Click Sparkle Particles */
+    .sparkle-particle {
+      position: fixed;
+      pointer-events: none;
+      font-size: 1.1rem;
+      z-index: 10000;
+      animation: sparkleFloat 0.75s ease-out forwards;
+      user-select: none;
+    }
+
+    @keyframes sparkleFloat {
+      0% {
+        transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
+        opacity: 1;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(35deg);
+        opacity: 0;
+      }
+    }
+
+    /* Hide custom cursor on mobile touch screens */
+    @media (pointer: coarse) {
+      .custom-cursor-dot,
+      .custom-cursor-ring {
+        display: none !important;
+      }
+    }
+
+    /* Floating Ambient Background Blobs */
     .ambient-blob {
       position: fixed;
       border-radius: 50%;
-      filter: blur(70px);
+      filter: blur(80px);
       z-index: -1;
       pointer-events: none;
-      opacity: 0.5;
+      opacity: 0.45;
+      transition: background-color 0.4s ease;
     }
 
     .blob-1 {
@@ -143,7 +272,7 @@
     }
 
     /* =========================================
-       NAVIGATION BAR
+       NAVIGATION BAR WITH THEME SWITCHER
     ========================================= */
     .navbar {
       position: sticky;
@@ -154,16 +283,16 @@
     }
 
     .nav-inner {
-      background: rgba(255, 255, 255, 0.88);
+      background: var(--nav-bg);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
-      border: 2px solid rgba(255, 255, 255, 0.95);
+      border: 2px solid var(--nav-border);
       border-radius: 999px;
       padding: 0.6rem 1.4rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      box-shadow: 0 10px 25px -5px rgba(220, 185, 205, 0.25), 0 4px 10px rgba(0, 0, 0, 0.02);
+      box-shadow: var(--shadow-soft);
       transition: all 0.3s ease;
     }
 
@@ -180,7 +309,7 @@
     }
 
     .nav-logo:hover {
-      transform: scale(1.04);
+      transform: scale(1.05);
     }
 
     .nav-links {
@@ -211,29 +340,43 @@
       gap: 0.75rem;
     }
 
-    .theme-picker {
+    /* 3-Mode Switcher: Default 🌸, Day ☀️, Night 🌙 */
+    .mode-switch-group {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
-      background: var(--bg-base);
-      padding: 0.25rem 0.45rem;
+      background: var(--card-alt);
+      border: 1px solid var(--card-border);
       border-radius: 999px;
-      border: 1px solid rgba(220, 200, 220, 0.4);
+      padding: 0.2rem 0.35rem;
+      gap: 0.2rem;
     }
 
-    .theme-btn {
-      background: none;
+    .mode-btn {
+      background: transparent;
       border: none;
-      font-size: 1rem;
-      padding: 0.2rem;
-      border-radius: 50%;
+      font-size: 0.95rem;
+      padding: 0.3rem 0.55rem;
+      border-radius: 999px;
       cursor: pointer;
-      line-height: 1;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-weight: 600;
+      font-size: 0.82rem;
+      color: var(--text-subtle);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .theme-btn:hover {
-      transform: scale(1.25);
+    .mode-btn:hover {
+      color: var(--text-title);
+      transform: scale(1.05);
+    }
+
+    .mode-btn.active-mode {
+      background: var(--card-bg);
+      color: var(--theme-primary-deep);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
     }
 
     .nav-btn {
@@ -253,11 +396,11 @@
 
     .nav-btn:hover {
       transform: translateY(-2px) scale(1.03);
-      box-shadow: 0 6px 14px rgba(232, 99, 139, 0.25);
+      box-shadow: 0 6px 14px var(--cursor-glow);
     }
 
     /* =========================================
-       HERO SECTION (WEBSITE VERSION)
+       HERO SECTION
     ========================================= */
     .hero-section {
       padding: 3rem 0 4rem;
@@ -274,15 +417,15 @@
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(255, 255, 255, 0.95);
-      border: 2px solid var(--theme-primary);
+      background: var(--card-bg);
+      border: 2px solid var(--theme-primary-deep);
       padding: 0.4rem 1.1rem;
       border-radius: 999px;
       font-size: 0.88rem;
       font-weight: 600;
       color: var(--theme-primary-deep);
       margin-bottom: 1.25rem;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+      box-shadow: var(--shadow-soft);
     }
 
     .hero-badge-dot {
@@ -340,7 +483,7 @@
     }
 
     .hero-chip {
-      background: #ffffff;
+      background: var(--card-bg);
       border: 1px solid var(--card-border);
       padding: 0.35rem 0.85rem;
       border-radius: 12px;
@@ -348,6 +491,12 @@
       font-weight: 600;
       color: var(--text-body);
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.02);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .hero-chip:hover {
+      transform: translateY(-2px);
+      border-color: var(--theme-primary-deep);
     }
 
     .hero-actions {
@@ -369,20 +518,20 @@
       font-weight: 600;
       padding: 0.9rem 1.8rem;
       border-radius: 999px;
-      box-shadow: 0 10px 22px -5px rgba(232, 99, 139, 0.4);
+      box-shadow: 0 10px 22px -5px var(--cursor-glow);
       transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .btn-main:hover {
       transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 14px 28px -5px rgba(232, 99, 139, 0.55);
+      box-shadow: 0 14px 28px -5px var(--cursor-glow);
     }
 
     .btn-secondary {
       display: inline-flex;
       align-items: center;
       gap: 0.6rem;
-      background: #ffffff;
+      background: var(--card-bg);
       color: var(--text-title);
       text-decoration: none;
       font-family: 'Fredoka', cursive, sans-serif;
@@ -391,17 +540,17 @@
       padding: 0.9rem 1.6rem;
       border-radius: 999px;
       border: 2px solid var(--card-border);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
+      box-shadow: var(--shadow-soft);
       transition: all 0.28s ease;
     }
 
     .btn-secondary:hover {
       border-color: var(--theme-primary-deep);
       transform: translateY(-3px);
-      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+      box-shadow: var(--shadow-hover);
     }
 
-    /* Hero Avatar Card Component */
+    /* Hero Avatar Card */
     .hero-visual {
       position: relative;
       display: flex;
@@ -409,16 +558,16 @@
     }
 
     .avatar-card {
-      background: #ffffff;
+      background: var(--card-bg);
       border-radius: 36px;
       padding: 2.5rem 2rem;
-      border: 4px solid #ffffff;
+      border: 4px solid var(--card-border);
       box-shadow: var(--shadow-soft);
       text-align: center;
       width: 100%;
       max-width: 340px;
       position: relative;
-      transition: transform 0.4s ease;
+      transition: transform 0.4s ease, border-color 0.4s ease;
     }
 
     .avatar-card:hover {
@@ -438,7 +587,7 @@
       font-weight: 700;
       padding: 0.35rem 1rem;
       border-radius: 999px;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
       white-space: nowrap;
     }
 
@@ -452,8 +601,8 @@
       justify-content: center;
       font-size: 3.6rem;
       margin: 0.8rem auto 1.25rem;
-      border: 5px solid #ffffff;
-      box-shadow: 0 10px 24px rgba(232, 99, 139, 0.25);
+      border: 5px solid var(--card-bg);
+      box-shadow: 0 10px 24px var(--cursor-glow);
       cursor: pointer;
       user-select: none;
       transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -478,10 +627,10 @@
       margin-bottom: 1.25rem;
     }
 
-    /* Floating Badges around Avatar */
     .floating-sticker {
       position: absolute;
-      background: #ffffff;
+      background: var(--card-bg);
+      color: var(--text-title);
       padding: 0.5rem 0.9rem;
       border-radius: 16px;
       font-size: 0.82rem;
@@ -489,8 +638,8 @@
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
-      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.07);
-      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow: var(--shadow-soft);
+      border: 2px solid var(--card-border);
       animation: floatBadge 4s ease-in-out infinite alternate;
     }
 
@@ -526,7 +675,7 @@
       display: inline-block;
       background: var(--theme-primary-soft);
       color: var(--theme-primary-deep);
-      border: 1px solid var(--theme-primary);
+      border: 1px solid var(--theme-primary-deep);
       font-family: 'Fredoka', cursive, sans-serif;
       font-size: 0.9rem;
       font-weight: 600;
@@ -546,7 +695,7 @@
     .section-lead {
       font-size: 1.05rem;
       color: var(--text-body);
-      max-width: 600px;
+      max-width: 620px;
       margin: 0 auto;
     }
 
@@ -560,7 +709,7 @@
     }
 
     .about-card {
-      background: #ffffff;
+      background: var(--card-bg);
       border-radius: var(--radius-medium);
       padding: 2rem 1.75rem;
       border: 2px solid var(--card-border);
@@ -571,7 +720,7 @@
     .about-card:hover {
       transform: translateY(-6px);
       box-shadow: var(--shadow-hover);
-      border-color: var(--pastel-pink);
+      border-color: var(--theme-primary-deep);
     }
 
     .about-icon {
@@ -583,7 +732,7 @@
       justify-content: center;
       font-size: 1.8rem;
       margin-bottom: 1.25rem;
-      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.04);
     }
 
     .about-card:nth-child(1) .about-icon { background: var(--pastel-pink); }
@@ -605,13 +754,15 @@
     }
 
     /* =========================================
-       3 THINGS I'M LEARNING SECTION
+       3 THINGS I'M LEARNING SECTION (PROJECTS/SYSTEMS)
     ========================================= */
     .learning-section {
-      background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.65) 100%);
+      background: var(--card-alt);
+      border: 2px solid var(--card-border);
       border-radius: 36px;
       padding: 4.5rem 2rem;
       margin: 1rem 0;
+      box-shadow: var(--shadow-soft);
     }
 
     .learning-cards-grid {
@@ -621,10 +772,10 @@
     }
 
     .learning-card {
-      background: #ffffff;
+      background: var(--card-bg);
       border-radius: var(--radius-large);
       padding: 2.25rem 1.8rem;
-      border: 3px solid #ffffff;
+      border: 3px solid var(--card-border);
       box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
@@ -672,9 +823,9 @@
       letter-spacing: 0.04em;
     }
 
-    .card-1 .learning-badge { background: #ffe4ec; color: var(--pastel-pink-deep); }
-    .card-2 .learning-badge { background: #e2f2ff; color: var(--pastel-blue-deep); }
-    .card-3 .learning-badge { background: #e0f8ed; color: var(--pastel-green-deep); }
+    .card-1 .learning-badge { background: var(--pastel-pink); color: var(--pastel-pink-deep); }
+    .card-2 .learning-badge { background: var(--pastel-blue); color: var(--pastel-blue-deep); }
+    .card-3 .learning-badge { background: var(--pastel-green); color: var(--pastel-green-deep); }
 
     .learning-card h3 {
       font-family: 'Fredoka', cursive, sans-serif;
@@ -697,7 +848,7 @@
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
-      border-top: 1px dashed rgba(220, 200, 220, 0.6);
+      border-top: 1px dashed var(--card-border);
       padding-top: 1.25rem;
     }
 
@@ -705,13 +856,13 @@
       font-size: 0.8rem;
       font-weight: 600;
       color: var(--text-subtle);
-      background: var(--bg-base);
+      background: var(--card-alt);
       padding: 0.25rem 0.65rem;
       border-radius: 8px;
     }
 
     /* =========================================
-       CONNECT & SOCIAL SECTION
+       CONNECT & SOCIAL SECTION + GLOBAL CHEER
     ========================================= */
     .connect-grid {
       display: grid;
@@ -721,7 +872,7 @@
     }
 
     .social-banner-card {
-      background: #ffffff;
+      background: var(--card-bg);
       border-radius: var(--radius-large);
       padding: 2.25rem;
       border: 3px solid var(--card-border);
@@ -737,14 +888,6 @@
     .social-banner-card:hover {
       transform: translateY(-6px);
       box-shadow: var(--shadow-hover);
-    }
-
-    .social-banner-card.github-card {
-      border-color: rgba(36, 41, 47, 0.15);
-    }
-
-    .social-banner-card.linkedin-card {
-      border-color: rgba(0, 119, 181, 0.2);
     }
 
     .social-header-row {
@@ -833,24 +976,25 @@
       box-shadow: 0 8px 18px rgba(0, 119, 181, 0.35);
     }
 
-    /* Cheer Widget */
+    /* Global Cheer Box (Syncs with Cloud API) */
     .cheer-widget-card {
-      background: linear-gradient(135deg, #ffffff, #fff7fb);
-      border: 3px dashed var(--pastel-pink);
+      background: var(--card-bg);
+      border: 3px dashed var(--theme-primary-deep);
       border-radius: var(--radius-large);
-      padding: 2rem 2.5rem;
+      padding: 2.2rem 2.5rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 1.5rem;
       box-shadow: var(--shadow-soft);
+      position: relative;
     }
 
     .cheer-info h4 {
       font-family: 'Fredoka', cursive, sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.3rem;
       color: var(--text-title);
-      margin-bottom: 0.25rem;
+      margin-bottom: 0.35rem;
     }
 
     .cheer-info p {
@@ -858,43 +1002,54 @@
       color: var(--text-body);
     }
 
+    .cheer-status-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.78rem;
+      color: var(--theme-primary-deep);
+      font-weight: 600;
+      margin-top: 0.35rem;
+    }
+
     .interactive-cheer-btn {
-      background: #ffffff;
+      background: var(--card-bg);
       border: 2px solid var(--theme-primary-deep);
       border-radius: 999px;
-      padding: 0.65rem 1.4rem;
+      padding: 0.75rem 1.6rem;
       font-family: 'Fredoka', cursive, sans-serif;
-      font-size: 1.05rem;
+      font-size: 1.1rem;
       font-weight: 600;
       color: var(--theme-primary-deep);
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 0.5rem;
-      box-shadow: 0 6px 14px rgba(232, 99, 139, 0.2);
-      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      gap: 0.6rem;
+      box-shadow: 0 6px 16px var(--cursor-glow);
+      transition: all 0.22s cubic-bezier(0.34, 1.56, 0.64, 1);
       white-space: nowrap;
     }
 
     .interactive-cheer-btn:hover {
       background: var(--theme-primary-deep);
       color: #ffffff;
-      transform: scale(1.06);
+      transform: scale(1.08);
+      box-shadow: 0 10px 24px var(--cursor-glow);
     }
 
     .interactive-cheer-btn:active {
-      transform: scale(0.96);
+      transform: scale(0.95);
     }
 
     /* =========================================
        FOOTER
     ========================================= */
     footer {
-      border-top: 2px solid rgba(220, 200, 220, 0.3);
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(10px);
+      border-top: 2px solid var(--card-border);
+      background: var(--card-bg);
       padding: 3rem 0 2rem;
       margin-top: 3rem;
+      transition: background-color 0.35s ease;
     }
 
     .footer-inner {
@@ -936,7 +1091,7 @@
     }
 
     .footer-bottom {
-      border-top: 1px solid rgba(220, 200, 220, 0.3);
+      border-top: 1px solid var(--card-border);
       padding-top: 1.5rem;
       display: flex;
       justify-content: space-between;
@@ -948,8 +1103,8 @@
     }
 
     .version-tag {
-      background: var(--bg-base);
-      border: 1px solid rgba(200, 180, 210, 0.4);
+      background: var(--card-alt);
+      border: 1px solid var(--card-border);
       padding: 0.25rem 0.65rem;
       border-radius: 999px;
       font-size: 0.78rem;
@@ -995,7 +1150,7 @@
       }
 
       .nav-links {
-        display: none; /* Keep clean and minimal on small phones */
+        display: none;
       }
 
       .hero-title {
@@ -1021,6 +1176,10 @@
 </head>
 <body>
 
+  <!-- Custom Mouse Point Hover Cursor Elements -->
+  <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="custom-cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
   <!-- Ambient Decorative Background Blobs -->
   <div class="ambient-blob blob-1" aria-hidden="true"></div>
   <div class="ambient-blob blob-2" aria-hidden="true"></div>
@@ -1043,22 +1202,28 @@
         </ul>
 
         <div class="nav-actions">
-          <!-- Theme Switcher -->
-          <div class="theme-picker" aria-label="Pastel color schemes">
-            <button class="theme-btn" onclick="setTheme('default')" title="Blossom Theme" aria-label="Blossom Theme">🌸</button>
-            <button class="theme-btn" onclick="setTheme('matcha')" title="Matcha Theme" aria-label="Matcha Theme">🍵</button>
-            <button class="theme-btn" onclick="setTheme('cloud')" title="Cloud Theme" aria-label="Cloud Theme">☁️</button>
+          <!-- 3-Mode Theme Selector: Default 🌸, Day ☀️, Night 🌙 -->
+          <div class="mode-switch-group" role="group" aria-label="Theme mode switcher">
+            <button class="mode-btn active-mode" id="btnModeDefault" onclick="setMode('default')" title="Default Pastel Mode" aria-label="Default Pastel Mode">
+              <span>🌸</span> Default
+            </button>
+            <button class="mode-btn" id="btnModeDay" onclick="setMode('day')" title="Day Mode" aria-label="Day Mode">
+              <span>☀️</span> Day
+            </button>
+            <button class="mode-btn" id="btnModeNight" onclick="setMode('night')" title="Night Mode" aria-label="Night Mode">
+              <span>🌙</span> Night
+            </button>
           </div>
 
           <a href="#connect" class="nav-btn">
-            <span>📫 Let's Connect</span>
+            <span>📫 Connect</span>
           </a>
         </div>
       </nav>
     </div>
   </header>
 
-  <!-- Hero Section (Website Version) -->
+  <!-- Hero Section -->
   <section class="hero-section" id="home">
     <div class="site-container">
       <div class="hero-grid">
@@ -1075,21 +1240,21 @@
           </h1>
 
           <p class="hero-subtitle">
-            Welcome to my personal homepage! I'm an undergraduate passionate about Software Engineering, dedicated to turning thoughtful ideas into clean, reliable, and user-friendly digital experiences.
+            Welcome to my personal homepage! I'm an undergraduate passionate about Software Engineering, dedicated to turning thoughtful ideas into clean, reliable, and user-friendly digital systems.
           </p>
 
           <!-- Quick Skills & Interest Chips -->
           <div class="hero-chips">
             <span class="hero-chip">🌱 Lifelong Learner</span>
-            <span class="hero-chip">💻 Web &amp; Systems</span>
-            <span class="hero-chip">🧩 Problem Solver</span>
-            <span class="hero-chip">🎨 Pastel Lover</span>
+            <span class="hero-chip">🅿️ MPKJ Smart Parking</span>
+            <span class="hero-chip">📋 AMS Systems</span>
+            <span class="hero-chip">🚆 Train Ticketing</span>
           </div>
 
           <!-- Hero Action Buttons -->
           <div class="hero-actions">
             <a href="#learning" class="btn-main">
-              <span>Explore What I'm Learning</span>
+              <span>Explore My Learning</span>
               <span>↓</span>
             </a>
             <a href="#connect" class="btn-secondary">
@@ -1116,7 +1281,7 @@
               <span>💻</span> Code &amp; Build
             </div>
             <div class="floating-sticker sticker-right">
-              <span>✨</span> Clean Design
+              <span>✨</span> Clean Systems
             </div>
           </div>
         </div>
@@ -1141,30 +1306,30 @@
           <div class="about-icon" aria-hidden="true">🎓</div>
           <h3>Degree Journey</h3>
           <p>
-            Currently pursuing my degree with a focus on Software Engineering, mastering fundamental computer science principles and engineering methodologies.
+            Currently pursuing my degree in Software Engineering, building strong foundations in system architecture, algorithm optimization, and software development lifecycles.
           </p>
         </div>
 
         <div class="about-card">
           <div class="about-icon" aria-hidden="true">💡</div>
-          <h3>Curiosity-Driven</h3>
+          <h3>Real-World Systems</h3>
           <p>
-            Driven by curiosity to understand how software works under the hood — from responsive web layouts to algorithmic efficiency and system reliability.
+            Driven by curiosity to solve everyday practical challenges — from municipal parking management to organizational tracking and high-concurrency transit booking.
           </p>
         </div>
 
         <div class="about-card">
           <div class="about-icon" aria-hidden="true">🤝</div>
-          <h3>Open Collaboration</h3>
+          <h3>Continuous Growth</h3>
           <p>
-            Excited about open source, collaborative coding on GitHub, and continuously refining my code quality through feedback and hands-on projects.
+            Always eager to explore modern software stacks, write clean modular code, and collaborate with developers on impactful open-source projects.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 3 Things I'm Learning Section -->
+  <!-- 3 Things I'm Learning Section (Updated: MPKJ Parking System, AMS System, Train Ticketing System) -->
   <section id="learning">
     <div class="site-container">
       <div class="learning-section">
@@ -1173,63 +1338,63 @@
           <span class="section-tag">📚 Current Focus</span>
           <h2 class="section-title">3 Things I'm Learning</h2>
           <p class="section-lead">
-            Every day is a chance to level up. Here are three key areas I am actively studying and building projects in.
+            Here are three key real-world systems I am actively studying, designing, and building as part of my software engineering journey.
           </p>
         </div>
 
         <div class="learning-cards-grid">
           
-          <!-- Learning Item 1 -->
+          <!-- System 1: MPKJ Parking System -->
           <article class="learning-card card-1">
             <div class="learning-card-top">
-              <div class="learning-card-icon" aria-hidden="true">💻</div>
-              <span class="learning-badge">Active Focus</span>
+              <div class="learning-card-icon" aria-hidden="true">🅿️</div>
+              <span class="learning-badge">Municipal / IoT</span>
             </div>
-            <h3>Modern Web &amp; Frontend</h3>
+            <h3>MPKJ Parking System</h3>
             <p>
-              Crafting responsive, accessible web layouts with semantic HTML, fluid modern CSS architectures, and interactive vanilla JavaScript.
+              Studying and architecting a smart municipal parking system inspired by MPKJ (Majlis Perbandaran Kajang) — exploring bay availability tracking, digital parking summons, zone-based rate calculation, and cashless payment gateway integration.
             </p>
             <div class="learning-pills">
-              <span class="pill-tag">#HTML5</span>
-              <span class="pill-tag">#CSSGrid&amp;Flex</span>
-              <span class="pill-tag">#JavaScript</span>
-              <span class="pill-tag">#UIUX</span>
+              <span class="pill-tag">#SmartParking</span>
+              <span class="pill-tag">#IoT</span>
+              <span class="pill-tag">#PaymentGateway</span>
+              <span class="pill-tag">#DatabaseDesign</span>
             </div>
           </article>
 
-          <!-- Learning Item 2 -->
+          <!-- System 2: AMS System -->
           <article class="learning-card card-2">
             <div class="learning-card-top">
-              <div class="learning-card-icon" aria-hidden="true">🧩</div>
-              <span class="learning-badge">Core Foundation</span>
+              <div class="learning-card-icon" aria-hidden="true">📋</div>
+              <span class="learning-badge">Enterprise / Web</span>
             </div>
-            <h3>Data Structures &amp; Algorithms</h3>
+            <h3>AMS System</h3>
             <p>
-              Deepening computational problem-solving, algorithmic efficiency (Time &amp; Space Complexity), and foundational CS algorithms.
+              Building an Attendance &amp; Asset Management System (AMS) focusing on role-based access control (RBAC), secure staff/student check-in tracking, automated attendance analytics, and administrative management portals.
             </p>
             <div class="learning-pills">
-              <span class="pill-tag">#DataStructures</span>
-              <span class="pill-tag">#Algorithms</span>
-              <span class="pill-tag">#ProblemSolving</span>
-              <span class="pill-tag">#CSFundamentals</span>
+              <span class="pill-tag">#AttendanceSystem</span>
+              <span class="pill-tag">#RBAC</span>
+              <span class="pill-tag">#RESTfulAPI</span>
+              <span class="pill-tag">#AdminDashboard</span>
             </div>
           </article>
 
-          <!-- Learning Item 3 -->
+          <!-- System 3: Train Ticketing System -->
           <article class="learning-card card-3">
             <div class="learning-card-top">
-              <div class="learning-card-icon" aria-hidden="true">⚙️</div>
-              <span class="learning-badge">Best Practices</span>
+              <div class="learning-card-icon" aria-hidden="true">🚆</div>
+              <span class="learning-badge">High Concurrency</span>
             </div>
-            <h3>Software Engineering Principles</h3>
+            <h3>Train Ticketing System</h3>
             <p>
-              Embracing clean code conventions, modular system design, version control workflows with Git &amp; GitHub, and collaborative engineering.
+              Designing a scalable railway booking &amp; ticketing platform (inspired by transit networks like KTMB) — exploring train schedule queries, interactive seat allocation algorithms, transactional safety, and QR-code electronic boarding passes.
             </p>
             <div class="learning-pills">
-              <span class="pill-tag">#CleanCode</span>
-              <span class="pill-tag">#Git&amp;GitHub</span>
-              <span class="pill-tag">#ModularDesign</span>
-              <span class="pill-tag">#BestPractices</span>
+              <span class="pill-tag">#SeatReservation</span>
+              <span class="pill-tag">#BookingEngine</span>
+              <span class="pill-tag">#Concurrency</span>
+              <span class="pill-tag">#QRBoarding</span>
             </div>
           </article>
 
@@ -1239,7 +1404,7 @@
     </div>
   </section>
 
-  <!-- Connect Section -->
+  <!-- Connect Section + Live Global Cheer -->
   <section id="connect">
     <div class="site-container">
       
@@ -1303,15 +1468,19 @@
 
       </div>
 
-      <!-- Playful Cheer Box -->
+      <!-- Live Global Cheer Widget (Synchronized for Everyone) -->
       <div class="cheer-widget-card">
         <div class="cheer-info">
           <h4>Enjoying your visit to my website? 💖</h4>
-          <p>Leave a friendly cheer to brighten my day!</p>
+          <p>Leave a friendly cheer! This counter is live and shared with all visitors worldwide.</p>
+          <div class="cheer-status-badge">
+            <span>🌐 Live Global Count:</span>
+            <span id="globalSyncStatus">Syncing...</span>
+          </div>
         </div>
-        <button class="interactive-cheer-btn" id="cheerBtn" onclick="incrementCheer()" aria-label="Send a cheer">
+        <button class="interactive-cheer-btn" id="cheerBtn" onclick="sendGlobalCheer(event)" aria-label="Send a global cheer">
           <span>✨ Give a Cheer</span>
-          <span id="cheerCount">0</span>
+          <span id="cheerCount">...</span>
         </button>
       </div>
 
@@ -1337,46 +1506,184 @@
 
       <div class="footer-bottom">
         <p>© 2026 Tan Pei Suen · Hosted on GitHub Pages</p>
-        <span class="version-tag">Website v1.2</span>
+        <span class="version-tag">Website v1.3</span>
       </div>
     </div>
   </footer>
 
-  <!-- Vanilla Scripts -->
+  <!-- =========================================
+       VANILLA JAVASCRIPT: THEMES, CURSOR, CHEER
+  ========================================= -->
   <script>
-    // Theme Switcher
-    function setTheme(theme) {
-      if (theme === 'default') {
-        document.documentElement.removeAttribute('data-theme');
+    /* =========================================
+       1. THEME MODES (Default, Day, Night)
+    ========================================= */
+    function setMode(mode) {
+      if (mode === 'default') {
+        document.documentElement.removeAttribute('data-theme-mode');
       } else {
-        document.documentElement.setAttribute('data-theme', theme);
+        document.documentElement.setAttribute('data-theme-mode', mode);
       }
+
+      // Update button active states
+      document.getElementById('btnModeDefault').classList.toggle('active-mode', mode === 'default');
+      document.getElementById('btnModeDay').classList.toggle('active-mode', mode === 'day');
+      document.getElementById('btnModeNight').classList.toggle('active-mode', mode === 'night');
+
+      // Persist in localStorage
+      try {
+        localStorage.setItem('tps_theme_mode', mode);
+      } catch (e) {}
     }
 
-    // Interactive Avatar Wave
+    // Load saved mode on startup
+    (function initTheme() {
+      try {
+        const savedMode = localStorage.getItem('tps_theme_mode') || 'default';
+        setMode(savedMode);
+      } catch (e) {
+        setMode('default');
+      }
+    })();
+
+    /* =========================================
+       2. MOUSE POINT HOVER / CUSTOM CURSOR
+    ========================================= */
+    const cursorDot = document.getElementById('cursorDot');
+    const cursorRing = document.getElementById('cursorRing');
+    let mouseX = -100, mouseY = -100;
+    let ringX = -100, ringY = -100;
+
+    // Follow mouse pointer
+    window.addEventListener('mousemove', (e) => {
+      mouseX = e.clientX;
+      mouseY = e.clientY;
+      if (cursorDot) {
+        cursorDot.style.left = `${mouseX}px`;
+        cursorDot.style.top = `${mouseY}px`;
+      }
+    });
+
+    // Smooth interpolated movement for follower ring
+    function renderCursor() {
+      ringX += (mouseX - ringX) * 0.22;
+      ringY += (mouseY - ringY) * 0.22;
+      if (cursorRing) {
+        cursorRing.style.left = `${ringX}px`;
+        cursorRing.style.top = `${ringY}px`;
+      }
+      requestAnimationFrame(renderCursor);
+    }
+    requestAnimationFrame(renderCursor);
+
+    // Expand cursor ring when hovering over interactive elements
+    const hoverTargets = 'a, button, .hero-chip, .pill-tag, .about-card, .learning-card, .avatar-circle';
+    document.querySelectorAll(hoverTargets).forEach(el => {
+      el.addEventListener('mouseenter', () => document.body.classList.add('cursor-active'));
+      el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-active'));
+    });
+
+    // Playful click sparkle burst
+    window.addEventListener('click', (e) => {
+      const sparkles = ['✨', '🌸', '💖', '⭐', '💫'];
+      for (let i = 0; i < 4; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'sparkle-particle';
+        particle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+        particle.style.left = `${e.clientX}px`;
+        particle.style.top = `${e.clientY}px`;
+        
+        const dx = (Math.random() - 0.5) * 80 + 'px';
+        const dy = (Math.random() - 0.5) * 80 + 'px';
+        particle.style.setProperty('--dx', dx);
+        particle.style.setProperty('--dy', dy);
+
+        document.body.appendChild(particle);
+        setTimeout(() => particle.remove(), 750);
+      }
+    });
+
+    /* =========================================
+       3. INTERACTIVE AVATAR
+    ========================================= */
     const emojis = ['🌸', '✨', '💻', '🌷', '🎀', '🧸'];
     let emojiIndex = 0;
     function cycleAvatar() {
       emojiIndex = (emojiIndex + 1) % emojis.length;
       const avatar = document.getElementById('interactiveAvatar');
       avatar.textContent = emojis[emojiIndex];
-      avatar.style.transform = 'scale(1.2) rotate(15deg)';
+      avatar.style.transform = 'scale(1.22) rotate(15deg)';
       setTimeout(() => {
         avatar.style.transform = '';
       }, 250);
     }
 
-    // Cheer Counter
-    let cheerTotal = 0;
-    function incrementCheer() {
-      cheerTotal++;
-      document.getElementById('cheerCount').textContent = cheerTotal;
-      const btn = document.getElementById('cheerBtn');
-      btn.style.transform = 'scale(1.15)';
-      setTimeout(() => {
-        btn.style.transform = '';
-      }, 150);
+    /* =========================================
+       4. LIVE GLOBAL CHEER (SYNCS FOR EVERYONE)
+    ========================================= */
+    const COUNTER_GET_URL = 'https://abacus.jasoncameron.dev/get/tps2201-portfolio/cheers';
+    const COUNTER_HIT_URL = 'https://abacus.jasoncameron.dev/hit/tps2201-portfolio/cheers';
+    let currentCheers = 0;
+
+    // Fetch initial global count on load
+    async function loadGlobalCheers() {
+      const countEl = document.getElementById('cheerCount');
+      const statusEl = document.getElementById('globalSyncStatus');
+      
+      try {
+        const res = await fetch(COUNTER_GET_URL);
+        if (!res.ok) throw new Error('Network error');
+        const data = await res.json();
+        
+        if (typeof data.value === 'number') {
+          currentCheers = data.value;
+          countEl.textContent = currentCheers;
+          statusEl.textContent = 'Connected ✅';
+        } else {
+          // If key doesn't exist yet, it'll initialize on first hit
+          currentCheers = 0;
+          countEl.textContent = '0';
+          statusEl.textContent = 'Ready ✨';
+        }
+      } catch (err) {
+        console.warn('Counter API offline, using local fallback:', err);
+        const local = parseInt(localStorage.getItem('tps_local_cheers') || '12', 10);
+        currentCheers = local;
+        countEl.textContent = currentCheers;
+        statusEl.textContent = 'Offline (cached)';
+      }
     }
+
+    // Send a global cheer when clicked
+    async function sendGlobalCheer(event) {
+      const btn = document.getElementById('cheerBtn');
+      const countEl = document.getElementById('cheerCount');
+      const statusEl = document.getElementById('globalSyncStatus');
+
+      // Optimistic instant feedback
+      currentCheers++;
+      countEl.textContent = currentCheers;
+      btn.style.transform = 'scale(1.18)';
+      setTimeout(() => { btn.style.transform = ''; }, 180);
+
+      try {
+        const res = await fetch(COUNTER_HIT_URL);
+        if (!res.ok) throw new Error('Hit failed');
+        const data = await res.json();
+        if (typeof data.value === 'number') {
+          currentCheers = data.value;
+          countEl.textContent = currentCheers;
+          statusEl.textContent = 'Updated globally 🌍';
+        }
+      } catch (err) {
+        // Fallback to local storage
+        localStorage.setItem('tps_local_cheers', currentCheers);
+        statusEl.textContent = 'Saved locally';
+      }
+    }
+
+    // Initialize global count
+    loadGlobalCheers();
   </script>
 </body>
 </html>
