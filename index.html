@@ -1753,6 +1753,17 @@
     }
   </style>
 </head>
+  <!-- K‑pop Audio Player (hidden, preloaded) -->
+  <audio id="kpopAudio" src="assets/audio/A_Journey.mp3" preload="auto"></audio>
+  <!-- Welcome Popup Markup -->
+  <div class="welcome-popup-overlay" id="welcomePopup" aria-hidden="true">
+    <div class="welcome-popup-container">
+      <button class="welcome-close-btn" onclick="closeWelcomePopup()" aria-label="Close welcome popup">✕</button>
+      <h2 class="welcome-title">Welcome to My Site! 🎉</h2>
+      <p class="welcome-message">Glad you’re here. Explore the projects, try the interactive terminal, and enjoy the K‑pop cover track!</p>
+      <button class="welcome-got-it" onclick="closeWelcomePopup()">Got it!</button>
+    </div>
+  </div>
 <body>
 
   <!-- Top Scroll Reading Progress Bar -->
@@ -1789,12 +1800,15 @@
 
         <!-- Right: Actions & Audio Controls -->
         <div class="nav-actions">
-          <!-- BGM Button with Equalizer (Audible & Fully Functional) -->
-          <button class="bgm-pill-btn" id="bgmToggleBtn" onclick="toggleBGM()" title="Play / Pause Relaxing Pastel BGM" aria-label="Toggle Background Music">
-            <span id="bgmIcon">🎵</span>
-            <span id="bgmLabel">BGM</span>
-            <span class="bgm-bars" id="bgmBars"><span class="bar"></span><span class="bar"></span><span class="bar"></span></span>
+          <!-- K‑pop Audio Player Toggle -->
+          <button class="audio-btn" id="kpopToggleBtn" onclick="toggleKpop()" title="Play / Pause K‑pop Cover" aria-label="Toggle K‑pop Audio">
+            <span id="kpopIcon">🎧</span>
           </button>
+          <!-- K‑pop Audio Player Toggle -->
+          <button class="audio-btn" id="kpopToggleBtn" onclick="toggleKpop()" title="Play / Pause K‑pop Cover" aria-label="Toggle K‑pop Audio">
+            <span id="kpopIcon">🎧</span>
+          </button>
+          
 
           <!-- Audio Sound Effects Toggle (Click Chimes) -->
           <button class="audio-btn" id="soundToggleBtn" onclick="toggleSound()" title="Sound Effects (Chimes) On/Off" aria-label="Toggle Sound Effects">
