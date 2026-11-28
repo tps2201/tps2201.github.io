@@ -2382,12 +2382,11 @@
     let bgmTimer = null;
     let bgmStep = 0;
 
-    // Cozy Lofi Chord Arpeggios (Cmaj7 -> Am7 -> Dm7 -> G7)
-    const lofiChords = [
-      { bass: 130.81, notes: [261.63, 329.63, 392.00, 493.88] }, // Cmaj7 (C3 bass, C4, E4, G4, B4)
-      { bass: 110.00, notes: [220.00, 261.63, 329.63, 392.00] }, // Am7   (A2 bass, A3, C4, E4, G4)
-      { bass: 146.83, notes: [293.66, 349.23, 440.00, 523.25] }, // Dm7   (D3 bass, D4, F4, A4, C5)
-      { bass: 98.00,  notes: [196.00, 246.94, 293.66, 392.00] }  // G7    (G2 bass, G3, B3, D4, G4)
+    // Soft Piano Pad (C major triad) – continuous gentle chord
+    const pianoChord = [
+      261.63, // C4
+      329.63, // E4
+      392.00  // G4
     ];
 
     async function toggleBGM() {
@@ -2457,24 +2456,14 @@
 
     function scheduleBGMNote() {
       if (!bgmPlaying || !bgmAudioCtx) return;
-
       try {
-        const chordIdx = Math.floor(bgmStep / 8) % lofiChords.length;
-        const chord = lofiChords[chordIdx];
-        const noteIdx = bgmStep % chord.notes.length;
         const now = bgmAudioCtx.currentTime;
-
-        // Play warm bass on bar start
-        if (bgmStep % 8 === 0) {
-          playTone(chord.bass, 0.16, 0.8, 'triangle', now);
-        }
-
-        // Play melody chime
-        const freq = chord.notes[noteIdx];
-        playTone(freq, 0.18, 0.55, 'sine', now);
-
-        bgmStep++;
-        bgmTimer = setTimeout(scheduleBGMNote, 360); // Gentle ~82 BPM tempo
+        // Play soft piano chord (C major triad)
+        pianoChord.forEach(freq => {
+          playTone(freq, 0.14, 2.5, 'sine', now);
+        });
+        // Repeat every 3 seconds
+        bgmTimer = setTimeout(scheduleBGMNote, 3000);
       } catch (e) {
         stopBGM();
       }
