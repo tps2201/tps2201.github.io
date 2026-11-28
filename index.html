@@ -3,12 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tan Pei Suen | Software Engineering Student</title>
+  <title>Tan Pei Suen | Software Engineering Student &amp; Builder</title>
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   
   <style>
     /* =========================================
@@ -49,6 +49,22 @@
       --theme-primary-deep: var(--pastel-pink-deep);
       --theme-secondary: var(--pastel-purple);
 
+      /* Social Card Styles (Default Light) */
+      --github-card-bg: #ffffff;
+      --github-card-border: rgba(36, 41, 47, 0.15);
+      --github-icon-bg: #24292f;
+      --github-icon-color: #ffffff;
+      --github-btn-bg: #24292f;
+      --github-btn-color: #ffffff;
+      --github-btn-border: transparent;
+
+      --linkedin-card-bg: #ffffff;
+      --linkedin-card-border: rgba(0, 119, 181, 0.2);
+      --linkedin-icon-bg: #0077b5;
+      --linkedin-icon-color: #ffffff;
+      --linkedin-btn-bg: #0077b5;
+      --linkedin-btn-color: #ffffff;
+
       /* Shadows & Borders */
       --card-border: rgba(240, 230, 240, 0.9);
       --shadow-soft: 0 16px 36px -10px rgba(223, 190, 215, 0.3), 0 6px 16px -6px rgba(0, 0, 0, 0.03);
@@ -59,6 +75,8 @@
       --radius-small: 12px;
       
       --cursor-glow: rgba(232, 99, 139, 0.35);
+      --terminal-bg: #282433;
+      --terminal-text: #f0e6f5;
     }
 
     /* Mode 2: Day Mode (Fresh Sunlight ☀️) */
@@ -91,46 +109,82 @@
       --pastel-yellow: #fef9c3;
       --pastel-yellow-deep: #ca8a04;
 
+      --github-card-bg: #ffffff;
+      --github-card-border: rgba(15, 23, 42, 0.15);
+      --github-icon-bg: #0f172a;
+      --github-icon-color: #ffffff;
+      --github-btn-bg: #0f172a;
+      --github-btn-color: #ffffff;
+      --github-btn-border: transparent;
+
+      --linkedin-card-bg: #ffffff;
+      --linkedin-card-border: rgba(2, 132, 199, 0.25);
+      --linkedin-icon-bg: #0284c7;
+      --linkedin-icon-color: #ffffff;
+      --linkedin-btn-bg: #0284c7;
+      --linkedin-btn-color: #ffffff;
+
       --card-border: rgba(226, 232, 240, 0.95);
       --shadow-soft: 0 14px 30px -10px rgba(15, 23, 42, 0.08), 0 4px 10px rgba(0, 0, 0, 0.02);
       --shadow-hover: 0 20px 40px -10px rgba(15, 23, 42, 0.15), 0 8px 16px rgba(0, 0, 0, 0.04);
       --cursor-glow: rgba(2, 132, 199, 0.35);
+      --terminal-bg: #1e293b;
+      --terminal-text: #e2e8f0;
     }
 
-    /* Mode 3: Night Mode (Cozy Midnight Pastel 🌙) */
+    /* Mode 3: Night Mode (Cozy Midnight Pastel 🌙) - HIGH CONTRAST & VISIBILITY */
     [data-theme-mode="night"] {
-      --bg-base: #141724;
-      --bg-gradient-1: #1e2238;
-      --bg-gradient-2: #181d2f;
-      --bg-gradient-3: #221b2f;
+      --bg-base: #111422;
+      --bg-gradient-1: #1a1e36;
+      --bg-gradient-2: #141a2e;
+      --bg-gradient-3: #20172d;
       
-      --card-bg: #1c2033;
-      --card-alt: #232840;
-      --nav-bg: rgba(28, 32, 51, 0.9);
-      --nav-border: rgba(255, 255, 255, 0.1);
+      --card-bg: #1b2038;
+      --card-alt: #222846;
+      --nav-bg: rgba(27, 32, 56, 0.92);
+      --nav-border: rgba(255, 255, 255, 0.14);
       
-      --text-title: #f8fafc;
-      --text-body: #cbd5e1;
-      --text-subtle: #94a3b8;
+      --text-title: #ffffff;
+      --text-body: #d1d9ec;
+      --text-subtle: #a0aec0;
 
-      --theme-primary: #3d2c47;
-      --theme-primary-soft: #282136;
-      --theme-primary-deep: #f472b6;
+      --theme-primary: #3d2c4e;
+      --theme-primary-soft: #272138;
+      --theme-primary-deep: #f687b3;
       --theme-secondary: #c084fc;
 
-      --pastel-pink: #382433;
-      --pastel-pink-deep: #f472b6;
-      --pastel-blue: #1c324a;
-      --pastel-blue-deep: #60a5fa;
-      --pastel-green: #1a382c;
-      --pastel-green-deep: #4ade80;
-      --pastel-yellow: #3c341e;
-      --pastel-yellow-deep: #facc15;
+      --pastel-pink: #382436;
+      --pastel-pink-deep: #f687b3;
+      --pastel-blue: #1b334d;
+      --pastel-blue-deep: #63b3ed;
+      --pastel-green: #1a382d;
+      --pastel-green-deep: #48bb78;
+      --pastel-yellow: #3d351e;
+      --pastel-yellow-deep: #ecc94b;
 
-      --card-border: rgba(255, 255, 255, 0.08);
-      --shadow-soft: 0 16px 36px -10px rgba(0, 0, 0, 0.5);
-      --shadow-hover: 0 20px 45px -10px rgba(0, 0, 0, 0.7);
-      --cursor-glow: rgba(244, 114, 182, 0.45);
+      /* High Visibility GitHub Card in Night Mode */
+      --github-card-bg: #232948;
+      --github-card-border: rgba(255, 255, 255, 0.22);
+      --github-icon-bg: #ffffff;
+      --github-icon-color: #121624;
+      --github-btn-bg: #ffffff;
+      --github-btn-color: #121624;
+      --github-btn-border: 1px solid #ffffff;
+
+      /* High Visibility LinkedIn Card in Night Mode */
+      --linkedin-card-bg: #1e2a44;
+      --linkedin-card-border: rgba(99, 179, 237, 0.35);
+      --linkedin-icon-bg: #0077b5;
+      --linkedin-icon-color: #ffffff;
+      --linkedin-btn-bg: #0284c7;
+      --linkedin-btn-color: #ffffff;
+
+      --card-border: rgba(255, 255, 255, 0.12);
+      --shadow-soft: 0 16px 36px -10px rgba(0, 0, 0, 0.6);
+      --shadow-hover: 0 20px 45px -10px rgba(0, 0, 0, 0.8);
+      --cursor-glow: rgba(246, 135, 179, 0.5);
+      --terminal-bg: #0f121d;
+      --terminal-text: #f8fafc;
     }
 
     /* =========================================
@@ -158,6 +212,18 @@
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
+    /* Top Reading Progress Bar */
+    .scroll-progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 4px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--pastel-pink-deep), var(--pastel-purple-deep), var(--pastel-blue-deep));
+      z-index: 99999;
+      transition: width 0.1s linear;
+    }
+
     /* =========================================
        MOUSE POINT HOVER / CUSTOM CURSOR
     ========================================= */
@@ -177,49 +243,79 @@
       width: 10px;
       height: 10px;
       background-color: var(--theme-primary-deep);
-      box-shadow: 0 0 12px var(--cursor-glow);
+      box-shadow: 0 0 14px var(--cursor-glow);
     }
 
     .custom-cursor-ring {
-      width: 36px;
-      height: 36px;
+      width: 38px;
+      height: 38px;
       border: 2px dashed var(--theme-primary-deep);
       background-color: transparent;
-      opacity: 0.65;
-      transition: width 0.25s ease, height 0.25s ease, transform 0.18s ease-out, border-color 0.25s ease;
+      opacity: 0.7;
+      transition: width 0.25s ease, height 0.25s ease, transform 0.18s ease-out, border-color 0.3s ease, background-color 0.3s ease;
     }
 
     /* Cursor Expand on Hover */
     .cursor-active .custom-cursor-ring {
-      width: 54px;
-      height: 54px;
+      width: 58px;
+      height: 58px;
       background-color: var(--cursor-glow);
       border-style: solid;
-      opacity: 0.9;
+      opacity: 0.95;
     }
 
-    /* Click Sparkle Particles */
-    .sparkle-particle {
+    /* Ripple Wave Animation on Click */
+    .click-ripple-circle {
       position: fixed;
       pointer-events: none;
-      font-size: 1.1rem;
-      z-index: 10000;
-      animation: sparkleFloat 0.75s ease-out forwards;
-      user-select: none;
+      border-radius: 50%;
+      border: 2.5px solid var(--theme-primary-deep);
+      transform: translate(-50%, -50%) scale(0.2);
+      opacity: 0.9;
+      z-index: 9998;
+      animation: rippleExpand 0.65s cubic-bezier(0.1, 0.8, 0.3, 1) forwards;
     }
 
-    @keyframes sparkleFloat {
-      0% {
-        transform: translate(-50%, -50%) scale(0.6) rotate(0deg);
-        opacity: 1;
-      }
-      100% {
-        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(1.3) rotate(35deg);
+    @keyframes rippleExpand {
+      to {
+        transform: translate(-50%, -50%) scale(2.6);
         opacity: 0;
       }
     }
 
-    /* Hide custom cursor on mobile touch screens */
+    /* Multi-Effect Click Particles */
+    .dynamic-particle {
+      position: fixed;
+      pointer-events: none;
+      z-index: 10000;
+      animation: dynamicParticleFly 0.85s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+      user-select: none;
+      font-size: var(--p-size, 1.25rem);
+    }
+
+    @keyframes dynamicParticleFly {
+      0% {
+        transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+        opacity: 1;
+      }
+      80% {
+        opacity: 0.9;
+      }
+      100% {
+        transform: translate(calc(-50% + var(--dx)), calc(-50% + var(--dy))) scale(var(--p-scale, 1.35)) rotate(var(--p-rot, 45deg));
+        opacity: 0;
+      }
+    }
+
+    /* Confetti Squares */
+    .confetti-square {
+      width: 12px;
+      height: 12px;
+      border-radius: 3px;
+      background-color: var(--c-color);
+      transform-origin: center;
+    }
+
     @media (pointer: coarse) {
       .custom-cursor-dot,
       .custom-cursor-ring {
@@ -227,41 +323,20 @@
       }
     }
 
-    /* Floating Ambient Background Blobs */
+    /* Ambient Background Blobs */
     .ambient-blob {
       position: fixed;
       border-radius: 50%;
-      filter: blur(80px);
+      filter: blur(85px);
       z-index: -1;
       pointer-events: none;
       opacity: 0.45;
       transition: background-color 0.4s ease;
     }
 
-    .blob-1 {
-      width: 380px;
-      height: 380px;
-      top: 5%;
-      left: -80px;
-      background: var(--pastel-pink);
-    }
-
-    .blob-2 {
-      width: 320px;
-      height: 320px;
-      top: 40%;
-      right: -80px;
-      background: var(--pastel-blue);
-    }
-
-    .blob-3 {
-      width: 350px;
-      height: 350px;
-      bottom: 5%;
-      left: 20%;
-      background: var(--pastel-purple);
-      opacity: 0.35;
-    }
+    .blob-1 { width: 420px; height: 420px; top: 4%; left: -90px; background: var(--pastel-pink); }
+    .blob-2 { width: 360px; height: 360px; top: 38%; right: -90px; background: var(--pastel-blue); }
+    .blob-3 { width: 380px; height: 380px; bottom: 6%; left: 22%; background: var(--pastel-purple); opacity: 0.35; }
 
     /* Layout Containers */
     .site-container {
@@ -272,14 +347,14 @@
     }
 
     /* =========================================
-       NAVIGATION BAR WITH THEME SWITCHER
+       NAVIGATION BAR WITH CONTROLS
     ========================================= */
     .navbar {
       position: sticky;
-      top: 1rem;
+      top: 0.75rem;
       z-index: 100;
       margin-bottom: 2rem;
-      padding: 0.75rem 0;
+      padding: 0.5rem 0;
     }
 
     .nav-inner {
@@ -288,7 +363,7 @@
       -webkit-backdrop-filter: blur(14px);
       border: 2px solid var(--nav-border);
       border-radius: 999px;
-      padding: 0.6rem 1.4rem;
+      padding: 0.65rem 1.4rem;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -326,7 +401,6 @@
       font-weight: 600;
       color: var(--text-body);
       transition: color 0.2s ease, transform 0.2s ease;
-      position: relative;
     }
 
     .nav-link:hover {
@@ -337,7 +411,7 @@
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 0.75rem;
+      gap: 0.65rem;
     }
 
     /* 3-Mode Switcher: Default 🌸, Day ☀️, Night 🌙 */
@@ -354,7 +428,6 @@
     .mode-btn {
       background: transparent;
       border: none;
-      font-size: 0.95rem;
       padding: 0.3rem 0.55rem;
       border-radius: 999px;
       cursor: pointer;
@@ -376,9 +449,30 @@
     .mode-btn.active-mode {
       background: var(--card-bg);
       color: var(--theme-primary-deep);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
     }
 
+    /* Audio Sound Chime Toggle */
+    .audio-btn {
+      background: var(--card-alt);
+      border: 1px solid var(--card-border);
+      border-radius: 50%;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .audio-btn:hover {
+      transform: scale(1.15);
+      border-color: var(--theme-primary-deep);
+    }
+
+    /* Quick Connect Button */
     .nav-btn {
       display: inline-flex;
       align-items: center;
@@ -403,14 +497,22 @@
        HERO SECTION
     ========================================= */
     .hero-section {
-      padding: 3rem 0 4rem;
+      padding: 2.5rem 0 3.5rem;
     }
 
     .hero-grid {
       display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
+      grid-template-columns: 1.25fr 0.75fr;
       align-items: center;
       gap: 3.5rem;
+    }
+
+    .hero-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
     }
 
     .hero-badge-wrap {
@@ -419,13 +521,25 @@
       gap: 0.5rem;
       background: var(--card-bg);
       border: 2px solid var(--theme-primary-deep);
-      padding: 0.4rem 1.1rem;
+      padding: 0.35rem 1rem;
       border-radius: 999px;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       font-weight: 600;
       color: var(--theme-primary-deep);
-      margin-bottom: 1.25rem;
       box-shadow: var(--shadow-soft);
+    }
+
+    .live-time-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      background: var(--card-alt);
+      border: 1px solid var(--card-border);
+      padding: 0.35rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-subtle);
     }
 
     .hero-badge-dot {
@@ -438,7 +552,7 @@
 
     .hero-title {
       font-family: 'Fredoka', cursive, sans-serif;
-      font-size: 3.4rem;
+      font-size: 3.5rem;
       font-weight: 700;
       line-height: 1.15;
       color: var(--text-title);
@@ -461,18 +575,18 @@
       bottom: 6px;
       height: 18px;
       background: var(--theme-primary);
-      opacity: 0.55;
+      opacity: 0.6;
       border-radius: 8px;
       z-index: -1;
       transform: rotate(-1deg);
     }
 
     .hero-subtitle {
-      font-size: 1.18rem;
+      font-size: 1.16rem;
       line-height: 1.7;
       color: var(--text-body);
       margin-bottom: 1.75rem;
-      max-width: 540px;
+      max-width: 550px;
     }
 
     .hero-chips {
@@ -542,6 +656,7 @@
       border: 2px solid var(--card-border);
       box-shadow: var(--shadow-soft);
       transition: all 0.28s ease;
+      cursor: pointer;
     }
 
     .btn-secondary:hover {
@@ -643,16 +758,8 @@
       animation: floatBadge 4s ease-in-out infinite alternate;
     }
 
-    .sticker-left {
-      left: -24px;
-      bottom: 40px;
-      animation-delay: -1.5s;
-    }
-
-    .sticker-right {
-      right: -24px;
-      top: 60px;
-    }
+    .sticker-left { left: -24px; bottom: 40px; animation-delay: -1.5s; }
+    .sticker-right { right: -24px; top: 60px; }
 
     @keyframes floatBadge {
       0% { transform: translateY(0); }
@@ -695,17 +802,18 @@
     .section-lead {
       font-size: 1.05rem;
       color: var(--text-body);
-      max-width: 620px;
+      max-width: 640px;
       margin: 0 auto;
     }
 
     /* =========================================
-       ABOUT SECTION
+       ABOUT SECTION & CORE VALUES
     ========================================= */
     .about-cards-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.5rem;
+      margin-bottom: 2.5rem;
     }
 
     .about-card {
@@ -753,10 +861,66 @@
       line-height: 1.6;
     }
 
+    /* Technical Stack Matrix */
+    .tech-stack-container {
+      background: var(--card-alt);
+      border: 2px solid var(--card-border);
+      border-radius: var(--radius-large);
+      padding: 2.25rem;
+    }
+
+    .tech-stack-title {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.2rem;
+      color: var(--text-title);
+      margin-bottom: 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .tech-stack-groups {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .tech-group h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--theme-primary-deep);
+      margin-bottom: 0.65rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .tech-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .tech-pill {
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      padding: 0.3rem 0.75rem;
+      border-radius: 8px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-body);
+      transition: all 0.2s ease;
+    }
+
+    .tech-pill:hover {
+      border-color: var(--theme-primary-deep);
+      transform: translateY(-2px);
+    }
+
     /* =========================================
-       3 THINGS I'M LEARNING SECTION (PROJECTS/SYSTEMS)
+       FEATURED ENGINEERING SYSTEMS SECTION
+       (Replaces "3 Things I'm Learning")
     ========================================= */
-    .learning-section {
+    .systems-section {
       background: var(--card-alt);
       border: 2px solid var(--card-border);
       border-radius: 36px;
@@ -765,13 +929,14 @@
       box-shadow: var(--shadow-soft);
     }
 
-    .learning-cards-grid {
+    .systems-cards-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
       gap: 1.75rem;
+      margin-bottom: 2rem;
     }
 
-    .learning-card {
+    .system-card {
       background: var(--card-bg);
       border-radius: var(--radius-large);
       padding: 2.25rem 1.8rem;
@@ -784,23 +949,23 @@
       transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
-    .learning-card:hover {
+    .system-card:hover {
       transform: translateY(-8px);
       box-shadow: var(--shadow-hover);
     }
 
-    .learning-card.card-1 { border-top: 6px solid var(--pastel-pink-deep); }
-    .learning-card.card-2 { border-top: 6px solid var(--pastel-blue-deep); }
-    .learning-card.card-3 { border-top: 6px solid var(--pastel-green-deep); }
+    .system-card.card-1 { border-top: 6px solid var(--pastel-pink-deep); }
+    .system-card.card-2 { border-top: 6px solid var(--pastel-blue-deep); }
+    .system-card.card-3 { border-top: 6px solid var(--pastel-green-deep); }
 
-    .learning-card-top {
+    .system-card-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
       margin-bottom: 1.25rem;
     }
 
-    .learning-card-icon {
+    .system-card-icon {
       width: 54px;
       height: 54px;
       border-radius: 18px;
@@ -810,11 +975,11 @@
       font-size: 1.8rem;
     }
 
-    .card-1 .learning-card-icon { background: var(--pastel-pink); }
-    .card-2 .learning-card-icon { background: var(--pastel-blue); }
-    .card-3 .learning-card-icon { background: var(--pastel-green); }
+    .card-1 .system-card-icon { background: var(--pastel-pink); }
+    .card-2 .system-card-icon { background: var(--pastel-blue); }
+    .card-3 .system-card-icon { background: var(--pastel-green); }
 
-    .learning-badge {
+    .system-badge {
       font-size: 0.75rem;
       font-weight: 700;
       padding: 0.3rem 0.8rem;
@@ -823,11 +988,11 @@
       letter-spacing: 0.04em;
     }
 
-    .card-1 .learning-badge { background: var(--pastel-pink); color: var(--pastel-pink-deep); }
-    .card-2 .learning-badge { background: var(--pastel-blue); color: var(--pastel-blue-deep); }
-    .card-3 .learning-badge { background: var(--pastel-green); color: var(--pastel-green-deep); }
+    .card-1 .system-badge { background: var(--pastel-pink); color: var(--pastel-pink-deep); }
+    .card-2 .system-badge { background: var(--pastel-blue); color: var(--pastel-blue-deep); }
+    .card-3 .system-badge { background: var(--pastel-green); color: var(--pastel-green-deep); }
 
-    .learning-card h3 {
+    .system-card h3 {
       font-family: 'Fredoka', cursive, sans-serif;
       font-size: 1.3rem;
       font-weight: 600;
@@ -836,20 +1001,33 @@
       line-height: 1.3;
     }
 
-    .learning-card p {
+    .system-card p {
       font-size: 0.95rem;
       color: var(--text-body);
       line-height: 1.6;
-      margin-bottom: 1.5rem;
+      margin-bottom: 1.25rem;
       flex-grow: 1;
     }
 
-    .learning-pills {
+    .system-spec-box {
+      background: var(--card-alt);
+      border-radius: 12px;
+      padding: 0.75rem 0.9rem;
+      font-size: 0.82rem;
+      margin-bottom: 1.25rem;
+      border-left: 3px solid var(--theme-primary-deep);
+    }
+
+    .system-spec-box strong {
+      color: var(--text-title);
+    }
+
+    .system-pills {
       display: flex;
       flex-wrap: wrap;
       gap: 0.45rem;
       border-top: 1px dashed var(--card-border);
-      padding-top: 1.25rem;
+      padding-top: 1.15rem;
     }
 
     .pill-tag {
@@ -862,6 +1040,104 @@
     }
 
     /* =========================================
+       CREATIVE FEATURE 1: MINI DEV TERMINAL
+    ========================================= */
+    .terminal-section {
+      margin-top: 3.5rem;
+    }
+
+    .terminal-window {
+      background: var(--terminal-bg);
+      border-radius: var(--radius-large);
+      border: 2px solid var(--card-border);
+      overflow: hidden;
+      box-shadow: var(--shadow-hover);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .terminal-header {
+      background: rgba(0, 0, 0, 0.25);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 6px;
+    }
+
+    .terminal-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+    }
+
+    .dot-red { background: #ff5f56; }
+    .dot-yellow { background: #ffbd2e; }
+    .dot-green { background: #27c93f; }
+
+    .terminal-title {
+      font-size: 0.82rem;
+      color: #94a3b8;
+    }
+
+    .terminal-body {
+      padding: 1.5rem;
+      color: var(--terminal-text);
+      font-size: 0.92rem;
+      line-height: 1.6;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .terminal-line {
+      margin-bottom: 0.5rem;
+    }
+
+    .terminal-prompt {
+      color: #f472b6;
+      font-weight: 700;
+      margin-right: 0.4rem;
+    }
+
+    .terminal-command-quickbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem 1.25rem;
+      background: rgba(0, 0, 0, 0.15);
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+      align-items: center;
+    }
+
+    .terminal-quick-label {
+      font-size: 0.78rem;
+      color: #94a3b8;
+      margin-right: 0.3rem;
+    }
+
+    .terminal-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #f1f5f9;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      padding: 0.3rem 0.65rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .terminal-btn:hover {
+      background: var(--theme-primary-deep);
+      color: #ffffff;
+      transform: translateY(-1px);
+    }
+
+    /* =========================================
        CONNECT & SOCIAL SECTION + GLOBAL CHEER
     ========================================= */
     .connect-grid {
@@ -871,11 +1147,10 @@
       margin-bottom: 2.5rem;
     }
 
+    /* SOCIAL BANNER CARDS - HIGH CONTRAST IN ALL MODES */
     .social-banner-card {
-      background: var(--card-bg);
       border-radius: var(--radius-large);
       padding: 2.25rem;
-      border: 3px solid var(--card-border);
       box-shadow: var(--shadow-soft);
       display: flex;
       flex-direction: column;
@@ -888,6 +1163,16 @@
     .social-banner-card:hover {
       transform: translateY(-6px);
       box-shadow: var(--shadow-hover);
+    }
+
+    .github-card {
+      background: var(--github-card-bg);
+      border: 3px solid var(--github-card-border);
+    }
+
+    .linkedin-card {
+      background: var(--linkedin-card-bg);
+      border: 3px solid var(--linkedin-card-border);
     }
 
     .social-header-row {
@@ -904,16 +1189,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
     }
 
     .github-card .social-brand-icon {
-      background: #24292f;
-      color: #ffffff;
+      background: var(--github-icon-bg);
+      color: var(--github-icon-color);
     }
 
     .linkedin-card .social-brand-icon {
-      background: #0077b5;
-      color: #ffffff;
+      background: var(--linkedin-icon-bg);
+      color: var(--linkedin-icon-color);
     }
 
     .social-brand-icon svg {
@@ -945,38 +1231,40 @@
       align-items: center;
       justify-content: center;
       gap: 0.6rem;
-      padding: 0.85rem 1.4rem;
+      padding: 0.9rem 1.4rem;
       border-radius: var(--radius-small);
       text-decoration: none;
       font-family: 'Fredoka', cursive, sans-serif;
       font-size: 1rem;
       font-weight: 600;
       transition: all 0.25s ease;
+      cursor: pointer;
     }
 
     .github-btn {
-      background: #24292f;
-      color: #ffffff;
+      background: var(--github-btn-bg);
+      color: var(--github-btn-color);
+      border: var(--github-btn-border);
     }
 
     .github-btn:hover {
-      background: #14171a;
+      opacity: 0.92;
       transform: translateY(-2px);
-      box-shadow: 0 8px 18px rgba(36, 41, 47, 0.35);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
     }
 
     .linkedin-btn {
-      background: #0077b5;
-      color: #ffffff;
+      background: var(--linkedin-btn-bg);
+      color: var(--linkedin-btn-color);
     }
 
     .linkedin-btn:hover {
-      background: #005e93;
+      opacity: 0.92;
       transform: translateY(-2px);
       box-shadow: 0 8px 18px rgba(0, 119, 181, 0.35);
     }
 
-    /* Global Cheer Box (Syncs with Cloud API) */
+    /* Live Global Cheer Box */
     .cheer-widget-card {
       background: var(--card-bg);
       border: 3px dashed var(--theme-primary-deep);
@@ -1039,6 +1327,35 @@
 
     .interactive-cheer-btn:active {
       transform: scale(0.95);
+    }
+
+    /* Toast Notification for Clipboard Copy */
+    .toast-popup {
+      position: fixed;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%) translateY(100px);
+      background: var(--card-bg);
+      color: var(--text-title);
+      border: 2px solid var(--theme-primary-deep);
+      padding: 0.75rem 1.5rem;
+      border-radius: 999px;
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+      z-index: 100000;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .toast-popup.toast-visible {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
     }
 
     /* =========================================
@@ -1126,15 +1443,15 @@
         margin: 0 auto 1.75rem;
       }
 
-      .hero-chips, .hero-actions {
+      .hero-top-meta,
+      .hero-chips,
+      .hero-actions {
         justify-content: center;
       }
 
       .about-cards-grid,
-      .learning-cards-grid {
-        grid-template-columns: 1fr;
-      }
-
+      .tech-stack-groups,
+      .systems-cards-grid,
       .connect-grid {
         grid-template-columns: 1fr;
       }
@@ -1176,6 +1493,9 @@
 </head>
 <body>
 
+  <!-- Top Scroll Reading Progress Bar -->
+  <div class="scroll-progress-bar" id="progressBar" aria-hidden="true"></div>
+
   <!-- Custom Mouse Point Hover Cursor Elements -->
   <div class="custom-cursor-dot" id="cursorDot" aria-hidden="true"></div>
   <div class="custom-cursor-ring" id="cursorRing" aria-hidden="true"></div>
@@ -1196,12 +1516,18 @@
 
         <!-- Desktop Navigation Links -->
         <ul class="nav-links">
-          <li><a href="#about" class="nav-link">About</a></li>
-          <li><a href="#learning" class="nav-link">Learning</a></li>
+          <li><a href="#about" class="nav-link">About &amp; Skills</a></li>
+          <li><a href="#systems" class="nav-link">Engineering Systems</a></li>
+          <li><a href="#terminal" class="nav-link">Dev Terminal</a></li>
           <li><a href="#connect" class="nav-link">Connect</a></li>
         </ul>
 
         <div class="nav-actions">
+          <!-- Audio Sound Chimes Toggle -->
+          <button class="audio-btn" id="soundToggleBtn" onclick="toggleSound()" title="Toggle Soft Chimes (Click sound)" aria-label="Toggle Sound">
+            <span id="soundIcon">🔔</span>
+          </button>
+
           <!-- 3-Mode Theme Selector: Default 🌸, Day ☀️, Night 🌙 -->
           <div class="mode-switch-group" role="group" aria-label="Theme mode switcher">
             <button class="mode-btn active-mode" id="btnModeDefault" onclick="setMode('default')" title="Default Pastel Mode" aria-label="Default Pastel Mode">
@@ -1230,9 +1556,17 @@
         
         <!-- Left: Introduction & Bio -->
         <div class="hero-content">
-          <div class="hero-badge-wrap">
-            <span class="hero-badge-dot"></span>
-            <span>Degree Student · Software Engineering</span>
+          <div class="hero-top-meta">
+            <div class="hero-badge-wrap">
+              <span class="hero-badge-dot"></span>
+              <span>B.S. Software Engineering Student</span>
+            </div>
+
+            <!-- Live Time in Malaysia -->
+            <div class="live-time-pill" title="Local Time in Malaysia">
+              <span>📍 Malaysia (UTC+8)</span>
+              <span id="liveClock">--:--:--</span>
+            </div>
           </div>
 
           <h1 class="hero-title">
@@ -1240,26 +1574,29 @@
           </h1>
 
           <p class="hero-subtitle">
-            Welcome to my personal homepage! I'm an undergraduate passionate about Software Engineering, dedicated to turning thoughtful ideas into clean, reliable, and user-friendly digital systems.
+            A passionate undergraduate in <strong>Software Engineering</strong> dedicated to transforming complex challenges into clean, scalable architectures and delightful user experiences. Constantly exploring modern tech stacks, distributed systems, and real-world software solutions.
           </p>
 
           <!-- Quick Skills & Interest Chips -->
           <div class="hero-chips">
             <span class="hero-chip">🌱 Lifelong Learner</span>
-            <span class="hero-chip">🅿️ MPKJ Smart Parking</span>
-            <span class="hero-chip">📋 AMS Systems</span>
-            <span class="hero-chip">🚆 Train Ticketing</span>
+            <span class="hero-chip">🅿️ Smart Parking Systems</span>
+            <span class="hero-chip">📋 AMS Architecture</span>
+            <span class="hero-chip">🚆 Transit Ticketing Engines</span>
+            <span class="hero-chip">🎨 Pastel Design Enthusiast</span>
           </div>
 
           <!-- Hero Action Buttons -->
           <div class="hero-actions">
-            <a href="#learning" class="btn-main">
-              <span>Explore My Learning</span>
+            <a href="#systems" class="btn-main">
+              <span>Explore Engineering Systems</span>
               <span>↓</span>
             </a>
-            <a href="#connect" class="btn-secondary">
-              <span>View Socials</span>
-              <span>→</span>
+            <button class="btn-secondary" onclick="copyEmail()">
+              <span>📋 Copy Email</span>
+            </button>
+            <a href="#terminal" class="btn-secondary">
+              <span>💻 Open Terminal</span>
             </a>
           </div>
         </div>
@@ -1267,7 +1604,7 @@
         <!-- Right: Playful Avatar Card with Floating Badges -->
         <div class="hero-visual">
           <div class="avatar-card">
-            <span class="avatar-badge-top">🌱 Passionate Learner</span>
+            <span class="avatar-badge-top">🌱 Passionate Builder</span>
 
             <div class="avatar-circle" id="interactiveAvatar" onclick="cycleAvatar()" role="img" aria-label="Interactive Avatar" title="Click to wave!">
               🌸
@@ -1278,10 +1615,10 @@
 
             <!-- Floating Sticker Pills -->
             <div class="floating-sticker sticker-left">
-              <span>💻</span> Code &amp; Build
+              <span>💻</span> Code &amp; Systems
             </div>
             <div class="floating-sticker sticker-right">
-              <span>✨</span> Clean Systems
+              <span>✨</span> Scalable Design
             </div>
           </div>
         </div>
@@ -1290,110 +1627,162 @@
     </div>
   </section>
 
-  <!-- About Section -->
+  <!-- About Section & Technical Competencies -->
   <section id="about">
     <div class="site-container">
       <div class="section-header">
-        <span class="section-tag">📌 About Me</span>
-        <h2 class="section-title">Passionate About Building &amp; Problem Solving</h2>
+        <span class="section-tag">📌 About &amp; Engineering Philosophy</span>
+        <h2 class="section-title">Driven by Curiosity &amp; Purposeful Code</h2>
         <p class="section-lead">
-          Here is a brief look at my journey, engineering philosophy, and what motivates me as a student.
+          Here is a look at my software engineering principles, technical competencies, and what drives my pursuit of excellence.
         </p>
       </div>
 
       <div class="about-cards-grid">
         <div class="about-card">
           <div class="about-icon" aria-hidden="true">🎓</div>
-          <h3>Degree Journey</h3>
+          <h3>Academic Foundation</h3>
           <p>
-            Currently pursuing my degree in Software Engineering, building strong foundations in system architecture, algorithm optimization, and software development lifecycles.
+            Pursuing a degree in Software Engineering with an emphasis on Object-Oriented Design, Data Structures &amp; Algorithms, relational databases, and modern software architectures.
           </p>
         </div>
 
         <div class="about-card">
           <div class="about-icon" aria-hidden="true">💡</div>
-          <h3>Real-World Systems</h3>
+          <h3>Practical Problem-Solver</h3>
           <p>
-            Driven by curiosity to solve everyday practical challenges — from municipal parking management to organizational tracking and high-concurrency transit booking.
+            Excited by real-world system complexities — from municipal parking occupancy sensors and transactional ticketing to high-assurance attendance monitoring platforms.
           </p>
         </div>
 
         <div class="about-card">
           <div class="about-icon" aria-hidden="true">🤝</div>
-          <h3>Continuous Growth</h3>
+          <h3>Clean Code &amp; Collaboration</h3>
           <p>
-            Always eager to explore modern software stacks, write clean modular code, and collaborate with developers on impactful open-source projects.
+            Advocating for self-documenting code, modular separation of concerns, comprehensive Git revision workflows, and continuous peer-learning.
           </p>
         </div>
       </div>
+
+      <!-- Technical Skills Matrix -->
+      <div class="tech-stack-container">
+        <div class="tech-stack-title">
+          <span>🛠️</span>
+          <span>Technical Competencies &amp; Toolset</span>
+        </div>
+        <div class="tech-stack-groups">
+          <div class="tech-group">
+            <h4>Languages &amp; Core</h4>
+            <div class="tech-pills">
+              <span class="tech-pill">Python</span>
+              <span class="tech-pill">Java</span>
+              <span class="tech-pill">C++</span>
+              <span class="tech-pill">JavaScript (ES6+)</span>
+              <span class="tech-pill">HTML5 / Modern CSS</span>
+            </div>
+          </div>
+
+          <div class="tech-group">
+            <h4>Architecture &amp; Systems</h4>
+            <div class="tech-pills">
+              <span class="tech-pill">RESTful APIs</span>
+              <span class="tech-pill">OOP Design</span>
+              <span class="tech-pill">Data Structures</span>
+              <span class="tech-pill">Relational Databases (SQL)</span>
+              <span class="tech-pill">UI/UX Systems</span>
+            </div>
+          </div>
+
+          <div class="tech-group">
+            <h4>Tools &amp; Workflows</h4>
+            <div class="tech-pills">
+              <span class="tech-pill">Git &amp; GitHub</span>
+              <span class="tech-pill">VS Code</span>
+              <span class="tech-pill">Linux / CLI</span>
+              <span class="tech-pill">Figma</span>
+              <span class="tech-pill">Postman</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
     </div>
   </section>
 
-  <!-- 3 Things I'm Learning Section (Updated: MPKJ Parking System, AMS System, Train Ticketing System) -->
-  <section id="learning">
+  <!-- Featured Engineering Systems Section (Renamed from "3 Things I'm Learning") -->
+  <section id="systems">
     <div class="site-container">
-      <div class="learning-section">
+      <div class="systems-section">
         
         <div class="section-header">
-          <span class="section-tag">📚 Current Focus</span>
-          <h2 class="section-title">3 Things I'm Learning</h2>
+          <span class="section-tag">⚙️ Hands-On Software Engineering</span>
+          <h2 class="section-title">Featured Engineering Systems</h2>
           <p class="section-lead">
-            Here are three key real-world systems I am actively studying, designing, and building as part of my software engineering journey.
+            In-depth architectural explorations and system implementations addressing real-world community and transit infrastructure needs.
           </p>
         </div>
 
-        <div class="learning-cards-grid">
+        <div class="systems-cards-grid">
           
           <!-- System 1: MPKJ Parking System -->
-          <article class="learning-card card-1">
-            <div class="learning-card-top">
-              <div class="learning-card-icon" aria-hidden="true">🅿️</div>
-              <span class="learning-badge">Municipal / IoT</span>
+          <article class="system-card card-1">
+            <div class="system-card-top">
+              <div class="system-card-icon" aria-hidden="true">🅿️</div>
+              <span class="system-badge">Municipal / IoT</span>
             </div>
             <h3>MPKJ Parking System</h3>
             <p>
-              Studying and architecting a smart municipal parking system inspired by MPKJ (Majlis Perbandaran Kajang) — exploring bay availability tracking, digital parking summons, zone-based rate calculation, and cashless payment gateway integration.
+              Architecting an intelligent smart parking platform inspired by Majlis Perbandaran Kajang (MPKJ). Features automated bay occupancy monitoring, digital summon issuance, hourly rate zone calculation, and instant cashless payment reconciliation.
             </p>
-            <div class="learning-pills">
+            <div class="system-spec-box">
+              <strong>Core Challenge:</strong> Real-time parking space state synchronization and high-reliability payment gateway webhooks.
+            </div>
+            <div class="system-pills">
               <span class="pill-tag">#SmartParking</span>
-              <span class="pill-tag">#IoT</span>
+              <span class="pill-tag">#IoTIntegration</span>
               <span class="pill-tag">#PaymentGateway</span>
               <span class="pill-tag">#DatabaseDesign</span>
             </div>
           </article>
 
           <!-- System 2: AMS System -->
-          <article class="learning-card card-2">
-            <div class="learning-card-top">
-              <div class="learning-card-icon" aria-hidden="true">📋</div>
-              <span class="learning-badge">Enterprise / Web</span>
+          <article class="system-card card-2">
+            <div class="system-card-top">
+              <div class="system-card-icon" aria-hidden="true">📋</div>
+              <span class="system-badge">Enterprise / Web</span>
             </div>
             <h3>AMS System</h3>
             <p>
-              Building an Attendance &amp; Asset Management System (AMS) focusing on role-based access control (RBAC), secure staff/student check-in tracking, automated attendance analytics, and administrative management portals.
+              Designing an enterprise-grade Attendance &amp; Asset Management System (AMS) built with granular Role-Based Access Control (RBAC), automated check-in logging, audit trails, and interactive administrative reporting portals.
             </p>
-            <div class="learning-pills">
+            <div class="system-spec-box">
+              <strong>Core Challenge:</strong> Secure identity verification, tamper-resistant timestamping, and streamlined multi-tier approvals.
+            </div>
+            <div class="system-pills">
               <span class="pill-tag">#AttendanceSystem</span>
-              <span class="pill-tag">#RBAC</span>
+              <span class="pill-tag">#RBACAuth</span>
               <span class="pill-tag">#RESTfulAPI</span>
               <span class="pill-tag">#AdminDashboard</span>
             </div>
           </article>
 
           <!-- System 3: Train Ticketing System -->
-          <article class="learning-card card-3">
-            <div class="learning-card-top">
-              <div class="learning-card-icon" aria-hidden="true">🚆</div>
-              <span class="learning-badge">High Concurrency</span>
+          <article class="system-card card-3">
+            <div class="system-card-top">
+              <div class="system-card-icon" aria-hidden="true">🚆</div>
+              <span class="system-badge">High Concurrency</span>
             </div>
             <h3>Train Ticketing System</h3>
             <p>
-              Designing a scalable railway booking &amp; ticketing platform (inspired by transit networks like KTMB) — exploring train schedule queries, interactive seat allocation algorithms, transactional safety, and QR-code electronic boarding passes.
+              Developing a scalable railway booking &amp; seat allocation platform inspired by transit operators like KTMB. Implements schedule search indexes, transactional seat locking to prevent double-booking, and electronic QR-code boarding pass generation.
             </p>
-            <div class="learning-pills">
+            <div class="system-spec-box">
+              <strong>Core Challenge:</strong> ACID transaction safety during peak holiday rush and conflict-free concurrent seat reservations.
+            </div>
+            <div class="system-pills">
               <span class="pill-tag">#SeatReservation</span>
               <span class="pill-tag">#BookingEngine</span>
-              <span class="pill-tag">#Concurrency</span>
+              <span class="pill-tag">#ConcurrencyControl</span>
               <span class="pill-tag">#QRBoarding</span>
             </div>
           </article>
@@ -1404,21 +1793,65 @@
     </div>
   </section>
 
+  <!-- CREATIVE FEATURE 1: PEI SUEN'S INTERACTIVE DEV TERMINAL -->
+  <section id="terminal" class="terminal-section">
+    <div class="site-container">
+      <div class="section-header">
+        <span class="section-tag">💻 Interactive Playground</span>
+        <h2 class="section-title">Pei Suen's Mini Dev Terminal</h2>
+        <p class="section-lead">
+          Explore my background, systems, and stack right from the command line interface!
+        </p>
+      </div>
+
+      <div class="terminal-window">
+        <div class="terminal-header">
+          <div class="terminal-dots">
+            <div class="terminal-dot dot-red"></div>
+            <div class="terminal-dot dot-yellow"></div>
+            <div class="terminal-dot dot-green"></div>
+          </div>
+          <div class="terminal-title">tps2201@portfolio-cli: ~</div>
+          <div style="font-size: 0.75rem; color: #64748b;">bash v5.2</div>
+        </div>
+
+        <div class="terminal-body" id="terminalOutput">
+          <div class="terminal-line">Welcome to <strong>Tan Pei Suen's Portfolio Shell</strong> [Version 2.0.0]</div>
+          <div class="terminal-line">Type a command or click a quick shortcut below to inspect my portfolio.</div>
+          <div class="terminal-line" style="color: #60a5fa;">💡 Hint: Try clicking 'projects', 'skills', or 'cheer'!</div>
+          <div class="terminal-line"><span class="terminal-prompt">peisuen@dev:~$</span> <span id="terminalCurrentCmd">about</span></div>
+          <div class="terminal-line" style="color: #a7f3d0;">> Tan Pei Suen | Degree Student in Software Engineering. Dedicated to building clean, reliable, and user-centric systems.</div>
+        </div>
+
+        <!-- Terminal Quick Command Bar -->
+        <div class="terminal-command-quickbar">
+          <span class="terminal-quick-label">⚡ Quick Run:</span>
+          <button class="terminal-btn" onclick="runTerminalCmd('about')">about</button>
+          <button class="terminal-btn" onclick="runTerminalCmd('projects')">projects</button>
+          <button class="terminal-btn" onclick="runTerminalCmd('skills')">skills</button>
+          <button class="terminal-btn" onclick="runTerminalCmd('contact')">contact</button>
+          <button class="terminal-btn" onclick="runTerminalCmd('cheer')">cheer</button>
+          <button class="terminal-btn" onclick="runTerminalCmd('clear')">clear</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Connect Section + Live Global Cheer -->
   <section id="connect">
     <div class="site-container">
       
       <div class="section-header">
         <span class="section-tag">📫 Get In Touch</span>
-        <h2 class="section-title">Let's Connect</h2>
+        <h2 class="section-title">Let's Connect &amp; Collaborate</h2>
         <p class="section-lead">
-          I'm always excited to connect with fellow students, developers, and engineers! Feel free to reach out or explore my repositories.
+          I'm always eager to discuss software engineering, internship opportunities, or interesting collaborative projects!
         </p>
       </div>
 
       <div class="connect-grid">
         
-        <!-- GitHub Banner Card -->
+        <!-- GitHub Banner Card (Crisp & High Contrast in Night/Day/Default) -->
         <div class="social-banner-card github-card">
           <div>
             <div class="social-header-row">
@@ -1433,11 +1866,11 @@
               </div>
             </div>
             <p>
-              Check out my code repositories, projects, assignments, and open-source contributions.
+              Browse my repositories, open-source codebases, algorithmic exercises, and project commits.
             </p>
           </div>
           <a href="https://github.com/tps2201" target="_blank" rel="noopener noreferrer" class="social-action-btn github-btn">
-            <span>Visit GitHub Profile</span>
+            <span>Explore GitHub Repositories</span>
             <span>↗</span>
           </a>
         </div>
@@ -1457,7 +1890,7 @@
               </div>
             </div>
             <p>
-              Connect professionally, explore my academic journey, and share software engineering discussions.
+              Connect professionally, explore my academic trajectory, and discuss technology trends.
             </p>
           </div>
           <a href="https://www.linkedin.com/in/pei-suen-tan-a612a6397/" target="_blank" rel="noopener noreferrer" class="social-action-btn linkedin-btn">
@@ -1468,11 +1901,11 @@
 
       </div>
 
-      <!-- Live Global Cheer Widget (Synchronized for Everyone) -->
+      <!-- Live Global Cheer Widget (Synchronized Worldwide) -->
       <div class="cheer-widget-card">
         <div class="cheer-info">
           <h4>Enjoying your visit to my website? 💖</h4>
-          <p>Leave a friendly cheer! This counter is live and shared with all visitors worldwide.</p>
+          <p>Leave a friendly cheer! This counter syncs live for all visitors worldwide.</p>
           <div class="cheer-status-badge">
             <span>🌐 Live Global Count:</span>
             <span id="globalSyncStatus">Syncing...</span>
@@ -1487,6 +1920,12 @@
     </div>
   </section>
 
+  <!-- Toast Notification Popup -->
+  <div class="toast-popup" id="toastBox">
+    <span>📋</span>
+    <span id="toastMsg">Email copied to clipboard!</span>
+  </div>
+
   <!-- Footer -->
   <footer>
     <div class="site-container">
@@ -1498,25 +1937,52 @@
         <ul class="footer-links">
           <li><a href="#home">Home</a></li>
           <li><a href="#about">About</a></li>
-          <li><a href="#learning">Learning</a></li>
+          <li><a href="#systems">Engineering Systems</a></li>
+          <li><a href="#terminal">Terminal</a></li>
           <li><a href="https://github.com/tps2201" target="_blank" rel="noopener noreferrer">GitHub</a></li>
           <li><a href="https://www.linkedin.com/in/pei-suen-tan-a612a6397/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
         </ul>
       </div>
 
       <div class="footer-bottom">
-        <p>© 2026 Tan Pei Suen · Hosted on GitHub Pages</p>
-        <span class="version-tag">Website v1.3</span>
+        <p>© 2026 Tan Pei Suen · Software Engineering Portfolio · Hosted on GitHub Pages</p>
+        <span class="version-tag">Website v1.4</span>
       </div>
     </div>
   </footer>
 
   <!-- =========================================
-       VANILLA JAVASCRIPT: THEMES, CURSOR, CHEER
+       VANILLA JAVASCRIPT: THEMES, AUDIO, CURSOR,
+       TERMINAL & GLOBAL COUNTER
   ========================================= -->
   <script>
     /* =========================================
-       1. THEME MODES (Default, Day, Night)
+       1. TOP READING SCROLL PROGRESS BAR
+    ========================================= */
+    window.addEventListener('scroll', () => {
+      const winScroll = document.documentElement.scrollTop || document.body.scrollTop;
+      const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      const scrolled = (winScroll / height) * 100;
+      const bar = document.getElementById('progressBar');
+      if (bar) bar.style.width = scrolled + '%';
+    });
+
+    /* =========================================
+       2. LIVE DIGITAL CLOCK (MALAYSIA UTC+8)
+    ========================================= */
+    function updateClock() {
+      const clockEl = document.getElementById('liveClock');
+      if (!clockEl) return;
+      const now = new Date();
+      // Format time in Asia/Kuala_Lumpur (UTC+8)
+      const options = { timeZone: 'Asia/Kuala_Lumpur', hour12: true, hour: '2-digit', minute: '2-digit', second: '2-digit' };
+      clockEl.textContent = now.toLocaleTimeString('en-US', options);
+    }
+    setInterval(updateClock, 1000);
+    updateClock();
+
+    /* =========================================
+       3. THEME MODES (Default, Day, Night)
     ========================================= */
     function setMode(mode) {
       if (mode === 'default') {
@@ -1525,18 +1991,17 @@
         document.documentElement.setAttribute('data-theme-mode', mode);
       }
 
-      // Update button active states
       document.getElementById('btnModeDefault').classList.toggle('active-mode', mode === 'default');
       document.getElementById('btnModeDay').classList.toggle('active-mode', mode === 'day');
       document.getElementById('btnModeNight').classList.toggle('active-mode', mode === 'night');
 
-      // Persist in localStorage
       try {
         localStorage.setItem('tps_theme_mode', mode);
       } catch (e) {}
+
+      playChime(mode === 'night' ? 320 : mode === 'day' ? 520 : 440);
     }
 
-    // Load saved mode on startup
     (function initTheme() {
       try {
         const savedMode = localStorage.getItem('tps_theme_mode') || 'default';
@@ -1547,14 +2012,51 @@
     })();
 
     /* =========================================
-       2. MOUSE POINT HOVER / CUSTOM CURSOR
+       4. SOFT WEB AUDIO SYNTH CHIMES
+    ========================================= */
+    let audioEnabled = true;
+    let audioCtx = null;
+
+    function toggleSound() {
+      audioEnabled = !audioEnabled;
+      const icon = document.getElementById('soundIcon');
+      icon.textContent = audioEnabled ? '🔔' : '🔕';
+      showToast(audioEnabled ? 'Sound chimes enabled! 🔔' : 'Sound muted 🔕');
+      if (audioEnabled) playChime(580);
+    }
+
+    function playChime(freq = 480) {
+      if (!audioEnabled) return;
+      try {
+        if (!audioCtx) {
+          audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        }
+        if (audioCtx.state === 'suspended') {
+          audioCtx.resume();
+        }
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+        
+        gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.35);
+
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start();
+        osc.stop(audioCtx.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    /* =========================================
+       5. MOUSE POINT HOVER & MULTI-EFFECT CLICKS
     ========================================= */
     const cursorDot = document.getElementById('cursorDot');
     const cursorRing = document.getElementById('cursorRing');
     let mouseX = -100, mouseY = -100;
     let ringX = -100, ringY = -100;
 
-    // Follow mouse pointer
     window.addEventListener('mousemove', (e) => {
       mouseX = e.clientX;
       mouseY = e.clientY;
@@ -1564,7 +2066,6 @@
       }
     });
 
-    // Smooth interpolated movement for follower ring
     function renderCursor() {
       ringX += (mouseX - ringX) * 0.22;
       ringY += (mouseY - ringY) * 0.22;
@@ -1576,56 +2077,198 @@
     }
     requestAnimationFrame(renderCursor);
 
-    // Expand cursor ring when hovering over interactive elements
-    const hoverTargets = 'a, button, .hero-chip, .pill-tag, .about-card, .learning-card, .avatar-circle';
+    // Expand cursor ring on interactive targets
+    const hoverTargets = 'a, button, .hero-chip, .pill-tag, .tech-pill, .about-card, .system-card, .avatar-circle, .terminal-btn';
     document.querySelectorAll(hoverTargets).forEach(el => {
       el.addEventListener('mouseenter', () => document.body.classList.add('cursor-active'));
       el.addEventListener('mouseleave', () => document.body.classList.remove('cursor-active'));
     });
 
-    // Playful click sparkle burst
-    window.addEventListener('click', (e) => {
-      const sparkles = ['✨', '🌸', '💖', '⭐', '💫'];
-      for (let i = 0; i < 4; i++) {
-        const particle = document.createElement('div');
-        particle.className = 'sparkle-particle';
-        particle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
-        particle.style.left = `${e.clientX}px`;
-        particle.style.top = `${e.clientY}px`;
-        
-        const dx = (Math.random() - 0.5) * 80 + 'px';
-        const dy = (Math.random() - 0.5) * 80 + 'px';
-        particle.style.setProperty('--dx', dx);
-        particle.style.setProperty('--dy', dy);
+    // CYCLING CLICK EFFECTS:
+    // Effect 0: Blossom Sakura & Hearts 🌸💖
+    // Effect 1: Cosmic Gold Starburst ✨⭐
+    // Effect 2: Cyber Code & Rocket 🚀💻⚡
+    // Effect 3: Iridescent Soap Bubbles 🫧
+    // Effect 4: Colorful Confetti Burst 🎉
+    let clickCycleIndex = 0;
+    const ringColors = ['#f472b6', '#38bdf8', '#fbbf24', '#34d399', '#a78bfa'];
 
-        document.body.appendChild(particle);
-        setTimeout(() => particle.remove(), 750);
+    window.addEventListener('click', (e) => {
+      // Don't spawn particles inside buttons that already have their own micro-interactions
+      const effectType = clickCycleIndex % 5;
+      clickCycleIndex++;
+
+      // Change cursor ring accent color on each click
+      if (cursorRing) {
+        const nextColor = ringColors[clickCycleIndex % ringColors.length];
+        cursorRing.style.borderColor = nextColor;
+      }
+
+      // 1. Expand ripple ring
+      const ripple = document.createElement('div');
+      ripple.className = 'click-ripple-circle';
+      ripple.style.left = `${e.clientX}px`;
+      ripple.style.top = `${e.clientY}px`;
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 700);
+
+      // Play soft chime note
+      const chimeNotes = [440, 523, 659, 784, 880];
+      playChime(chimeNotes[effectType]);
+
+      // 2. Spawn distinct particles based on effectType
+      if (effectType === 0) {
+        // Sakura & Love Burst
+        const items = ['🌸', '💖', '🌷', '🎀'];
+        spawnEmojiParticles(e.clientX, e.clientY, items, 5);
+      } else if (effectType === 1) {
+        // Cosmic Starburst
+        const items = ['✨', '⭐', '🌟', '💫', '💎'];
+        spawnEmojiParticles(e.clientX, e.clientY, items, 6);
+      } else if (effectType === 2) {
+        // Cyber Tech Sparks
+        const items = ['🚀', '💻', '⚡', '👾', '🧩'];
+        spawnEmojiParticles(e.clientX, e.clientY, items, 5);
+      } else if (effectType === 3) {
+        // Iridescent Bubbles
+        const items = ['🫧', '🧼', '💧'];
+        spawnEmojiParticles(e.clientX, e.clientY, items, 6, 1.4);
+      } else {
+        // Confetti Flutter
+        spawnConfettiParticles(e.clientX, e.clientY, 8);
       }
     });
 
-    /* =========================================
-       3. INTERACTIVE AVATAR
-    ========================================= */
-    const emojis = ['🌸', '✨', '💻', '🌷', '🎀', '🧸'];
-    let emojiIndex = 0;
-    function cycleAvatar() {
-      emojiIndex = (emojiIndex + 1) % emojis.length;
-      const avatar = document.getElementById('interactiveAvatar');
-      avatar.textContent = emojis[emojiIndex];
-      avatar.style.transform = 'scale(1.22) rotate(15deg)';
-      setTimeout(() => {
-        avatar.style.transform = '';
-      }, 250);
+    function spawnEmojiParticles(x, y, items, count, baseScale = 1.25) {
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'dynamic-particle';
+        p.textContent = items[Math.floor(Math.random() * items.length)];
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+
+        const angle = (Math.PI * 2 / count) * i + (Math.random() - 0.5) * 0.5;
+        const dist = 50 + Math.random() * 45;
+        const dx = Math.cos(angle) * dist + 'px';
+        const dy = Math.sin(angle) * dist + 'px';
+
+        p.style.setProperty('--dx', dx);
+        p.style.setProperty('--dy', dy);
+        p.style.setProperty('--p-scale', (baseScale * (0.8 + Math.random() * 0.5)).toString());
+        p.style.setProperty('--p-rot', `${(Math.random() - 0.5) * 80}deg`);
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 850);
+      }
+    }
+
+    function spawnConfettiParticles(x, y, count) {
+      const colors = ['#f472b6', '#38bdf8', '#fbbf24', '#4ade80', '#c084fc', '#fb7185'];
+      for (let i = 0; i < count; i++) {
+        const p = document.createElement('div');
+        p.className = 'dynamic-particle confetti-square';
+        p.style.left = `${x}px`;
+        p.style.top = `${y}px`;
+        p.style.setProperty('--c-color', colors[Math.floor(Math.random() * colors.length)]);
+
+        const angle = Math.random() * Math.PI * 2;
+        const dist = 40 + Math.random() * 60;
+        p.style.setProperty('--dx', `${Math.cos(angle) * dist}px`);
+        p.style.setProperty('--dy', `${Math.sin(angle) * dist}px`);
+        p.style.setProperty('--p-rot', `${Math.random() * 360}deg`);
+
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 850);
+      }
     }
 
     /* =========================================
-       4. LIVE GLOBAL CHEER (SYNCS FOR EVERYONE)
+       6. INTERACTIVE AVATAR
+    ========================================= */
+    const avatarEmojis = ['🌸', '✨', '💻', '🌷', '🎀', '🧸'];
+    let avatarIndex = 0;
+    function cycleAvatar() {
+      avatarIndex = (avatarIndex + 1) % avatarEmojis.length;
+      const avatar = document.getElementById('interactiveAvatar');
+      avatar.textContent = avatarEmojis[avatarIndex];
+      avatar.style.transform = 'scale(1.22) rotate(15deg)';
+      playChime(620);
+      setTimeout(() => { avatar.style.transform = ''; }, 250);
+    }
+
+    /* =========================================
+       7. PEI SUEN'S MINI DEV TERMINAL
+    ========================================= */
+    const terminalOutput = document.getElementById('terminalOutput');
+
+    function runTerminalCmd(cmd) {
+      playChime(500);
+      const cmdLine = document.createElement('div');
+      cmdLine.className = 'terminal-line';
+      cmdLine.innerHTML = `<span class="terminal-prompt">peisuen@dev:~$</span> <strong>${cmd}</strong>`;
+      terminalOutput.appendChild(cmdLine);
+
+      const respLine = document.createElement('div');
+      respLine.className = 'terminal-line';
+
+      switch (cmd.toLowerCase()) {
+        case 'about':
+          respLine.innerHTML = `<span style="color:#a7f3d0;">> Tan Pei Suen | Degree student passionate about Software Engineering, system design, and building accessible web applications.</span>`;
+          break;
+        case 'projects':
+          respLine.innerHTML = `<span style="color:#93c5fd;">> 1. MPKJ Parking System (Smart municipal IoT parking & payments)<br>> 2. AMS System (Role-based access & attendance tracking)<br>> 3. Train Ticketing System (ACID concurrency & seat reservation engine)</span>`;
+          break;
+        case 'skills':
+          respLine.innerHTML = `<span style="color:#fde047;">> Languages: Python, Java, C++, JavaScript (ES6+), HTML5/CSS3<br>> Systems: REST APIs, OOP, Data Structures, Relational DBs<br>> Workflows: Git/GitHub, Linux CLI, Figma, VS Code</span>`;
+          break;
+        case 'contact':
+          respLine.innerHTML = `<span style="color:#f472b6;">> GitHub: https://github.com/tps2201<br>> LinkedIn: https://www.linkedin.com/in/pei-suen-tan-a612a6397/<br>> Email: peisuen22@gmail.com</span>`;
+          break;
+        case 'cheer':
+          respLine.innerHTML = `<span style="color:#f472b6;">> 💖 Cheer sent to global database! Current count incremented!</span>`;
+          sendGlobalCheer();
+          break;
+        case 'clear':
+          terminalOutput.innerHTML = '';
+          return;
+        default:
+          respLine.innerHTML = `<span style="color:#fca5a5;">> Command not recognized. Try: 'about', 'projects', 'skills', 'contact', 'cheer', 'clear'.</span>`;
+      }
+
+      terminalOutput.appendChild(respLine);
+      terminalOutput.scrollTop = terminalOutput.scrollHeight;
+    }
+
+    /* =========================================
+       8. CLIPBOARD EMAIL TOAST
+    ========================================= */
+    function copyEmail() {
+      const email = 'peisuen22@gmail.com';
+      navigator.clipboard.writeText(email).then(() => {
+        showToast('✨ Copied peisuen22@gmail.com to clipboard!');
+        playChime(660);
+      }).catch(() => {
+        showToast('Email: peisuen22@gmail.com');
+      });
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBox');
+      const msgEl = document.getElementById('toastMsg');
+      msgEl.textContent = msg;
+      toast.classList.add('toast-visible');
+      setTimeout(() => {
+        toast.classList.remove('toast-visible');
+      }, 2600);
+    }
+
+    /* =========================================
+       9. LIVE GLOBAL CHEER (SYNCS FOR EVERYONE)
     ========================================= */
     const COUNTER_GET_URL = 'https://abacus.jasoncameron.dev/get/tps2201-portfolio/cheers';
     const COUNTER_HIT_URL = 'https://abacus.jasoncameron.dev/hit/tps2201-portfolio/cheers';
     let currentCheers = 0;
 
-    // Fetch initial global count on load
     async function loadGlobalCheers() {
       const countEl = document.getElementById('cheerCount');
       const statusEl = document.getElementById('globalSyncStatus');
@@ -1640,30 +2283,28 @@
           countEl.textContent = currentCheers;
           statusEl.textContent = 'Connected ✅';
         } else {
-          // If key doesn't exist yet, it'll initialize on first hit
           currentCheers = 0;
           countEl.textContent = '0';
           statusEl.textContent = 'Ready ✨';
         }
       } catch (err) {
         console.warn('Counter API offline, using local fallback:', err);
-        const local = parseInt(localStorage.getItem('tps_local_cheers') || '12', 10);
+        const local = parseInt(localStorage.getItem('tps_local_cheers') || '14', 10);
         currentCheers = local;
         countEl.textContent = currentCheers;
         statusEl.textContent = 'Offline (cached)';
       }
     }
 
-    // Send a global cheer when clicked
     async function sendGlobalCheer(event) {
       const btn = document.getElementById('cheerBtn');
       const countEl = document.getElementById('cheerCount');
       const statusEl = document.getElementById('globalSyncStatus');
 
-      // Optimistic instant feedback
       currentCheers++;
       countEl.textContent = currentCheers;
       btn.style.transform = 'scale(1.18)';
+      playChime(750);
       setTimeout(() => { btn.style.transform = ''; }, 180);
 
       try {
@@ -1676,13 +2317,11 @@
           statusEl.textContent = 'Updated globally 🌍';
         }
       } catch (err) {
-        // Fallback to local storage
         localStorage.setItem('tps_local_cheers', currentCheers);
         statusEl.textContent = 'Saved locally';
       }
     }
 
-    // Initialize global count
     loadGlobalCheers();
   </script>
 </body>
