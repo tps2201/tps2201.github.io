@@ -4,406 +4,835 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Tan Pei Suen | Personal Homepage</title>
+  
+  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
   <style>
     :root {
-      --bg-cream: #fff9f5;
+      /* Base Theme: Blossom Pink (Default) */
+      --bg-gradient-1: #fff5f8;
+      --bg-gradient-2: #f2f7ff;
+      --bg-gradient-3: #faf4ff;
+      
       --card-bg: #ffffff;
-      --pastel-pink: #ffd1dc;
-      --pastel-purple: #e2d4f0;
-      --pastel-yellow: #fef3bd;
-      --pastel-green: #d2f1e4;
-      --pastel-blue: #d7ecfd;
-      --text-main: #2d3142;
-      --text-muted: #5c6274;
-      --accent-coral: #ff7b90;
-      --border-soft: #f0e6e1;
-      --shadow-playful: 0 10px 25px -5px rgba(226, 185, 203, 0.4), 0 8px 10px -6px rgba(226, 185, 203, 0.2);
-      --shadow-hover: 0 16px 30px -5px rgba(226, 185, 203, 0.6), 0 10px 14px -6px rgba(226, 185, 203, 0.3);
+      --text-title: #2a2c39;
+      --text-body: #555b70;
+      --text-subtle: #828a9e;
+
+      /* Pastel Palette */
+      --pastel-pink: #ffd7e2;
+      --pastel-pink-deep: #e8638b;
+      --pastel-purple: #e7dcfa;
+      --pastel-purple-deep: #7e53c4;
+      --pastel-blue: #d6eeff;
+      --pastel-blue-deep: #3c82bd;
+      --pastel-green: #d3f5e5;
+      --pastel-green-deep: #2e8b60;
+      --pastel-yellow: #fff0bd;
+      --pastel-yellow-deep: #ad7c11;
+
+      /* Dynamic Accent (changes with theme selector) */
+      --theme-primary: var(--pastel-pink);
+      --theme-primary-deep: var(--pastel-pink-deep);
+      --theme-secondary: var(--pastel-purple);
+
+      /* Shadows & Borders */
+      --card-border: rgba(255, 255, 255, 0.9);
+      --shadow-soft: 0 16px 40px -10px rgba(223, 190, 215, 0.35), 0 8px 16px -6px rgba(0, 0, 0, 0.03);
+      --shadow-hover: 0 20px 45px -10px rgba(215, 175, 205, 0.5), 0 10px 20px -8px rgba(0, 0, 0, 0.06);
+      --radius-large: 32px;
+      --radius-medium: 20px;
+      --radius-small: 12px;
+    }
+
+    /* Alternative Themes */
+    [data-theme="matcha"] {
+      --bg-gradient-1: #f2faf5;
+      --bg-gradient-2: #fefcf3;
+      --bg-gradient-3: #eef8fc;
+      --theme-primary: var(--pastel-green);
+      --theme-primary-deep: var(--pastel-green-deep);
+      --theme-secondary: var(--pastel-yellow);
+      --shadow-soft: 0 16px 40px -10px rgba(185, 222, 202, 0.4);
+    }
+
+    [data-theme="cloud"] {
+      --bg-gradient-1: #f0f6ff;
+      --bg-gradient-2: #fcf4ff;
+      --bg-gradient-3: #f5faff;
+      --theme-primary: var(--pastel-blue);
+      --theme-primary-deep: var(--pastel-blue-deep);
+      --theme-secondary: var(--pastel-purple);
+      --shadow-soft: 0 16px 40px -10px rgba(190, 215, 240, 0.45);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: 'Nunito', sans-serif;
-      background-color: var(--bg-cream);
-      color: var(--text-main);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: radial-gradient(circle at 10% 20%, var(--bg-gradient-1) 0%, transparent 45%),
+                  radial-gradient(circle at 90% 10%, var(--bg-gradient-2) 0%, transparent 45%),
+                  radial-gradient(circle at 50% 90%, var(--bg-gradient-3) 0%, transparent 55%),
+                  #fcf9f6;
+      background-attachment: fixed;
+      color: var(--text-body);
       min-height: 100vh;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 2.5rem 1.25rem;
-      background-image: 
-        radial-gradient(circle at 10% 15%, #ffe6ee 0%, transparent 40%),
-        radial-gradient(circle at 90% 85%, #e6f4ff 0%, transparent 40%),
-        radial-gradient(circle at 50% 50%, #fffbe6 0%, transparent 60%);
-      background-attachment: fixed;
+      position: relative;
+      overflow-x: hidden;
+      line-height: 1.6;
+      transition: background 0.4s ease;
     }
 
+    /* Ambient Decorative Floating Blobs */
+    .ambient-blob {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(50px);
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.55;
+      animation: floatSlow 12s ease-in-out infinite alternate;
+    }
+
+    .blob-1 {
+      width: 280px;
+      height: 280px;
+      top: 5%;
+      left: calc(50% - 360px);
+      background: var(--pastel-pink);
+    }
+
+    .blob-2 {
+      width: 240px;
+      height: 240px;
+      bottom: 8%;
+      right: calc(50% - 340px);
+      background: var(--pastel-blue);
+      animation-delay: -6s;
+    }
+
+    @keyframes floatSlow {
+      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
+      50% { transform: translate(20px, 25px) rotate(10deg) scale(1.08); }
+      100% { transform: translate(-20px, 15px) rotate(-10deg) scale(0.96); }
+    }
+
+    /* Container */
     .container {
       width: 100%;
-      max-width: 680px;
-      margin: 0 auto;
-    }
-
-    .card {
-      background: var(--card-bg);
-      border-radius: 28px;
-      padding: 2.5rem 2rem;
-      box-shadow: var(--shadow-playful);
-      border: 3px solid #ffffff;
-      position: relative;
-      overflow: hidden;
-    }
-
-    /* Decorative pastel shapes */
-    .card::before {
-      content: "";
-      position: absolute;
-      top: -30px;
-      right: -30px;
-      width: 100px;
-      height: 100px;
-      background: var(--pastel-yellow);
-      border-radius: 50%;
-      z-index: 0;
-      opacity: 0.6;
-    }
-
-    .card::after {
-      content: "";
-      position: absolute;
-      bottom: -40px;
-      left: -20px;
-      width: 120px;
-      height: 120px;
-      background: var(--pastel-pink);
-      border-radius: 50%;
-      z-index: 0;
-      opacity: 0.4;
-    }
-
-    .content {
+      max-width: 660px;
       position: relative;
       z-index: 1;
     }
 
-    /* Header Profile */
+    /* Theme Picker Bar */
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+      padding: 0 0.5rem;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 0.4rem 0.9rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--text-title);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
+      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
+      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+    }
+
+    .theme-selector {
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      padding: 0.3rem 0.5rem;
+      border-radius: 999px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .theme-btn {
+      background: none;
+      border: none;
+      font-size: 1.05rem;
+      padding: 0.25rem 0.4rem;
+      border-radius: 50%;
+      cursor: pointer;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      line-height: 1;
+    }
+
+    .theme-btn:hover {
+      transform: scale(1.25);
+    }
+
+    /* Main Card */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius-large);
+      padding: 3rem 2.5rem;
+      box-shadow: var(--shadow-soft);
+      border: 4px solid var(--card-border);
+      position: relative;
+      overflow: hidden;
+      transition: box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+
+    /* Subtle top card pastel bar */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 8px;
+      background: linear-gradient(90deg, var(--pastel-pink), var(--pastel-purple), var(--pastel-blue), var(--pastel-green), var(--pastel-yellow));
+    }
+
+    /* Header & Avatar */
     .profile-header {
       text-align: center;
-      margin-bottom: 2rem;
+      margin-bottom: 2.25rem;
+    }
+
+    .avatar-container {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 1.25rem;
     }
 
     .avatar-wrapper {
-      display: inline-flex;
+      width: 104px;
+      height: 104px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-secondary) 100%);
+      display: flex;
       align-items: center;
       justify-content: center;
-      width: 88px;
-      height: 88px;
-      background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-purple));
-      border-radius: 50%;
-      box-shadow: 0 6px 16px rgba(255, 123, 144, 0.25);
-      margin-bottom: 1rem;
-      font-size: 2.4rem;
-      border: 4px solid #ffffff;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+      font-size: 3rem;
+      border: 5px solid #ffffff;
+      box-shadow: 0 10px 24px -6px rgba(225, 130, 165, 0.35);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .avatar-wrapper:hover {
-      transform: rotate(8deg) scale(1.08);
+      transform: rotate(10deg) scale(1.08);
     }
 
-    .badge {
-      display: inline-block;
-      background: var(--pastel-purple);
-      color: #5d3f82;
-      font-size: 0.85rem;
-      font-weight: 700;
-      padding: 0.35rem 0.9rem;
-      border-radius: 20px;
-      margin-bottom: 0.6rem;
-      letter-spacing: 0.02em;
+    .avatar-badge {
+      position: absolute;
+      bottom: -2px;
+      right: -2px;
+      background: #ffffff;
+      border-radius: 50%;
+      padding: 0.25rem;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      font-size: 1.2rem;
+      line-height: 1;
+      animation: floatSmall 3s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatSmall {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-4px); }
     }
 
     h1 {
       font-family: 'Fredoka', cursive, sans-serif;
-      font-size: 2.1rem;
+      font-size: 2.35rem;
       font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 0.4rem;
+      color: var(--text-title);
+      letter-spacing: -0.01em;
+      margin-bottom: 0.35rem;
     }
 
-    .role-title {
-      color: var(--accent-coral);
-      font-weight: 700;
-      font-size: 1.05rem;
+    .student-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: var(--theme-primary);
+      color: var(--theme-primary-deep);
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 0.4rem 1.15rem;
+      border-radius: 999px;
       margin-bottom: 1rem;
+      letter-spacing: 0.02em;
+      transition: background 0.3s ease, color 0.3s ease;
     }
 
     .bio {
-      color: var(--text-muted);
-      line-height: 1.65;
-      font-size: 1rem;
+      color: var(--text-body);
+      font-size: 1.05rem;
+      line-height: 1.7;
       max-width: 520px;
-      margin: 0 auto;
+      margin: 0 auto 1.5rem;
     }
 
-    /* Section: Learning */
+    /* Quick Attributes Badges */
+    .quick-tags {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.6rem;
+      margin-bottom: 1rem;
+    }
+
+    .tag-chip {
+      background: #f7f5fa;
+      color: var(--text-body);
+      font-size: 0.82rem;
+      font-weight: 600;
+      padding: 0.35rem 0.85rem;
+      border-radius: 12px;
+      border: 1px dashed rgba(160, 150, 180, 0.3);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+
+    .tag-chip:hover {
+      background: #efeaf5;
+      transform: translateY(-2px);
+    }
+
+    /* Sections Shared Styling */
     .section-title {
       font-family: 'Fredoka', cursive, sans-serif;
       font-size: 1.35rem;
-      color: var(--text-main);
-      margin: 2rem 0 1rem;
+      font-weight: 600;
+      color: var(--text-title);
+      margin-bottom: 1.1rem;
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.6rem;
+    }
+
+    .section-title .section-emoji {
+      font-size: 1.4rem;
+    }
+
+    /* Learning Cards Grid */
+    .learning-section {
+      margin-bottom: 2.5rem;
     }
 
     .learning-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 0.9rem;
-    }
-
-    .learning-item {
       display: flex;
-      align-items: center;
+      flex-direction: column;
       gap: 1rem;
-      padding: 1rem 1.25rem;
-      border-radius: 18px;
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
-      border: 2px solid transparent;
     }
 
-    .learning-item:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.04);
+    .learning-card {
+      background: #ffffff;
+      border: 2px solid #f2ecf5;
+      border-radius: var(--radius-medium);
+      padding: 1.25rem 1.4rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 1.15rem;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
     }
 
-    .learning-item:nth-child(1) {
-      background-color: var(--pastel-pink);
+    .learning-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 24px -6px rgba(180, 160, 195, 0.2);
+      border-color: rgba(220, 200, 235, 0.8);
     }
 
-    .learning-item:nth-child(2) {
-      background-color: var(--pastel-blue);
-    }
+    .learning-card.card-1 { border-left: 6px solid var(--pastel-pink-deep); }
+    .learning-card.card-2 { border-left: 6px solid var(--pastel-blue-deep); }
+    .learning-card.card-3 { border-left: 6px solid var(--pastel-green-deep); }
 
-    .learning-item:nth-child(3) {
-      background-color: var(--pastel-green);
-    }
-
-    .item-icon {
-      font-size: 1.6rem;
-      width: 44px;
-      height: 44px;
+    .card-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(255, 255, 255, 0.85);
-      border-radius: 14px;
+      font-size: 1.6rem;
       flex-shrink: 0;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
     }
 
-    .item-text h3 {
-      font-size: 1rem;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 0.2rem;
+    .card-1 .card-icon { background-color: var(--pastel-pink); }
+    .card-2 .card-icon { background-color: var(--pastel-blue); }
+    .card-3 .card-icon { background-color: var(--pastel-green); }
+
+    .card-content {
+      flex: 1;
     }
 
-    .item-text p {
-      font-size: 0.88rem;
-      color: var(--text-muted);
-      line-height: 1.4;
-    }
-
-    /* Social Links */
-    .links-title {
-      font-family: 'Fredoka', cursive, sans-serif;
-      font-size: 1.35rem;
-      color: var(--text-main);
-      margin: 2rem 0 1rem;
+    .card-top {
       display: flex;
+      justify-content: space-between;
       align-items: center;
-      gap: 0.5rem;
+      margin-bottom: 0.35rem;
+      flex-wrap: wrap;
+      gap: 0.4rem;
     }
 
-    .social-links {
+    .card-top h3 {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--text-title);
+    }
+
+    .card-status {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .card-1 .card-status { background: #ffe4ec; color: var(--pastel-pink-deep); }
+    .card-2 .card-status { background: #e2f2ff; color: var(--pastel-blue-deep); }
+    .card-3 .card-status { background: #e0f8ed; color: var(--pastel-green-deep); }
+
+    .card-desc {
+      font-size: 0.92rem;
+      color: var(--text-body);
+      line-height: 1.5;
+      margin-bottom: 0.65rem;
+    }
+
+    .skill-pills {
       display: flex;
       flex-wrap: wrap;
-      gap: 0.9rem;
+      gap: 0.4rem;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      background: #f8f6fb;
+      padding: 0.2rem 0.55rem;
+      border-radius: 6px;
+    }
+
+    /* Connect Section & Links */
+    .connect-section {
+      margin-bottom: 1.5rem;
+    }
+
+    .social-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
     }
 
     .social-btn {
-      flex: 1;
-      min-width: 180px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 0.6rem;
-      padding: 0.9rem 1.4rem;
-      border-radius: 18px;
+      gap: 0.75rem;
+      padding: 1.05rem 1.25rem;
+      border-radius: var(--radius-medium);
       text-decoration: none;
-      font-weight: 700;
-      font-size: 0.95rem;
-      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
     }
 
     .btn-github {
-      background-color: #2b3137;
+      background: #24292f;
       color: #ffffff;
+      box-shadow: 0 8px 20px -5px rgba(36, 41, 47, 0.3);
     }
 
     .btn-github:hover {
-      background-color: #1e2226;
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 8px 18px rgba(43, 49, 55, 0.3);
+      background: #14171a;
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 14px 25px -6px rgba(36, 41, 47, 0.45);
     }
 
     .btn-linkedin {
-      background-color: #0a66c2;
+      background: #0077b5;
       color: #ffffff;
+      box-shadow: 0 8px 20px -5px rgba(0, 119, 181, 0.35);
     }
 
     .btn-linkedin:hover {
-      background-color: #085199;
-      transform: translateY(-3px) scale(1.02);
-      box-shadow: 0 8px 18px rgba(10, 102, 194, 0.3);
+      background: #005e93;
+      transform: translateY(-4px) scale(1.02);
+      box-shadow: 0 14px 25px -6px rgba(0, 119, 181, 0.5);
     }
 
     .social-btn svg {
-      width: 20px;
-      height: 20px;
+      width: 22px;
+      height: 22px;
       fill: currentColor;
+      flex-shrink: 0;
+    }
+
+    /* Interactive Cheer Button */
+    .cheer-box {
+      margin-top: 1.5rem;
+      background: linear-gradient(135deg, #fff7fb, #f9f4ff);
+      border: 2px dashed rgba(220, 185, 215, 0.6);
+      border-radius: var(--radius-medium);
+      padding: 1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .cheer-text {
+      font-size: 0.9rem;
+      color: var(--text-title);
+      font-weight: 600;
+    }
+
+    .cheer-btn {
+      background: #ffffff;
+      border: 2px solid var(--pastel-pink);
+      border-radius: 999px;
+      padding: 0.5rem 1.15rem;
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--pastel-pink-deep);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      box-shadow: 0 4px 10px rgba(255, 120, 150, 0.15);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .cheer-btn:hover {
+      background: var(--pastel-pink);
+      color: #8c2a49;
+      transform: scale(1.06);
+    }
+
+    .cheer-btn:active {
+      transform: scale(0.95);
     }
 
     /* Footer */
     footer {
       text-align: center;
       margin-top: 2rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
+      font-size: 0.88rem;
+      color: var(--text-subtle);
     }
 
-    footer span {
+    footer .heart-icon {
       display: inline-block;
-      animation: heartbeat 1.5s infinite;
+      animation: heartbeat 1.6s ease-in-out infinite;
+      color: var(--pastel-pink-deep);
     }
 
     @keyframes heartbeat {
       0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.2); }
+      20% { transform: scale(1.28); }
+      40% { transform: scale(1); }
+      60% { transform: scale(1.18); }
     }
 
-    /* Responsive adjustments */
-    @media (max-width: 480px) {
+    /* Responsive Mobile Styles */
+    @media (max-width: 580px) {
+      body {
+        padding: 1.5rem 1rem;
+      }
+
       .card {
-        padding: 2rem 1.25rem;
-        border-radius: 22px;
+        padding: 2.25rem 1.25rem;
+        border-radius: 26px;
       }
 
       h1 {
-        font-size: 1.75rem;
+        font-size: 1.85rem;
       }
 
-      .social-links {
+      .bio {
+        font-size: 0.98rem;
+      }
+
+      .social-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .learning-card {
+        padding: 1.1rem;
+        gap: 0.9rem;
+      }
+
+      .card-icon {
+        width: 42px;
+        height: 42px;
+        font-size: 1.35rem;
+      }
+
+      .cheer-box {
         flex-direction: column;
+        text-align: center;
+        gap: 0.75rem;
       }
 
-      .social-btn {
-        width: 100%;
+      .top-bar {
+        flex-direction: column;
+        gap: 0.6rem;
       }
     }
   </style>
 </head>
 <body>
 
+  <!-- Background decorative floating blur shapes -->
+  <div class="ambient-blob blob-1" aria-hidden="true"></div>
+  <div class="ambient-blob blob-2" aria-hidden="true"></div>
+
   <div class="container">
+    
+    <!-- Top Bar: Availability Pill + Pastel Palette Switcher -->
+    <header class="top-bar">
+      <div class="availability-pill" title="Current Status">
+        <span class="status-dot"></span>
+        <span>Open to learning &amp; opportunities</span>
+      </div>
+
+      <nav class="theme-selector" aria-label="Pastel color themes">
+        <button class="theme-btn" onclick="setTheme('default')" title="Blossom Pink Theme" aria-label="Blossom Pink Theme">🌸</button>
+        <button class="theme-btn" onclick="setTheme('matcha')" title="Matcha Mint Theme" aria-label="Matcha Mint Theme">🍵</button>
+        <button class="theme-btn" onclick="setTheme('cloud')" title="Cloud Blue Theme" aria-label="Cloud Blue Theme">☁️</button>
+      </nav>
+    </header>
+
+    <!-- Main Content Card -->
     <main class="card">
-      <div class="content">
-        <!-- Profile Header -->
-        <header class="profile-header">
-          <div class="avatar-wrapper" aria-hidden="true">
+      
+      <!-- Profile Header -->
+      <section class="profile-header">
+        <div class="avatar-container">
+          <div class="avatar-wrapper" id="avatarEmoji" title="Click to say hi!" onclick="waveAvatar()" role="img" aria-label="Tan Pei Suen avatar">
             🌸
           </div>
-          <div>
-            <span class="badge">Degree Student</span>
-          </div>
-          <h1>Tan Pei Suen</h1>
-          <p class="role-title">Aspiring Software Engineer</p>
-          <p class="bio">
-            Hello! Welcome to my corner of the web. I'm an undergraduate passionate about designing thoughtful systems, writing clean code, and building delightful digital experiences.
-          </p>
-        </header>
+          <span class="avatar-badge" aria-hidden="true">✨</span>
+        </div>
 
-        <!-- Current Learning Section -->
-        <section aria-labelledby="learning-heading">
-          <h2 id="learning-heading" class="section-title">
-            <span>✨</span> What I'm Learning
-          </h2>
-          <div class="learning-grid">
-            <div class="learning-item">
-              <div class="item-icon" aria-hidden="true">💻</div>
-              <div class="item-text">
-                <h3>Full-Stack Web Development</h3>
-                <p>Building responsive, accessible web apps and modern frontend interfaces.</p>
+        <h1>Tan Pei Suen</h1>
+        
+        <div>
+          <span class="student-tag">
+            <span>🎓</span> Degree Student · Software Engineering
+          </span>
+        </div>
+
+        <p class="bio">
+          Hi there! I'm Pei Suen. I'm a degree student with a deep passion for Software Engineering. I love turning creative ideas into clean, reliable, and user-friendly software that makes people smile.
+        </p>
+
+        <!-- Quick Tags -->
+        <div class="quick-tags">
+          <span class="tag-chip">🌱 Lifelong Learner</span>
+          <span class="tag-chip">💻 Web &amp; Systems</span>
+          <span class="tag-chip">🧩 Problem Solver</span>
+          <span class="tag-chip">🎨 Pastel Lover</span>
+        </div>
+      </section>
+
+      <!-- 3 Things I'm Learning Section -->
+      <section class="learning-section" aria-labelledby="learning-heading">
+        <h2 id="learning-heading" class="section-title">
+          <span class="section-emoji" aria-hidden="true">📚</span>
+          <span>3 Things I'm Learning</span>
+        </h2>
+
+        <div class="learning-grid">
+          
+          <!-- Thing 1 -->
+          <article class="learning-card card-1">
+            <div class="card-icon" aria-hidden="true">💻</div>
+            <div class="card-content">
+              <div class="card-top">
+                <h3>Modern Web &amp; Frontend</h3>
+                <span class="card-status">Active</span>
+              </div>
+              <p class="card-desc">
+                Building responsive, accessible web layouts and mastering modern JavaScript, CSS architectures, and interactive UI design.
+              </p>
+              <div class="skill-pills">
+                <span class="pill">#ResponsiveWeb</span>
+                <span class="pill">#JavaScript</span>
+                <span class="pill">#UIUXDesign</span>
               </div>
             </div>
+          </article>
 
-            <div class="learning-item">
-              <div class="item-icon" aria-hidden="true">🧠</div>
-              <div class="item-text">
+          <!-- Thing 2 -->
+          <article class="learning-card card-2">
+            <div class="card-icon" aria-hidden="true">🧩</div>
+            <div class="card-content">
+              <div class="card-top">
                 <h3>Data Structures &amp; Algorithms</h3>
-                <p>Sharpening problem-solving skills, algorithmic efficiency, and foundational CS.</p>
+                <span class="card-status">Core Focus</span>
+              </div>
+              <p class="card-desc">
+                Sharpening algorithmic thinking, computational complexity analysis, and problem-solving skills for scalable software systems.
+              </p>
+              <div class="skill-pills">
+                <span class="pill">#Algorithms</span>
+                <span class="pill">#Optimization</span>
+                <span class="pill">#CSFundamentals</span>
               </div>
             </div>
+          </article>
 
-            <div class="learning-item">
-              <div class="item-icon" aria-hidden="true">🛠️</div>
-              <div class="item-text">
-                <h3>Software Architecture &amp; Best Practices</h3>
-                <p>Learning modular design, unit testing, and agile engineering workflows.</p>
+          <!-- Thing 3 -->
+          <article class="learning-card card-3">
+            <div class="card-icon" aria-hidden="true">⚙️</div>
+            <div class="card-content">
+              <div class="card-top">
+                <h3>Software Engineering &amp; Best Practices</h3>
+                <span class="card-status">Deepening</span>
+              </div>
+              <p class="card-desc">
+                Exploring clean code principles, version control workflows with Git &amp; GitHub, modular architecture, and unit testing.
+              </p>
+              <div class="skill-pills">
+                <span class="pill">#CleanCode</span>
+                <span class="pill">#GitWorkflows</span>
+                <span class="pill">#Architecture</span>
               </div>
             </div>
-          </div>
-        </section>
+          </article>
 
-        <!-- Links Section -->
-        <section aria-labelledby="connect-heading">
-          <h2 id="connect-heading" class="links-title">
-            <span>📫</span> Let's Connect
-          </h2>
-          <div class="social-links">
-            <a href="https://github.com/tps2201" target="_blank" rel="noopener noreferrer" class="social-btn btn-github">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-              </svg>
-              <span>GitHub</span>
-            </a>
+        </div>
+      </section>
 
-            <a href="https://www.linkedin.com/in/pei-suen-tan-a612a6397/" target="_blank" rel="noopener noreferrer" class="social-btn btn-linkedin">
-              <svg viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-              </svg>
-              <span>LinkedIn</span>
-            </a>
+      <!-- Let's Connect Section -->
+      <section class="connect-section" aria-labelledby="connect-heading">
+        <h2 id="connect-heading" class="section-title">
+          <span class="section-emoji" aria-hidden="true">📫</span>
+          <span>Let's Connect</span>
+        </h2>
+
+        <div class="social-grid">
+          <!-- GitHub Link -->
+          <a href="https://github.com/tps2201" target="_blank" rel="noopener noreferrer" class="social-btn btn-github" aria-label="Visit Pei Suen's GitHub profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <!-- LinkedIn Link -->
+          <a href="https://www.linkedin.com/in/pei-suen-tan-a612a6397/" target="_blank" rel="noopener noreferrer" class="social-btn btn-linkedin" aria-label="Visit Pei Suen's LinkedIn profile">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+        </div>
+
+        <!-- Playful Interaction: Cheer Counter -->
+        <div class="cheer-box">
+          <div class="cheer-text">
+            <span>✨ Enjoying your visit? Leave a friendly cheer!</span>
           </div>
-        </section>
-      </div>
+          <button class="cheer-btn" id="cheerBtn" onclick="addCheer()" aria-label="Send a cheer">
+            <span>💖 Cheer</span>
+            <span id="cheerCount">0</span>
+          </button>
+        </div>
+      </section>
+
     </main>
 
+    <!-- Footer -->
     <footer>
-      <p>Crafted with <span>💖</span> by Tan Pei Suen</p>
+      <p>Designed with <span class="heart-icon">💖</span> by Tan Pei Suen · Hosted on GitHub Pages</p>
     </footer>
+
   </div>
 
+  <script>
+    // Theme Switcher Logic
+    function setTheme(themeName) {
+      if (themeName === 'default') {
+        document.documentElement.removeAttribute('data-theme');
+      } else {
+        document.documentElement.setAttribute('data-theme', themeName);
+      }
+    }
+
+    // Avatar Interactive Emoji Reaction
+    const emojis = ['🌸', '✨', '💻', '🌷', '🎀', '🧸'];
+    let emojiIdx = 0;
+    function waveAvatar() {
+      emojiIdx = (emojiIdx + 1) % emojis.length;
+      const avatar = document.getElementById('avatarEmoji');
+      avatar.textContent = emojis[emojiIdx];
+      avatar.style.transform = 'scale(1.25) rotate(15deg)';
+      setTimeout(() => {
+        avatar.style.transform = '';
+      }, 300);
+    }
+
+    // Cheer Counter
+    let cheers = 0;
+    function addCheer() {
+      cheers++;
+      const countEl = document.getElementById('cheerCount');
+      countEl.textContent = cheers;
+      
+      const btn = document.getElementById('cheerBtn');
+      btn.style.transform = 'scale(1.15)';
+      setTimeout(() => {
+        btn.style.transform = '';
+      }, 150);
+    }
+  </script>
 </body>
 </html>
