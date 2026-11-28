@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tan Pei Suen | Personal Homepage</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-cream: #fff9f5;
+      --card-bg: #ffffff;
+      --pastel-pink: #ffd1dc;
+      --pastel-purple: #e2d4f0;
+      --pastel-yellow: #fef3bd;
+      --pastel-green: #d2f1e4;
+      --pastel-blue: #d7ecfd;
+      --text-main: #2d3142;
+      --text-muted: #5c6274;
+      --accent-coral: #ff7b90;
+      --border-soft: #f0e6e1;
+      --shadow-playful: 0 10px 25px -5px rgba(226, 185, 203, 0.4), 0 8px 10px -6px rgba(226, 185, 203, 0.2);
+      --shadow-hover: 0 16px 30px -5px rgba(226, 185, 203, 0.6), 0 10px 14px -6px rgba(226, 185, 203, 0.3);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.25rem;
+      background-image: 
+        radial-gradient(circle at 10% 15%, #ffe6ee 0%, transparent 40%),
+        radial-gradient(circle at 90% 85%, #e6f4ff 0%, transparent 40%),
+        radial-gradient(circle at 50% 50%, #fffbe6 0%, transparent 60%);
+      background-attachment: fixed;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border-radius: 28px;
+      padding: 2.5rem 2rem;
+      box-shadow: var(--shadow-playful);
+      border: 3px solid #ffffff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Decorative pastel shapes */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: -30px;
+      right: -30px;
+      width: 100px;
+      height: 100px;
+      background: var(--pastel-yellow);
+      border-radius: 50%;
+      z-index: 0;
+      opacity: 0.6;
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      bottom: -40px;
+      left: -20px;
+      width: 120px;
+      height: 120px;
+      background: var(--pastel-pink);
+      border-radius: 50%;
+      z-index: 0;
+      opacity: 0.4;
+    }
+
+    .content {
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Header Profile */
+    .profile-header {
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .avatar-wrapper {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 88px;
+      height: 88px;
+      background: linear-gradient(135deg, var(--pastel-pink), var(--pastel-purple));
+      border-radius: 50%;
+      box-shadow: 0 6px 16px rgba(255, 123, 144, 0.25);
+      margin-bottom: 1rem;
+      font-size: 2.4rem;
+      border: 4px solid #ffffff;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .avatar-wrapper:hover {
+      transform: rotate(8deg) scale(1.08);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--pastel-purple);
+      color: #5d3f82;
+      font-size: 0.85rem;
+      font-weight: 700;
+      padding: 0.35rem 0.9rem;
+      border-radius: 20px;
+      margin-bottom: 0.6rem;
+      letter-spacing: 0.02em;
+    }
+
+    h1 {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 2.1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.4rem;
+    }
+
+    .role-title {
+      color: var(--accent-coral);
+      font-weight: 700;
+      font-size: 1.05rem;
+      margin-bottom: 1rem;
+    }
+
+    .bio {
+      color: var(--text-muted);
+      line-height: 1.65;
+      font-size: 1rem;
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    /* Section: Learning */
+    .section-title {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.35rem;
+      color: var(--text-main);
+      margin: 2rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .learning-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.9rem;
+    }
+
+    .learning-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border-radius: 18px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      border: 2px solid transparent;
+    }
+
+    .learning-item:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    .learning-item:nth-child(1) {
+      background-color: var(--pastel-pink);
+    }
+
+    .learning-item:nth-child(2) {
+      background-color: var(--pastel-blue);
+    }
+
+    .learning-item:nth-child(3) {
+      background-color: var(--pastel-green);
+    }
+
+    .item-icon {
+      font-size: 1.6rem;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 14px;
+      flex-shrink: 0;
+    }
+
+    .item-text h3 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 0.2rem;
+    }
+
+    .item-text p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* Social Links */
+    .links-title {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.35rem;
+      color: var(--text-main);
+      margin: 2rem 0 1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .social-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .social-btn {
+      flex: 1;
+      min-width: 180px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.9rem 1.4rem;
+      border-radius: 18px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-github {
+      background-color: #2b3137;
+      color: #ffffff;
+    }
+
+    .btn-github:hover {
+      background-color: #1e2226;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 18px rgba(43, 49, 55, 0.3);
+    }
+
+    .btn-linkedin {
+      background-color: #0a66c2;
+      color: #ffffff;
+    }
+
+    .btn-linkedin:hover {
+      background-color: #085199;
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 8px 18px rgba(10, 102, 194, 0.3);
+    }
+
+    .social-btn svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      margin-top: 2rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+    }
+
+    footer span {
+      display: inline-block;
+      animation: heartbeat 1.5s infinite;
+    }
+
+    @keyframes heartbeat {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.2); }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 480px) {
+      .card {
+        padding: 2rem 1.25rem;
+        border-radius: 22px;
+      }
+
+      h1 {
+        font-size: 1.75rem;
+      }
+
+      .social-links {
+        flex-direction: column;
+      }
+
+      .social-btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <main class="card">
+      <div class="content">
+        <!-- Profile Header -->
+        <header class="profile-header">
+          <div class="avatar-wrapper" aria-hidden="true">
+            🌸
+          </div>
+          <div>
+            <span class="badge">Degree Student</span>
+          </div>
+          <h1>Tan Pei Suen</h1>
+          <p class="role-title">Aspiring Software Engineer</p>
+          <p class="bio">
+            Hello! Welcome to my corner of the web. I'm an undergraduate passionate about designing thoughtful systems, writing clean code, and building delightful digital experiences.
+          </p>
+        </header>
+
+        <!-- Current Learning Section -->
+        <section aria-labelledby="learning-heading">
+          <h2 id="learning-heading" class="section-title">
+            <span>✨</span> What I'm Learning
+          </h2>
+          <div class="learning-grid">
+            <div class="learning-item">
+              <div class="item-icon" aria-hidden="true">💻</div>
+              <div class="item-text">
+                <h3>Full-Stack Web Development</h3>
+                <p>Building responsive, accessible web apps and modern frontend interfaces.</p>
+              </div>
+            </div>
+
+            <div class="learning-item">
+              <div class="item-icon" aria-hidden="true">🧠</div>
+              <div class="item-text">
+                <h3>Data Structures &amp; Algorithms</h3>
+                <p>Sharpening problem-solving skills, algorithmic efficiency, and foundational CS.</p>
+              </div>
+            </div>
+
+            <div class="learning-item">
+              <div class="item-icon" aria-hidden="true">🛠️</div>
+              <div class="item-text">
+                <h3>Software Architecture &amp; Best Practices</h3>
+                <p>Learning modular design, unit testing, and agile engineering workflows.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Links Section -->
+        <section aria-labelledby="connect-heading">
+          <h2 id="connect-heading" class="links-title">
+            <span>📫</span> Let's Connect
+          </h2>
+          <div class="social-links">
+            <a href="https://github.com/tps2201" target="_blank" rel="noopener noreferrer" class="social-btn btn-github">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+
+            <a href="https://www.linkedin.com/in/pei-suen-tan-a612a6397/" target="_blank" rel="noopener noreferrer" class="social-btn btn-linkedin">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+              </svg>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <footer>
+      <p>Crafted with <span>💖</span> by Tan Pei Suen</p>
+    </footer>
+  </div>
+
+</body>
+</html>
