@@ -425,79 +425,6 @@
       flex-shrink: 0;
     }
 
-    /* BGM Pill Button with Equalizer Bars */
-    .bgm-pill-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.4rem;
-      background: var(--card-alt);
-      border: 1.5px solid var(--card-border);
-      color: var(--text-title);
-      padding: 0.35rem 0.85rem;
-      border-radius: 999px;
-      font-family: 'Fredoka', cursive, sans-serif;
-      font-size: 0.82rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-      white-space: nowrap;
-    }
-
-    .bgm-pill-btn:hover {
-      border-color: var(--theme-primary-deep);
-      transform: scale(1.04);
-    }
-
-    .bgm-pill-btn.bgm-playing {
-      background: var(--theme-primary-soft);
-      border-color: var(--theme-primary-deep);
-      color: var(--theme-primary-deep);
-    }
-
-    .bgm-bars {
-      display: inline-flex;
-      align-items: flex-end;
-      gap: 2px;
-      height: 12px;
-    }
-
-    .bgm-bars .bar {
-      width: 2.5px;
-      height: 4px;
-      background-color: currentColor;
-      border-radius: 2px;
-    }
-
-    .bgm-playing .bgm-bars .bar:nth-child(1) { animation: soundBar 0.75s ease-in-out infinite alternate; }
-    .bgm-playing .bgm-bars .bar:nth-child(2) { animation: soundBar 1.05s ease-in-out infinite alternate 0.2s; }
-    .bgm-playing .bgm-bars .bar:nth-child(3) { animation: soundBar 0.85s ease-in-out infinite alternate 0.4s; }
-
-    @keyframes soundBar {
-      0% { height: 3px; }
-      100% { height: 12px; }
-    }
-
-    /* Sound Effects Toggle Button */
-    .audio-btn {
-      background: var(--card-alt);
-      border: 1px solid var(--card-border);
-      border-radius: 50%;
-      width: 34px;
-      height: 34px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      font-size: 0.95rem;
-      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
-      flex-shrink: 0;
-    }
-
-    .audio-btn:hover {
-      transform: scale(1.15);
-      border-color: var(--theme-primary-deep);
-    }
-
     /* 3-Mode Switcher: Default 🌸, Day ☀️, Night 🌙 */
     .mode-switch-group {
       display: flex;
@@ -1530,52 +1457,6 @@
       justify-content: flex-end;
     }
 
-    /* COMPACT EXIT POPUP BOX (NEAR TOP-LEFT & TOP-RIGHT TRIGGERS) */
-    .exit-popup-box {
-      position: fixed;
-      bottom: 2rem;
-      right: 2rem;
-      width: calc(100% - 2.5rem);
-      max-width: 390px;
-      background: var(--card-bg);
-      border: 3px solid var(--theme-primary-deep);
-      border-radius: var(--radius-large);
-      padding: 1.6rem 1.6rem 1.4rem;
-      box-shadow: 0 20px 45px -10px rgba(0, 0, 0, 0.3);
-      z-index: 1000000;
-      transform: translateY(140%) scale(0.92);
-      opacity: 0;
-      pointer-events: none;
-      transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-      text-align: center;
-    }
-
-    .exit-popup-box.popup-visible {
-      transform: translateY(0) scale(1);
-      opacity: 1;
-      pointer-events: auto;
-    }
-
-    .exit-popup-avatar {
-      font-size: 2.8rem;
-      margin-bottom: 0.35rem;
-      display: inline-block;
-      animation: gentleWiggle 1.5s ease-in-out infinite;
-    }
-
-    @keyframes gentleWiggle {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-10deg); }
-      75% { transform: rotate(10deg); }
-    }
-
-    .exit-popup-actions {
-      display: flex;
-      flex-direction: column;
-      gap: 0.6rem;
-      margin-top: 1.25rem;
-    }
-
     /* Toast Notification Popup */
     .toast-popup {
       position: fixed;
@@ -1742,8 +1623,7 @@
         text-align: center;
       }
 
-      .compact-popup-box,
-      .exit-popup-box {
+      .compact-popup-box {
         bottom: 1rem;
         right: 0.75rem;
         left: 0.75rem;
@@ -1753,17 +1633,6 @@
     }
   </style>
 </head>
-  <!-- K‑pop Audio Player (hidden, preloaded) -->
-  <audio id="kpopAudio" src="assets/audio/A_Journey.mp3" preload="auto"></audio>
-  <!-- Welcome Popup Markup -->
-  <div class="welcome-popup-overlay" id="welcomePopup" aria-hidden="true">
-    <div class="welcome-popup-container">
-      <button class="welcome-close-btn" onclick="closeWelcomePopup()" aria-label="Close welcome popup">✕</button>
-      <h2 class="welcome-title">Welcome to My Site! 🎉</h2>
-      <p class="welcome-message">Glad you’re here. Explore the projects, try the interactive terminal, and enjoy the K‑pop cover track!</p>
-      <button class="welcome-got-it" onclick="closeWelcomePopup()">Got it!</button>
-    </div>
-  </div>
 <body>
 
   <!-- Top Scroll Reading Progress Bar -->
@@ -1798,22 +1667,10 @@
           </ul>
         </div>
 
-        <!-- Right: Actions & Audio Controls -->
+        <!-- Right: Actions -->
         <div class="nav-actions">
-          <!-- K‑pop Audio Player Toggle -->
-          <button class="audio-btn" id="kpopToggleBtn" onclick="toggleKpop()" title="Play / Pause K‑pop Cover" aria-label="Toggle K‑pop Audio">
-            <span id="kpopIcon">🎧</span>
-          </button>
-          <!-- K‑pop Audio Player Toggle -->
-          <button class="audio-btn" id="kpopToggleBtn" onclick="toggleKpop()" title="Play / Pause K‑pop Cover" aria-label="Toggle K‑pop Audio">
-            <span id="kpopIcon">🎧</span>
-          </button>
           
 
-          <!-- Audio Sound Effects Toggle (Click Chimes) -->
-          <button class="audio-btn" id="soundToggleBtn" onclick="toggleSound()" title="Sound Effects (Chimes) On/Off" aria-label="Toggle Sound Effects">
-            <span id="soundIcon">🔔</span>
-          </button>
 
           <!-- Compact 3-Mode Theme Selector: Default 🌸, Day ☀️, Night 🌙 -->
           <div class="mode-switch-group" role="group" aria-label="Theme mode switcher">
@@ -1856,6 +1713,14 @@
               <strong id="visitorCountDisplay">...</strong>
             </div>
           </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="name-highlight">Tan Pei Suen</span> 👋
+          </h1>
+
+          <p class="hero-subtitle">
+            A passionate undergraduate in <strong>Software Engineering</strong> dedicated to transforming real-world complexities into clean, scalable architectures and delightful user experiences. Constantly building municipal IoT platforms, aquatic management systems, and high-concurrency booking engines.
+          </p>
 
           <!-- Quick Skills & Interest Chips -->
           <div class="hero-chips">
@@ -2226,26 +2091,6 @@
     </div>
   </aside>
 
-  <!-- =========================================
-       COMPACT EXIT POP-UP BOX (TOP-LEFT / TOP-RIGHT TRIGGER)
-  ========================================= -->
-  <aside class="exit-popup-box" id="exitPopupBox" aria-label="Exit Message" aria-hidden="true">
-    <button class="popup-close-btn" onclick="closeExitPopup()" title="Close exit message" aria-label="Close exit message">✕</button>
-    <div class="exit-popup-avatar">🌸</div>
-    <h4 style="font-family: 'Fredoka', cursive; font-size: 1.35rem; color: var(--text-title); margin-bottom: 0.35rem;">Leaving So Soon?</h4>
-    <p style="font-size: 0.88rem; color: var(--text-body); line-height: 1.5;">
-      Thanks for stopping by! Feel free to leave a quick cheer or connect with me on LinkedIn &amp; GitHub.
-    </p>
-    <div class="exit-popup-actions">
-      <button class="btn-main" onclick="triggerExitCheer()" style="justify-content: center; padding: 0.65rem 1.2rem; font-size: 0.95rem;">
-        <span>💖 Give a Quick Cheer</span>
-      </button>
-      <a href="https://www.linkedin.com/in/pei-suen-tan-a612a6397/" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="justify-content: center; padding: 0.6rem 1rem; font-size: 0.9rem;">
-        <span>💼 Connect on LinkedIn</span>
-      </a>
-    </div>
-  </aside>
-
   <!-- Toast Notification Popup -->
   <div class="toast-popup" id="toastBox">
     <span>📋</span>
@@ -2281,8 +2126,7 @@
   </footer>
 
   <!-- =========================================
-       VANILLA JAVASCRIPT: AUDIBLE BGM, VISITOR COUNTER,
-       TOP-CORNER EXIT TRIGGER & COMPACT POPUP
+       VANILLA JAVASCRIPT: VISITOR COUNTER & COMPACT POPUP
   ========================================= -->
   <script>
     /* =========================================
@@ -2364,7 +2208,6 @@
         localStorage.setItem('tps_theme_mode', mode);
 
         if (playSound) {
-          playChime(mode === 'night' ? 320 : mode === 'day' ? 520 : 440);
         }
       } catch (e) {}
     }
@@ -2378,54 +2221,6 @@
         setMode('default', false);
       }
     })();
-
-    /* =========================================
-       5. BGM MUSIC SYNTHESIZER (WARM & AUDIBLE PASTEL LO-FI)
-    ========================================= */
-    /* BGM functionality removed as per user request */
-    /* =========================================
-       6. SOUND EFFECTS (CLICK CHIMES)
-    ========================================= */
-    let audioEffectsEnabled = true;
-
-    function toggleSound() {
-      try {
-        audioEffectsEnabled = !audioEffectsEnabled;
-        const icon = document.getElementById('soundIcon');
-        if (icon) icon.textContent = audioEffectsEnabled ? '🔔' : '🔕';
-        showToast(audioEffectsEnabled ? 'Sound chimes enabled! 🔔' : 'Sound chimes muted 🔕');
-        if (audioEffectsEnabled) playChime(580);
-      } catch (e) {}
-    }
-    window.toggleSound = toggleSound;
-
-    function playChime(freq = 480) {
-      if (!audioEffectsEnabled) return;
-      try {
-        if (!bgmAudioCtx) {
-          const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-          if (AudioContextClass) bgmAudioCtx = new AudioContextClass();
-        }
-        if (bgmAudioCtx) {
-          if (bgmAudioCtx.state === 'suspended') {
-            bgmAudioCtx.resume();
-          }
-          const osc = bgmAudioCtx.createOscillator();
-          const gain = bgmAudioCtx.createGain();
-          osc.type = 'sine';
-          osc.frequency.setValueAtTime(freq, bgmAudioCtx.currentTime);
-          
-          gain.gain.setValueAtTime(0.04, bgmAudioCtx.currentTime);
-          gain.gain.exponentialRampToValueAtTime(0.0001, bgmAudioCtx.currentTime + 0.35);
-
-          osc.connect(gain);
-          gain.connect(bgmAudioCtx.destination);
-          osc.start();
-          osc.stop(bgmAudioCtx.currentTime + 0.35);
-        }
-      } catch (e) {}
-    }
-    window.playChime = playChime;
 
     /* =========================================
        7. MOUSE POINT HOVER & MULTI-EFFECT CLICKS
@@ -2469,7 +2264,7 @@
     const ringColors = ['#f472b6', '#38bdf8', '#fbbf24', '#34d399', '#a78bfa'];
 
     window.addEventListener('click', (e) => {
-      if (e.target.closest && (e.target.closest('.popup-close-btn') || e.target.closest('#soundToggleBtn') || e.target.closest('#bgmToggleBtn'))) {
+      if (e.target.closest && (e.target.closest('.popup-close-btn'))) {
         return;
       }
 
@@ -2487,10 +2282,6 @@
       ripple.style.top = `${e.clientY}px`;
       document.body.appendChild(ripple);
       setTimeout(() => ripple.remove(), 700);
-
-      // Soft chime
-      const chimeNotes = [440, 523, 659, 784, 880];
-      playChime(chimeNotes[effectType]);
 
       // Spawn particles
       if (effectType === 0) {
@@ -2557,7 +2348,6 @@
       if (avatar) {
         avatar.textContent = avatarEmojis[avatarIndex];
         avatar.style.transform = 'scale(1.22) rotate(15deg)';
-        playChime(620);
         setTimeout(() => { avatar.style.transform = ''; }, 250);
       }
     }
@@ -2570,7 +2360,6 @@
       const terminalOutput = document.getElementById('terminalOutput');
       if (!terminalOutput) return;
 
-      playChime(500);
       const cmdLine = document.createElement('div');
       cmdLine.className = 'terminal-line';
       cmdLine.innerHTML = `<span class="terminal-prompt">peisuen@dev:~$</span> <strong>${cmd}</strong>`;
@@ -2710,7 +2499,6 @@
       const data = systemDetailsData[key];
       if (!data) return;
 
-      playChime(560);
       document.getElementById('popIcon').textContent = data.icon;
       document.getElementById('popTitle').textContent = data.title;
       document.getElementById('popBadge').textContent = data.badge;
@@ -2730,69 +2518,8 @@
         popup.classList.remove('popup-visible');
         popup.setAttribute('aria-hidden', 'true');
       }
-      playChime(420);
     }
     window.closePopupBox = closePopupBox;
-
-    /* =========================================
-       11. COMPACT EXIT POPUP BOX (TRIGGER ON TOP-LEFT & TOP-RIGHT HOVER)
-    ========================================= */
-    let exitPopupShown = false;
-
-    function handleExitHotzones(e) {
-      if (exitPopupShown) return;
-
-      const x = e.clientX;
-      const y = e.clientY;
-      const winWidth = window.innerWidth;
-
-      // Trigger when cursor hovers near TOP-LEFT (Back / Close Tab area: x <= 220, y <= 85)
-      // OR near TOP-RIGHT (Close Window / Tab area: x >= winWidth - 220, y <= 85)
-      // OR mouse moving out near top edge (y <= 15)
-      const isTopLeft = (x <= 220 && y <= 85);
-      const isTopRight = (x >= (winWidth - 220) && y <= 85);
-      const isTopEdge = (y <= 15);
-
-      if (isTopLeft || isTopRight || isTopEdge) {
-        showExitPopup();
-      }
-    }
-
-    window.addEventListener('mousemove', handleExitHotzones);
-    document.documentElement.addEventListener('mouseleave', (e) => {
-      if (e.clientY <= 90) {
-        showExitPopup();
-      }
-    });
-
-    function showExitPopup() {
-      if (exitPopupShown) return;
-      exitPopupShown = true;
-      const exitPopup = document.getElementById('exitPopupBox');
-      if (exitPopup) {
-        exitPopup.classList.add('popup-visible');
-        exitPopup.setAttribute('aria-hidden', 'false');
-        playChime(540);
-      }
-    }
-    window.showExitPopup = showExitPopup;
-
-    function closeExitPopup() {
-      const exitPopup = document.getElementById('exitPopupBox');
-      if (exitPopup) {
-        exitPopup.classList.remove('popup-visible');
-        exitPopup.setAttribute('aria-hidden', 'true');
-      }
-      playChime(420);
-    }
-    window.closeExitPopup = closeExitPopup;
-
-    function triggerExitCheer() {
-      sendGlobalCheer();
-      closeExitPopup();
-      showToast('💖 Thank you for the cheer before leaving! Have a wonderful day!');
-    }
-    window.triggerExitCheer = triggerExitCheer;
 
     /* =========================================
        12. CLIPBOARD EMAIL TOAST
@@ -2801,7 +2528,6 @@
       const email = 'peisuen22@gmail.com';
       navigator.clipboard.writeText(email).then(() => {
         showToast('✨ Copied peisuen22@gmail.com to clipboard!');
-        playChime(660);
       }).catch(() => {
         showToast('Email: peisuen22@gmail.com');
       });
@@ -2866,7 +2592,6 @@
         btn.style.transform = 'scale(1.18)';
         setTimeout(() => { btn.style.transform = ''; }, 180);
       }
-      playChime(750);
 
       try {
         const res = await fetch(COUNTER_HIT_URL);
@@ -2890,7 +2615,6 @@
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         closePopupBox();
-        closeExitPopup();
       }
     });
   </script>
