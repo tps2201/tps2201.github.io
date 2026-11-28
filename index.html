@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Tan Pei Suen | Personal Homepage</title>
+  <title>Tan Pei Suen | Software Engineering Student</title>
   
   <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,17 +13,20 @@
   <style>
     :root {
       /* Base Theme: Blossom Pink (Default) */
-      --bg-gradient-1: #fff5f8;
+      --bg-base: #fdfaf7;
+      --bg-gradient-1: #fff1f5;
       --bg-gradient-2: #f2f7ff;
       --bg-gradient-3: #faf4ff;
       
       --card-bg: #ffffff;
+      --card-alt: #fcf9fc;
       --text-title: #2a2c39;
       --text-body: #555b70;
       --text-subtle: #828a9e;
 
       /* Pastel Palette */
       --pastel-pink: #ffd7e2;
+      --pastel-pink-soft: #fff0f5;
       --pastel-pink-deep: #e8638b;
       --pastel-purple: #e7dcfa;
       --pastel-purple-deep: #7e53c4;
@@ -36,37 +39,42 @@
 
       /* Dynamic Accent (changes with theme selector) */
       --theme-primary: var(--pastel-pink);
+      --theme-primary-soft: var(--pastel-pink-soft);
       --theme-primary-deep: var(--pastel-pink-deep);
       --theme-secondary: var(--pastel-purple);
 
       /* Shadows & Borders */
-      --card-border: rgba(255, 255, 255, 0.9);
-      --shadow-soft: 0 16px 40px -10px rgba(223, 190, 215, 0.35), 0 8px 16px -6px rgba(0, 0, 0, 0.03);
-      --shadow-hover: 0 20px 45px -10px rgba(215, 175, 205, 0.5), 0 10px 20px -8px rgba(0, 0, 0, 0.06);
-      --radius-large: 32px;
+      --card-border: rgba(240, 230, 240, 0.9);
+      --shadow-soft: 0 16px 36px -10px rgba(223, 190, 215, 0.3), 0 6px 16px -6px rgba(0, 0, 0, 0.03);
+      --shadow-hover: 0 20px 45px -10px rgba(215, 175, 205, 0.45), 0 10px 20px -8px rgba(0, 0, 0, 0.06);
+      --radius-large: 28px;
       --radius-medium: 20px;
       --radius-small: 12px;
     }
 
     /* Alternative Themes */
     [data-theme="matcha"] {
-      --bg-gradient-1: #f2faf5;
+      --bg-base: #f8fbf9;
+      --bg-gradient-1: #eef8f2;
       --bg-gradient-2: #fefcf3;
-      --bg-gradient-3: #eef8fc;
+      --bg-gradient-3: #ebf6fa;
       --theme-primary: var(--pastel-green);
+      --theme-primary-soft: #f0fbf5;
       --theme-primary-deep: var(--pastel-green-deep);
       --theme-secondary: var(--pastel-yellow);
-      --shadow-soft: 0 16px 40px -10px rgba(185, 222, 202, 0.4);
+      --shadow-soft: 0 16px 36px -10px rgba(185, 222, 202, 0.35);
     }
 
     [data-theme="cloud"] {
-      --bg-gradient-1: #f0f6ff;
-      --bg-gradient-2: #fcf4ff;
-      --bg-gradient-3: #f5faff;
+      --bg-base: #f7fafe;
+      --bg-gradient-1: #edf5ff;
+      --bg-gradient-2: #fdf5ff;
+      --bg-gradient-3: #f3f8ff;
       --theme-primary: var(--pastel-blue);
+      --theme-primary-soft: #f0f8ff;
       --theme-primary-deep: var(--pastel-blue-deep);
       --theme-secondary: var(--pastel-purple);
-      --shadow-soft: 0 16px 40px -10px rgba(190, 215, 240, 0.45);
+      --shadow-soft: 0 16px 36px -10px rgba(190, 215, 240, 0.4);
     }
 
     * {
@@ -76,757 +84,1293 @@
       -webkit-tap-highlight-color: transparent;
     }
 
+    html {
+      scroll-behavior: smooth;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background: radial-gradient(circle at 10% 20%, var(--bg-gradient-1) 0%, transparent 45%),
-                  radial-gradient(circle at 90% 10%, var(--bg-gradient-2) 0%, transparent 45%),
-                  radial-gradient(circle at 50% 90%, var(--bg-gradient-3) 0%, transparent 55%),
-                  #fcf9f6;
-      background-attachment: fixed;
+      background-color: var(--bg-base);
       color: var(--text-body);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 2.5rem 1.25rem;
+      line-height: 1.65;
       position: relative;
       overflow-x: hidden;
-      line-height: 1.6;
       transition: background 0.4s ease;
     }
 
-    /* Ambient Decorative Floating Blobs */
+    /* Floating Ambient Blobs */
     .ambient-blob {
       position: fixed;
       border-radius: 50%;
-      filter: blur(50px);
-      z-index: 0;
+      filter: blur(70px);
+      z-index: -1;
       pointer-events: none;
-      opacity: 0.55;
-      animation: floatSlow 12s ease-in-out infinite alternate;
+      opacity: 0.5;
     }
 
     .blob-1 {
-      width: 280px;
-      height: 280px;
+      width: 380px;
+      height: 380px;
       top: 5%;
-      left: calc(50% - 360px);
+      left: -80px;
       background: var(--pastel-pink);
     }
 
     .blob-2 {
-      width: 240px;
-      height: 240px;
-      bottom: 8%;
-      right: calc(50% - 340px);
+      width: 320px;
+      height: 320px;
+      top: 40%;
+      right: -80px;
       background: var(--pastel-blue);
-      animation-delay: -6s;
     }
 
-    @keyframes floatSlow {
-      0% { transform: translate(0, 0) rotate(0deg) scale(1); }
-      50% { transform: translate(20px, 25px) rotate(10deg) scale(1.08); }
-      100% { transform: translate(-20px, 15px) rotate(-10deg) scale(0.96); }
+    .blob-3 {
+      width: 350px;
+      height: 350px;
+      bottom: 5%;
+      left: 20%;
+      background: var(--pastel-purple);
+      opacity: 0.35;
     }
 
-    /* Container */
-    .container {
+    /* Layout Containers */
+    .site-container {
       width: 100%;
-      max-width: 660px;
-      position: relative;
-      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
     }
 
-    /* Theme Picker Bar */
-    .top-bar {
+    /* =========================================
+       NAVIGATION BAR
+    ========================================= */
+    .navbar {
+      position: sticky;
+      top: 1rem;
+      z-index: 100;
+      margin-bottom: 2rem;
+      padding: 0.75rem 0;
+    }
+
+    .nav-inner {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 2px solid rgba(255, 255, 255, 0.95);
+      border-radius: 999px;
+      padding: 0.6rem 1.4rem;
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      margin-bottom: 1.25rem;
-      padding: 0 0.5rem;
+      justify-content: space-between;
+      box-shadow: 0 10px 25px -5px rgba(220, 185, 205, 0.25), 0 4px 10px rgba(0, 0, 0, 0.02);
+      transition: all 0.3s ease;
     }
 
-    .availability-pill {
+    .nav-logo {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(8px);
-      padding: 0.4rem 0.9rem;
-      border-radius: 999px;
-      font-size: 0.82rem;
-      font-weight: 600;
+      text-decoration: none;
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 700;
       color: var(--text-title);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      transition: transform 0.2s ease;
     }
 
-    .status-dot {
-      width: 8px;
-      height: 8px;
-      background-color: #10b981;
-      border-radius: 50%;
-      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.25);
-      animation: pulse 2s infinite;
+    .nav-logo:hover {
+      transform: scale(1.04);
     }
 
-    @keyframes pulse {
-      0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.45); }
-      70% { transform: scale(1); box-shadow: 0 0 0 6px rgba(16, 185, 129, 0); }
-      100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
-    }
-
-    .theme-selector {
+    .nav-links {
       display: flex;
       align-items: center;
-      gap: 0.35rem;
-      background: rgba(255, 255, 255, 0.85);
-      backdrop-filter: blur(8px);
-      padding: 0.3rem 0.5rem;
+      gap: 1.5rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      text-decoration: none;
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text-body);
+      transition: color 0.2s ease, transform 0.2s ease;
+      position: relative;
+    }
+
+    .nav-link:hover {
+      color: var(--theme-primary-deep);
+      transform: translateY(-1px);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .theme-picker {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      background: var(--bg-base);
+      padding: 0.25rem 0.45rem;
       border-radius: 999px;
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(220, 200, 220, 0.4);
     }
 
     .theme-btn {
       background: none;
       border: none;
-      font-size: 1.05rem;
-      padding: 0.25rem 0.4rem;
+      font-size: 1rem;
+      padding: 0.2rem;
       border-radius: 50%;
       cursor: pointer;
-      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
       line-height: 1;
+      transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
     }
 
     .theme-btn:hover {
       transform: scale(1.25);
     }
 
-    /* Main Card */
-    .card {
-      background: var(--card-bg);
-      border-radius: var(--radius-large);
-      padding: 3rem 2.5rem;
-      box-shadow: var(--shadow-soft);
-      border: 4px solid var(--card-border);
-      position: relative;
-      overflow: hidden;
-      transition: box-shadow 0.35s ease, border-color 0.35s ease;
-    }
-
-    /* Subtle top card pastel bar */
-    .card::before {
-      content: "";
-      position: absolute;
-      top: 0;
-      left: 0;
-      right: 0;
-      height: 8px;
-      background: linear-gradient(90deg, var(--pastel-pink), var(--pastel-purple), var(--pastel-blue), var(--pastel-green), var(--pastel-yellow));
-    }
-
-    /* Header & Avatar */
-    .profile-header {
-      text-align: center;
-      margin-bottom: 2.25rem;
-    }
-
-    .avatar-container {
-      position: relative;
-      display: inline-block;
-      margin-bottom: 1.25rem;
-    }
-
-    .avatar-wrapper {
-      width: 104px;
-      height: 104px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, var(--theme-primary) 0%, var(--theme-secondary) 100%);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 3rem;
-      border: 5px solid #ffffff;
-      box-shadow: 0 10px 24px -6px rgba(225, 130, 165, 0.35);
-      cursor: pointer;
-      user-select: none;
-      transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
-
-    .avatar-wrapper:hover {
-      transform: rotate(10deg) scale(1.08);
-    }
-
-    .avatar-badge {
-      position: absolute;
-      bottom: -2px;
-      right: -2px;
-      background: #ffffff;
-      border-radius: 50%;
-      padding: 0.25rem;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-      font-size: 1.2rem;
-      line-height: 1;
-      animation: floatSmall 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes floatSmall {
-      0% { transform: translateY(0); }
-      100% { transform: translateY(-4px); }
-    }
-
-    h1 {
-      font-family: 'Fredoka', cursive, sans-serif;
-      font-size: 2.35rem;
-      font-weight: 700;
-      color: var(--text-title);
-      letter-spacing: -0.01em;
-      margin-bottom: 0.35rem;
-    }
-
-    .student-tag {
+    .nav-btn {
       display: inline-flex;
       align-items: center;
       gap: 0.4rem;
       background: var(--theme-primary);
       color: var(--theme-primary-deep);
+      text-decoration: none;
       font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 0.88rem;
       font-weight: 600;
-      font-size: 0.95rem;
-      padding: 0.4rem 1.15rem;
+      padding: 0.45rem 1rem;
       border-radius: 999px;
-      margin-bottom: 1rem;
-      letter-spacing: 0.02em;
-      transition: background 0.3s ease, color 0.3s ease;
-    }
-
-    .bio {
-      color: var(--text-body);
-      font-size: 1.05rem;
-      line-height: 1.7;
-      max-width: 520px;
-      margin: 0 auto 1.5rem;
-    }
-
-    /* Quick Attributes Badges */
-    .quick-tags {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: center;
-      gap: 0.6rem;
-      margin-bottom: 1rem;
-    }
-
-    .tag-chip {
-      background: #f7f5fa;
-      color: var(--text-body);
-      font-size: 0.82rem;
-      font-weight: 600;
-      padding: 0.35rem 0.85rem;
-      border-radius: 12px;
-      border: 1px dashed rgba(160, 150, 180, 0.3);
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .tag-chip:hover {
-      background: #efeaf5;
-      transform: translateY(-2px);
-    }
-
-    /* Sections Shared Styling */
-    .section-title {
-      font-family: 'Fredoka', cursive, sans-serif;
-      font-size: 1.35rem;
-      font-weight: 600;
-      color: var(--text-title);
-      margin-bottom: 1.1rem;
-      display: flex;
-      align-items: center;
-      gap: 0.6rem;
-    }
-
-    .section-title .section-emoji {
-      font-size: 1.4rem;
-    }
-
-    /* Learning Cards Grid */
-    .learning-section {
-      margin-bottom: 2.5rem;
-    }
-
-    .learning-grid {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-
-    .learning-card {
-      background: #ffffff;
-      border: 2px solid #f2ecf5;
-      border-radius: var(--radius-medium);
-      padding: 1.25rem 1.4rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 1.15rem;
       transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
-      position: relative;
     }
 
-    .learning-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 24px -6px rgba(180, 160, 195, 0.2);
-      border-color: rgba(220, 200, 235, 0.8);
+    .nav-btn:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 6px 14px rgba(232, 99, 139, 0.25);
     }
 
-    .learning-card.card-1 { border-left: 6px solid var(--pastel-pink-deep); }
-    .learning-card.card-2 { border-left: 6px solid var(--pastel-blue-deep); }
-    .learning-card.card-3 { border-left: 6px solid var(--pastel-green-deep); }
-
-    .card-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 16px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 1.6rem;
-      flex-shrink: 0;
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    /* =========================================
+       HERO SECTION (WEBSITE VERSION)
+    ========================================= */
+    .hero-section {
+      padding: 3rem 0 4rem;
     }
 
-    .card-1 .card-icon { background-color: var(--pastel-pink); }
-    .card-2 .card-icon { background-color: var(--pastel-blue); }
-    .card-3 .card-icon { background-color: var(--pastel-green); }
-
-    .card-content {
-      flex: 1;
-    }
-
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 0.35rem;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .card-top h3 {
-      font-family: 'Fredoka', cursive, sans-serif;
-      font-size: 1.12rem;
-      font-weight: 600;
-      color: var(--text-title);
-    }
-
-    .card-status {
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 0.2rem 0.65rem;
-      border-radius: 999px;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-    }
-
-    .card-1 .card-status { background: #ffe4ec; color: var(--pastel-pink-deep); }
-    .card-2 .card-status { background: #e2f2ff; color: var(--pastel-blue-deep); }
-    .card-3 .card-status { background: #e0f8ed; color: var(--pastel-green-deep); }
-
-    .card-desc {
-      font-size: 0.92rem;
-      color: var(--text-body);
-      line-height: 1.5;
-      margin-bottom: 0.65rem;
-    }
-
-    .skill-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.4rem;
-    }
-
-    .pill {
-      font-size: 0.78rem;
-      font-weight: 600;
-      color: var(--text-subtle);
-      background: #f8f6fb;
-      padding: 0.2rem 0.55rem;
-      border-radius: 6px;
-    }
-
-    /* Connect Section & Links */
-    .connect-section {
-      margin-bottom: 1.5rem;
-    }
-
-    .social-grid {
+    .hero-grid {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 1rem;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 3.5rem;
     }
 
-    .social-btn {
+    .hero-badge-wrap {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      gap: 0.75rem;
-      padding: 1.05rem 1.25rem;
-      border-radius: var(--radius-medium);
+      gap: 0.5rem;
+      background: rgba(255, 255, 255, 0.95);
+      border: 2px solid var(--theme-primary);
+      padding: 0.4rem 1.1rem;
+      border-radius: 999px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--theme-primary-deep);
+      margin-bottom: 1.25rem;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.03);
+    }
+
+    .hero-badge-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #10b981;
+      border-radius: 50%;
+      box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.2);
+    }
+
+    .hero-title {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 3.4rem;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--text-title);
+      margin-bottom: 1.25rem;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-title .name-highlight {
+      position: relative;
+      display: inline-block;
+      color: var(--theme-primary-deep);
+      z-index: 1;
+    }
+
+    .hero-title .name-highlight::after {
+      content: "";
+      position: absolute;
+      left: -4px;
+      right: -4px;
+      bottom: 6px;
+      height: 18px;
+      background: var(--theme-primary);
+      opacity: 0.55;
+      border-radius: 8px;
+      z-index: -1;
+      transform: rotate(-1deg);
+    }
+
+    .hero-subtitle {
+      font-size: 1.18rem;
+      line-height: 1.7;
+      color: var(--text-body);
+      margin-bottom: 1.75rem;
+      max-width: 540px;
+    }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+
+    .hero-chip {
+      background: #ffffff;
+      border: 1px solid var(--card-border);
+      padding: 0.35rem 0.85rem;
+      border-radius: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-body);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.02);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .btn-main {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--theme-primary-deep);
+      color: #ffffff;
       text-decoration: none;
       font-family: 'Fredoka', cursive, sans-serif;
       font-size: 1.05rem;
       font-weight: 600;
+      padding: 0.9rem 1.8rem;
+      border-radius: 999px;
+      box-shadow: 0 10px 22px -5px rgba(232, 99, 139, 0.4);
       transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-main:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 14px 28px -5px rgba(232, 99, 139, 0.55);
+    }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: #ffffff;
+      color: var(--text-title);
+      text-decoration: none;
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 0.9rem 1.6rem;
+      border-radius: 999px;
+      border: 2px solid var(--card-border);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.03);
+      transition: all 0.28s ease;
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--theme-primary-deep);
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    }
+
+    /* Hero Avatar Card Component */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .avatar-card {
+      background: #ffffff;
+      border-radius: 36px;
+      padding: 2.5rem 2rem;
+      border: 4px solid #ffffff;
+      box-shadow: var(--shadow-soft);
+      text-align: center;
+      width: 100%;
+      max-width: 340px;
+      position: relative;
+      transition: transform 0.4s ease;
+    }
+
+    .avatar-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .avatar-badge-top {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--pastel-yellow);
+      color: var(--pastel-yellow-deep);
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      padding: 0.35rem 1rem;
+      border-radius: 999px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.06);
+      white-space: nowrap;
+    }
+
+    .avatar-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--theme-primary), var(--theme-secondary));
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.6rem;
+      margin: 0.8rem auto 1.25rem;
+      border: 5px solid #ffffff;
+      box-shadow: 0 10px 24px rgba(232, 99, 139, 0.25);
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .avatar-circle:hover {
+      transform: rotate(12deg) scale(1.1);
+    }
+
+    .avatar-name {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--text-title);
+      margin-bottom: 0.25rem;
+    }
+
+    .avatar-subtitle {
+      font-size: 0.9rem;
+      color: var(--theme-primary-deep);
+      font-weight: 600;
+      margin-bottom: 1.25rem;
+    }
+
+    /* Floating Badges around Avatar */
+    .floating-sticker {
+      position: absolute;
+      background: #ffffff;
+      padding: 0.5rem 0.9rem;
+      border-radius: 16px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.07);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      animation: floatBadge 4s ease-in-out infinite alternate;
+    }
+
+    .sticker-left {
+      left: -24px;
+      bottom: 40px;
+      animation-delay: -1.5s;
+    }
+
+    .sticker-right {
+      right: -24px;
+      top: 60px;
+    }
+
+    @keyframes floatBadge {
+      0% { transform: translateY(0); }
+      100% { transform: translateY(-8px); }
+    }
+
+    /* =========================================
+       SECTION COMMON STYLES
+    ========================================= */
+    section {
+      padding: 4.5rem 0;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3rem;
+    }
+
+    .section-tag {
+      display: inline-block;
+      background: var(--theme-primary-soft);
+      color: var(--theme-primary-deep);
+      border: 1px solid var(--theme-primary);
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      padding: 0.35rem 1.1rem;
+      border-radius: 999px;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-title {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--text-title);
+      margin-bottom: 0.6rem;
+    }
+
+    .section-lead {
+      font-size: 1.05rem;
+      color: var(--text-body);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+
+    /* =========================================
+       ABOUT SECTION
+    ========================================= */
+    .about-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+
+    .about-card {
+      background: #ffffff;
+      border-radius: var(--radius-medium);
+      padding: 2rem 1.75rem;
+      border: 2px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .about-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--pastel-pink);
+    }
+
+    .about-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+      margin-bottom: 1.25rem;
+      box-shadow: 0 6px 14px rgba(0, 0, 0, 0.03);
+    }
+
+    .about-card:nth-child(1) .about-icon { background: var(--pastel-pink); }
+    .about-card:nth-child(2) .about-icon { background: var(--pastel-blue); }
+    .about-card:nth-child(3) .about-icon { background: var(--pastel-purple); }
+
+    .about-card h3 {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text-title);
+      margin-bottom: 0.6rem;
+    }
+
+    .about-card p {
+      font-size: 0.95rem;
+      color: var(--text-body);
+      line-height: 1.6;
+    }
+
+    /* =========================================
+       3 THINGS I'M LEARNING SECTION
+    ========================================= */
+    .learning-section {
+      background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.65) 100%);
+      border-radius: 36px;
+      padding: 4.5rem 2rem;
+      margin: 1rem 0;
+    }
+
+    .learning-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+    }
+
+    .learning-card {
+      background: #ffffff;
+      border-radius: var(--radius-large);
+      padding: 2.25rem 1.8rem;
+      border: 3px solid #ffffff;
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .learning-card:hover {
+      transform: translateY(-8px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .learning-card.card-1 { border-top: 6px solid var(--pastel-pink-deep); }
+    .learning-card.card-2 { border-top: 6px solid var(--pastel-blue-deep); }
+    .learning-card.card-3 { border-top: 6px solid var(--pastel-green-deep); }
+
+    .learning-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+
+    .learning-card-icon {
+      width: 54px;
+      height: 54px;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.8rem;
+    }
+
+    .card-1 .learning-card-icon { background: var(--pastel-pink); }
+    .card-2 .learning-card-icon { background: var(--pastel-blue); }
+    .card-3 .learning-card-icon { background: var(--pastel-green); }
+
+    .learning-badge {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.3rem 0.8rem;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .card-1 .learning-badge { background: #ffe4ec; color: var(--pastel-pink-deep); }
+    .card-2 .learning-badge { background: #e2f2ff; color: var(--pastel-blue-deep); }
+    .card-3 .learning-badge { background: #e0f8ed; color: var(--pastel-green-deep); }
+
+    .learning-card h3 {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--text-title);
+      margin-bottom: 0.75rem;
+      line-height: 1.3;
+    }
+
+    .learning-card p {
+      font-size: 0.95rem;
+      color: var(--text-body);
+      line-height: 1.6;
+      margin-bottom: 1.5rem;
+      flex-grow: 1;
+    }
+
+    .learning-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      border-top: 1px dashed rgba(220, 200, 220, 0.6);
+      padding-top: 1.25rem;
+    }
+
+    .pill-tag {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-subtle);
+      background: var(--bg-base);
+      padding: 0.25rem 0.65rem;
+      border-radius: 8px;
+    }
+
+    /* =========================================
+       CONNECT & SOCIAL SECTION
+    ========================================= */
+    .connect-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1.75rem;
+      margin-bottom: 2.5rem;
+    }
+
+    .social-banner-card {
+      background: #ffffff;
+      border-radius: var(--radius-large);
+      padding: 2.25rem;
+      border: 3px solid var(--card-border);
+      box-shadow: var(--shadow-soft);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
       position: relative;
       overflow: hidden;
     }
 
-    .btn-github {
-      background: #24292f;
-      color: #ffffff;
-      box-shadow: 0 8px 20px -5px rgba(36, 41, 47, 0.3);
+    .social-banner-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
     }
 
-    .btn-github:hover {
-      background: #14171a;
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 14px 25px -6px rgba(36, 41, 47, 0.45);
+    .social-banner-card.github-card {
+      border-color: rgba(36, 41, 47, 0.15);
     }
 
-    .btn-linkedin {
-      background: #0077b5;
-      color: #ffffff;
-      box-shadow: 0 8px 20px -5px rgba(0, 119, 181, 0.35);
+    .social-banner-card.linkedin-card {
+      border-color: rgba(0, 119, 181, 0.2);
     }
 
-    .btn-linkedin:hover {
-      background: #005e93;
-      transform: translateY(-4px) scale(1.02);
-      box-shadow: 0 14px 25px -6px rgba(0, 119, 181, 0.5);
-    }
-
-    .social-btn svg {
-      width: 22px;
-      height: 22px;
-      fill: currentColor;
-      flex-shrink: 0;
-    }
-
-    /* Interactive Cheer Button */
-    .cheer-box {
-      margin-top: 1.5rem;
-      background: linear-gradient(135deg, #fff7fb, #f9f4ff);
-      border: 2px dashed rgba(220, 185, 215, 0.6);
-      border-radius: var(--radius-medium);
-      padding: 1rem 1.25rem;
+    .social-header-row {
       display: flex;
       align-items: center;
-      justify-content: space-between;
       gap: 1rem;
+      margin-bottom: 1rem;
     }
 
-    .cheer-text {
-      font-size: 0.9rem;
-      color: var(--text-title);
-      font-weight: 600;
-    }
-
-    .cheer-btn {
-      background: #ffffff;
-      border: 2px solid var(--pastel-pink);
-      border-radius: 999px;
-      padding: 0.5rem 1.15rem;
-      font-family: 'Fredoka', cursive, sans-serif;
-      font-size: 0.95rem;
-      font-weight: 600;
-      color: var(--pastel-pink-deep);
-      cursor: pointer;
-      display: inline-flex;
+    .social-brand-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 16px;
+      display: flex;
       align-items: center;
-      gap: 0.45rem;
-      box-shadow: 0 4px 10px rgba(255, 120, 150, 0.15);
-      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      justify-content: center;
     }
 
-    .cheer-btn:hover {
-      background: var(--pastel-pink);
-      color: #8c2a49;
-      transform: scale(1.06);
+    .github-card .social-brand-icon {
+      background: #24292f;
+      color: #ffffff;
     }
 
-    .cheer-btn:active {
-      transform: scale(0.95);
+    .linkedin-card .social-brand-icon {
+      background: #0077b5;
+      color: #ffffff;
     }
 
-    /* Footer */
-    footer {
-      text-align: center;
-      margin-top: 2rem;
+    .social-brand-icon svg {
+      width: 26px;
+      height: 26px;
+      fill: currentColor;
+    }
+
+    .social-header-text h3 {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--text-title);
+    }
+
+    .social-handle {
       font-size: 0.88rem;
       color: var(--text-subtle);
     }
 
-    footer .heart-icon {
-      display: inline-block;
-      animation: heartbeat 1.6s ease-in-out infinite;
-      color: var(--pastel-pink-deep);
+    .social-banner-card p {
+      font-size: 0.95rem;
+      color: var(--text-body);
+      margin-bottom: 1.75rem;
     }
 
-    @keyframes heartbeat {
-      0%, 100% { transform: scale(1); }
-      20% { transform: scale(1.28); }
-      40% { transform: scale(1); }
-      60% { transform: scale(1.18); }
+    .social-action-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      padding: 0.85rem 1.4rem;
+      border-radius: var(--radius-small);
+      text-decoration: none;
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      transition: all 0.25s ease;
     }
 
-    /* Responsive Mobile Styles */
-    @media (max-width: 580px) {
-      body {
-        padding: 1.5rem 1rem;
+    .github-btn {
+      background: #24292f;
+      color: #ffffff;
+    }
+
+    .github-btn:hover {
+      background: #14171a;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(36, 41, 47, 0.35);
+    }
+
+    .linkedin-btn {
+      background: #0077b5;
+      color: #ffffff;
+    }
+
+    .linkedin-btn:hover {
+      background: #005e93;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 18px rgba(0, 119, 181, 0.35);
+    }
+
+    /* Cheer Widget */
+    .cheer-widget-card {
+      background: linear-gradient(135deg, #ffffff, #fff7fb);
+      border: 3px dashed var(--pastel-pink);
+      border-radius: var(--radius-large);
+      padding: 2rem 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .cheer-info h4 {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.25rem;
+      color: var(--text-title);
+      margin-bottom: 0.25rem;
+    }
+
+    .cheer-info p {
+      font-size: 0.92rem;
+      color: var(--text-body);
+    }
+
+    .interactive-cheer-btn {
+      background: #ffffff;
+      border: 2px solid var(--theme-primary-deep);
+      border-radius: 999px;
+      padding: 0.65rem 1.4rem;
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--theme-primary-deep);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      box-shadow: 0 6px 14px rgba(232, 99, 139, 0.2);
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      white-space: nowrap;
+    }
+
+    .interactive-cheer-btn:hover {
+      background: var(--theme-primary-deep);
+      color: #ffffff;
+      transform: scale(1.06);
+    }
+
+    .interactive-cheer-btn:active {
+      transform: scale(0.96);
+    }
+
+    /* =========================================
+       FOOTER
+    ========================================= */
+    footer {
+      border-top: 2px solid rgba(220, 200, 220, 0.3);
+      background: rgba(255, 255, 255, 0.7);
+      backdrop-filter: blur(10px);
+      padding: 3rem 0 2rem;
+      margin-top: 3rem;
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+      margin-bottom: 2rem;
+    }
+
+    .footer-brand {
+      font-family: 'Fredoka', cursive, sans-serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--text-title);
+    }
+
+    .footer-brand span {
+      color: var(--theme-primary-deep);
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .footer-links a {
+      text-decoration: none;
+      color: var(--text-body);
+      font-size: 0.92rem;
+      font-weight: 600;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover {
+      color: var(--theme-primary-deep);
+    }
+
+    .footer-bottom {
+      border-top: 1px solid rgba(220, 200, 220, 0.3);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.85rem;
+      color: var(--text-subtle);
+    }
+
+    .version-tag {
+      background: var(--bg-base);
+      border: 1px solid rgba(200, 180, 210, 0.4);
+      padding: 0.25rem 0.65rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--theme-primary-deep);
+    }
+
+    /* =========================================
+       RESPONSIVE BREAKPOINTS (MOBILE & TABLET)
+    ========================================= */
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2.5rem;
       }
 
-      .card {
-        padding: 2.25rem 1.25rem;
-        border-radius: 26px;
+      .hero-subtitle {
+        margin: 0 auto 1.75rem;
       }
 
-      h1 {
-        font-size: 1.85rem;
+      .hero-chips, .hero-actions {
+        justify-content: center;
       }
 
-      .bio {
-        font-size: 0.98rem;
-      }
-
-      .social-grid {
+      .about-cards-grid,
+      .learning-cards-grid {
         grid-template-columns: 1fr;
       }
 
-      .learning-card {
-        padding: 1.1rem;
-        gap: 0.9rem;
+      .connect-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 650px) {
+      .navbar {
+        top: 0.5rem;
       }
 
-      .card-icon {
-        width: 42px;
-        height: 42px;
-        font-size: 1.35rem;
+      .nav-inner {
+        padding: 0.5rem 1rem;
       }
 
-      .cheer-box {
+      .nav-links {
+        display: none; /* Keep clean and minimal on small phones */
+      }
+
+      .hero-title {
+        font-size: 2.45rem;
+      }
+
+      .section-title {
+        font-size: 1.95rem;
+      }
+
+      .cheer-widget-card {
         flex-direction: column;
         text-align: center;
-        gap: 0.75rem;
+        padding: 1.5rem;
       }
 
-      .top-bar {
+      .footer-inner, .footer-bottom {
         flex-direction: column;
-        gap: 0.6rem;
+        text-align: center;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- Background decorative floating blur shapes -->
+  <!-- Ambient Decorative Background Blobs -->
   <div class="ambient-blob blob-1" aria-hidden="true"></div>
   <div class="ambient-blob blob-2" aria-hidden="true"></div>
+  <div class="ambient-blob blob-3" aria-hidden="true"></div>
 
-  <div class="container">
-    
-    <!-- Top Bar: Availability Pill + Pastel Palette Switcher -->
-    <header class="top-bar">
-      <div class="availability-pill" title="Current Status">
-        <span class="status-dot"></span>
-        <span>Open to learning &amp; opportunities</span>
+  <!-- Main Website Navigation Bar -->
+  <header class="navbar">
+    <div class="site-container">
+      <nav class="nav-inner" aria-label="Main Navigation">
+        <a href="#home" class="nav-logo" title="Back to top">
+          <span>🌸</span>
+          <span>Pei Suen</span>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <ul class="nav-links">
+          <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#learning" class="nav-link">Learning</a></li>
+          <li><a href="#connect" class="nav-link">Connect</a></li>
+        </ul>
+
+        <div class="nav-actions">
+          <!-- Theme Switcher -->
+          <div class="theme-picker" aria-label="Pastel color schemes">
+            <button class="theme-btn" onclick="setTheme('default')" title="Blossom Theme" aria-label="Blossom Theme">🌸</button>
+            <button class="theme-btn" onclick="setTheme('matcha')" title="Matcha Theme" aria-label="Matcha Theme">🍵</button>
+            <button class="theme-btn" onclick="setTheme('cloud')" title="Cloud Theme" aria-label="Cloud Theme">☁️</button>
+          </div>
+
+          <a href="#connect" class="nav-btn">
+            <span>📫 Let's Connect</span>
+          </a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section (Website Version) -->
+  <section class="hero-section" id="home">
+    <div class="site-container">
+      <div class="hero-grid">
+        
+        <!-- Left: Introduction & Bio -->
+        <div class="hero-content">
+          <div class="hero-badge-wrap">
+            <span class="hero-badge-dot"></span>
+            <span>Degree Student · Software Engineering</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I'm <span class="name-highlight">Tan Pei Suen</span> 👋
+          </h1>
+
+          <p class="hero-subtitle">
+            Welcome to my personal homepage! I'm an undergraduate passionate about Software Engineering, dedicated to turning thoughtful ideas into clean, reliable, and user-friendly digital experiences.
+          </p>
+
+          <!-- Quick Skills & Interest Chips -->
+          <div class="hero-chips">
+            <span class="hero-chip">🌱 Lifelong Learner</span>
+            <span class="hero-chip">💻 Web &amp; Systems</span>
+            <span class="hero-chip">🧩 Problem Solver</span>
+            <span class="hero-chip">🎨 Pastel Lover</span>
+          </div>
+
+          <!-- Hero Action Buttons -->
+          <div class="hero-actions">
+            <a href="#learning" class="btn-main">
+              <span>Explore What I'm Learning</span>
+              <span>↓</span>
+            </a>
+            <a href="#connect" class="btn-secondary">
+              <span>View Socials</span>
+              <span>→</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: Playful Avatar Card with Floating Badges -->
+        <div class="hero-visual">
+          <div class="avatar-card">
+            <span class="avatar-badge-top">🌱 Passionate Learner</span>
+
+            <div class="avatar-circle" id="interactiveAvatar" onclick="cycleAvatar()" role="img" aria-label="Interactive Avatar" title="Click to wave!">
+              🌸
+            </div>
+
+            <h2 class="avatar-name">Tan Pei Suen</h2>
+            <p class="avatar-subtitle">Aspiring Software Engineer</p>
+
+            <!-- Floating Sticker Pills -->
+            <div class="floating-sticker sticker-left">
+              <span>💻</span> Code &amp; Build
+            </div>
+            <div class="floating-sticker sticker-right">
+              <span>✨</span> Clean Design
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about">
+    <div class="site-container">
+      <div class="section-header">
+        <span class="section-tag">📌 About Me</span>
+        <h2 class="section-title">Passionate About Building &amp; Problem Solving</h2>
+        <p class="section-lead">
+          Here is a brief look at my journey, engineering philosophy, and what motivates me as a student.
+        </p>
       </div>
 
-      <nav class="theme-selector" aria-label="Pastel color themes">
-        <button class="theme-btn" onclick="setTheme('default')" title="Blossom Pink Theme" aria-label="Blossom Pink Theme">🌸</button>
-        <button class="theme-btn" onclick="setTheme('matcha')" title="Matcha Mint Theme" aria-label="Matcha Mint Theme">🍵</button>
-        <button class="theme-btn" onclick="setTheme('cloud')" title="Cloud Blue Theme" aria-label="Cloud Blue Theme">☁️</button>
-      </nav>
-    </header>
-
-    <!-- Main Content Card -->
-    <main class="card">
-      
-      <!-- Profile Header -->
-      <section class="profile-header">
-        <div class="avatar-container">
-          <div class="avatar-wrapper" id="avatarEmoji" title="Click to say hi!" onclick="waveAvatar()" role="img" aria-label="Tan Pei Suen avatar">
-            🌸
-          </div>
-          <span class="avatar-badge" aria-hidden="true">✨</span>
+      <div class="about-cards-grid">
+        <div class="about-card">
+          <div class="about-icon" aria-hidden="true">🎓</div>
+          <h3>Degree Journey</h3>
+          <p>
+            Currently pursuing my degree with a focus on Software Engineering, mastering fundamental computer science principles and engineering methodologies.
+          </p>
         </div>
 
-        <h1>Tan Pei Suen</h1>
+        <div class="about-card">
+          <div class="about-icon" aria-hidden="true">💡</div>
+          <h3>Curiosity-Driven</h3>
+          <p>
+            Driven by curiosity to understand how software works under the hood — from responsive web layouts to algorithmic efficiency and system reliability.
+          </p>
+        </div>
+
+        <div class="about-card">
+          <div class="about-icon" aria-hidden="true">🤝</div>
+          <h3>Open Collaboration</h3>
+          <p>
+            Excited about open source, collaborative coding on GitHub, and continuously refining my code quality through feedback and hands-on projects.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 Things I'm Learning Section -->
+  <section id="learning">
+    <div class="site-container">
+      <div class="learning-section">
         
-        <div>
-          <span class="student-tag">
-            <span>🎓</span> Degree Student · Software Engineering
-          </span>
+        <div class="section-header">
+          <span class="section-tag">📚 Current Focus</span>
+          <h2 class="section-title">3 Things I'm Learning</h2>
+          <p class="section-lead">
+            Every day is a chance to level up. Here are three key areas I am actively studying and building projects in.
+          </p>
         </div>
 
-        <p class="bio">
-          Hi there! I'm Pei Suen. I'm a degree student with a deep passion for Software Engineering. I love turning creative ideas into clean, reliable, and user-friendly software that makes people smile.
-        </p>
-
-        <!-- Quick Tags -->
-        <div class="quick-tags">
-          <span class="tag-chip">🌱 Lifelong Learner</span>
-          <span class="tag-chip">💻 Web &amp; Systems</span>
-          <span class="tag-chip">🧩 Problem Solver</span>
-          <span class="tag-chip">🎨 Pastel Lover</span>
-        </div>
-      </section>
-
-      <!-- 3 Things I'm Learning Section -->
-      <section class="learning-section" aria-labelledby="learning-heading">
-        <h2 id="learning-heading" class="section-title">
-          <span class="section-emoji" aria-hidden="true">📚</span>
-          <span>3 Things I'm Learning</span>
-        </h2>
-
-        <div class="learning-grid">
+        <div class="learning-cards-grid">
           
-          <!-- Thing 1 -->
+          <!-- Learning Item 1 -->
           <article class="learning-card card-1">
-            <div class="card-icon" aria-hidden="true">💻</div>
-            <div class="card-content">
-              <div class="card-top">
-                <h3>Modern Web &amp; Frontend</h3>
-                <span class="card-status">Active</span>
-              </div>
-              <p class="card-desc">
-                Building responsive, accessible web layouts and mastering modern JavaScript, CSS architectures, and interactive UI design.
-              </p>
-              <div class="skill-pills">
-                <span class="pill">#ResponsiveWeb</span>
-                <span class="pill">#JavaScript</span>
-                <span class="pill">#UIUXDesign</span>
-              </div>
+            <div class="learning-card-top">
+              <div class="learning-card-icon" aria-hidden="true">💻</div>
+              <span class="learning-badge">Active Focus</span>
+            </div>
+            <h3>Modern Web &amp; Frontend</h3>
+            <p>
+              Crafting responsive, accessible web layouts with semantic HTML, fluid modern CSS architectures, and interactive vanilla JavaScript.
+            </p>
+            <div class="learning-pills">
+              <span class="pill-tag">#HTML5</span>
+              <span class="pill-tag">#CSSGrid&amp;Flex</span>
+              <span class="pill-tag">#JavaScript</span>
+              <span class="pill-tag">#UIUX</span>
             </div>
           </article>
 
-          <!-- Thing 2 -->
+          <!-- Learning Item 2 -->
           <article class="learning-card card-2">
-            <div class="card-icon" aria-hidden="true">🧩</div>
-            <div class="card-content">
-              <div class="card-top">
-                <h3>Data Structures &amp; Algorithms</h3>
-                <span class="card-status">Core Focus</span>
-              </div>
-              <p class="card-desc">
-                Sharpening algorithmic thinking, computational complexity analysis, and problem-solving skills for scalable software systems.
-              </p>
-              <div class="skill-pills">
-                <span class="pill">#Algorithms</span>
-                <span class="pill">#Optimization</span>
-                <span class="pill">#CSFundamentals</span>
-              </div>
+            <div class="learning-card-top">
+              <div class="learning-card-icon" aria-hidden="true">🧩</div>
+              <span class="learning-badge">Core Foundation</span>
+            </div>
+            <h3>Data Structures &amp; Algorithms</h3>
+            <p>
+              Deepening computational problem-solving, algorithmic efficiency (Time &amp; Space Complexity), and foundational CS algorithms.
+            </p>
+            <div class="learning-pills">
+              <span class="pill-tag">#DataStructures</span>
+              <span class="pill-tag">#Algorithms</span>
+              <span class="pill-tag">#ProblemSolving</span>
+              <span class="pill-tag">#CSFundamentals</span>
             </div>
           </article>
 
-          <!-- Thing 3 -->
+          <!-- Learning Item 3 -->
           <article class="learning-card card-3">
-            <div class="card-icon" aria-hidden="true">⚙️</div>
-            <div class="card-content">
-              <div class="card-top">
-                <h3>Software Engineering &amp; Best Practices</h3>
-                <span class="card-status">Deepening</span>
-              </div>
-              <p class="card-desc">
-                Exploring clean code principles, version control workflows with Git &amp; GitHub, modular architecture, and unit testing.
-              </p>
-              <div class="skill-pills">
-                <span class="pill">#CleanCode</span>
-                <span class="pill">#GitWorkflows</span>
-                <span class="pill">#Architecture</span>
-              </div>
+            <div class="learning-card-top">
+              <div class="learning-card-icon" aria-hidden="true">⚙️</div>
+              <span class="learning-badge">Best Practices</span>
+            </div>
+            <h3>Software Engineering Principles</h3>
+            <p>
+              Embracing clean code conventions, modular system design, version control workflows with Git &amp; GitHub, and collaborative engineering.
+            </p>
+            <div class="learning-pills">
+              <span class="pill-tag">#CleanCode</span>
+              <span class="pill-tag">#Git&amp;GitHub</span>
+              <span class="pill-tag">#ModularDesign</span>
+              <span class="pill-tag">#BestPractices</span>
             </div>
           </article>
 
         </div>
-      </section>
 
-      <!-- Let's Connect Section -->
-      <section class="connect-section" aria-labelledby="connect-heading">
-        <h2 id="connect-heading" class="section-title">
-          <span class="section-emoji" aria-hidden="true">📫</span>
-          <span>Let's Connect</span>
-        </h2>
+      </div>
+    </div>
+  </section>
 
-        <div class="social-grid">
-          <!-- GitHub Link -->
-          <a href="https://github.com/tps2201" target="_blank" rel="noopener noreferrer" class="social-btn btn-github" aria-label="Visit Pei Suen's GitHub profile">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
-            </svg>
-            <span>GitHub</span>
-          </a>
+  <!-- Connect Section -->
+  <section id="connect">
+    <div class="site-container">
+      
+      <div class="section-header">
+        <span class="section-tag">📫 Get In Touch</span>
+        <h2 class="section-title">Let's Connect</h2>
+        <p class="section-lead">
+          I'm always excited to connect with fellow students, developers, and engineers! Feel free to reach out or explore my repositories.
+        </p>
+      </div>
 
-          <!-- LinkedIn Link -->
-          <a href="https://www.linkedin.com/in/pei-suen-tan-a612a6397/" target="_blank" rel="noopener noreferrer" class="social-btn btn-linkedin" aria-label="Visit Pei Suen's LinkedIn profile">
-            <svg viewBox="0 0 24 24" aria-hidden="true">
-              <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-            </svg>
-            <span>LinkedIn</span>
-          </a>
-        </div>
-
-        <!-- Playful Interaction: Cheer Counter -->
-        <div class="cheer-box">
-          <div class="cheer-text">
-            <span>✨ Enjoying your visit? Leave a friendly cheer!</span>
+      <div class="connect-grid">
+        
+        <!-- GitHub Banner Card -->
+        <div class="social-banner-card github-card">
+          <div>
+            <div class="social-header-row">
+              <div class="social-brand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/>
+                </svg>
+              </div>
+              <div class="social-header-text">
+                <h3>GitHub</h3>
+                <span class="social-handle">@tps2201</span>
+              </div>
+            </div>
+            <p>
+              Check out my code repositories, projects, assignments, and open-source contributions.
+            </p>
           </div>
-          <button class="cheer-btn" id="cheerBtn" onclick="addCheer()" aria-label="Send a cheer">
-            <span>💖 Cheer</span>
-            <span id="cheerCount">0</span>
-          </button>
+          <a href="https://github.com/tps2201" target="_blank" rel="noopener noreferrer" class="social-action-btn github-btn">
+            <span>Visit GitHub Profile</span>
+            <span>↗</span>
+          </a>
         </div>
-      </section>
 
-    </main>
+        <!-- LinkedIn Banner Card -->
+        <div class="social-banner-card linkedin-card">
+          <div>
+            <div class="social-header-row">
+              <div class="social-brand-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24">
+                  <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
+                </svg>
+              </div>
+              <div class="social-header-text">
+                <h3>LinkedIn</h3>
+                <span class="social-handle">Pei Suen Tan</span>
+              </div>
+            </div>
+            <p>
+              Connect professionally, explore my academic journey, and share software engineering discussions.
+            </p>
+          </div>
+          <a href="https://www.linkedin.com/in/pei-suen-tan-a612a6397/" target="_blank" rel="noopener noreferrer" class="social-action-btn linkedin-btn">
+            <span>Connect on LinkedIn</span>
+            <span>↗</span>
+          </a>
+        </div>
 
-    <!-- Footer -->
-    <footer>
-      <p>Designed with <span class="heart-icon">💖</span> by Tan Pei Suen · Hosted on GitHub Pages</p>
-    </footer>
+      </div>
 
-  </div>
+      <!-- Playful Cheer Box -->
+      <div class="cheer-widget-card">
+        <div class="cheer-info">
+          <h4>Enjoying your visit to my website? 💖</h4>
+          <p>Leave a friendly cheer to brighten my day!</p>
+        </div>
+        <button class="interactive-cheer-btn" id="cheerBtn" onclick="incrementCheer()" aria-label="Send a cheer">
+          <span>✨ Give a Cheer</span>
+          <span id="cheerCount">0</span>
+        </button>
+      </div>
 
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="site-container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          Tan Pei Suen <span>🌸</span>
+        </div>
+
+        <ul class="footer-links">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#learning">Learning</a></li>
+          <li><a href="https://github.com/tps2201" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="https://www.linkedin.com/in/pei-suen-tan-a612a6397/" target="_blank" rel="noopener noreferrer">LinkedIn</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-bottom">
+        <p>© 2026 Tan Pei Suen · Hosted on GitHub Pages</p>
+        <span class="version-tag">Website v1.2</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vanilla Scripts -->
   <script>
-    // Theme Switcher Logic
-    function setTheme(themeName) {
-      if (themeName === 'default') {
+    // Theme Switcher
+    function setTheme(theme) {
+      if (theme === 'default') {
         document.documentElement.removeAttribute('data-theme');
       } else {
-        document.documentElement.setAttribute('data-theme', themeName);
+        document.documentElement.setAttribute('data-theme', theme);
       }
     }
 
-    // Avatar Interactive Emoji Reaction
+    // Interactive Avatar Wave
     const emojis = ['🌸', '✨', '💻', '🌷', '🎀', '🧸'];
-    let emojiIdx = 0;
-    function waveAvatar() {
-      emojiIdx = (emojiIdx + 1) % emojis.length;
-      const avatar = document.getElementById('avatarEmoji');
-      avatar.textContent = emojis[emojiIdx];
-      avatar.style.transform = 'scale(1.25) rotate(15deg)';
+    let emojiIndex = 0;
+    function cycleAvatar() {
+      emojiIndex = (emojiIndex + 1) % emojis.length;
+      const avatar = document.getElementById('interactiveAvatar');
+      avatar.textContent = emojis[emojiIndex];
+      avatar.style.transform = 'scale(1.2) rotate(15deg)';
       setTimeout(() => {
         avatar.style.transform = '';
-      }, 300);
+      }, 250);
     }
 
     // Cheer Counter
-    let cheers = 0;
-    function addCheer() {
-      cheers++;
-      const countEl = document.getElementById('cheerCount');
-      countEl.textContent = cheers;
-      
+    let cheerTotal = 0;
+    function incrementCheer() {
+      cheerTotal++;
+      document.getElementById('cheerCount').textContent = cheerTotal;
       const btn = document.getElementById('cheerBtn');
       btn.style.transform = 'scale(1.15)';
       setTimeout(() => {
